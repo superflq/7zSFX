@@ -53,14 +53,38 @@ FinishMessage="安装完成"
 
 CHM 由上游俄语文档（7zsd_chm_170_3900_ru）翻译而来；拆分器为闭源小工具，通过二进制资源与字符串本地化实现中文界面。CHM 内部采用 GBK 编码（与上游俄语版使用 windows-1251 的做法一致），在简体中文 Windows 上双击即可正常显示标题、目录与正文。
 
+### 模块一览与选型
+
+所有模块均由同一份 `7zSfxMod` 源码按“内含解码器”裁剪编译而来，均内置 **AES-256 加密归档**（`SFX_CRYPTO`）与**分卷支持**（`SFX_VOLUMES`），并支持全部配置文件功能（RunProgram、GUIMode、环境变量等）。区别仅在于：
+
+| 模块 | 内含解码器 | 归档头压缩（`-mhc=on`） | 附加对话框 | 典型用途 |
+|---|---|---|---|---|
+| `7zsd_LZMA` | Copy、BCJ/BCJ2、Delta、LZMA | ✅ 可用 | ✗ | LZMA1 专用模块，体积最小 |
+| `7zsd_LZMA2` | 上述全部 **+ LZMA2** | ✅ 可用 | ✗ | **推荐**，7-Zip 现代默认压缩 |
+| `7zsd_Deflate` | Copy、Deflate | ❌ 必须 `-mhc=off` | ✗ | 遗留方法（见下方淘汰说明） |
+| `7zsd_PPMd` | Copy、PPMd | ❌ 必须 `-mhc=off` | ✗ | 遗留方法（见下方淘汰说明） |
+| `7zsd_All` | LZMA、LZMA2、Deflate、PPMd 全部 | ✅ 可用 | ✗ | 万能模块，任意 7z 归档都能解 |
+| `7zsd_LZMA_Dialogs` | 同 `7zsd_LZMA` | ✅ 可用 | ✅ | LZMA + 附加交互对话框 |
+| `7zsd_LZMA2_Dialogs` | 同 `7zsd_LZMA2` | ✅ 可用 | ✅ | **推荐** LZMA2 + 附加交互对话框 |
+
+选型建议：
+
+- **新项目首选 `7zsd_LZMA2` 或 `7zsd_LZMA2_Dialogs`**：LZMA2 是 7-Zip 当前默认压缩方法，压缩比与速度综合最优，且两个变体都同时内含 LZMA 解码器，归档头压缩（默认开启）不受影响。
+- 需要**附加对话框**（密码输入框、覆盖确认等 `_SFXTOOLS` 界面元素）时选带 `Dialogs` 的变体。
+- 归档来源不可控（可能含 Deflate/PPMd 方法）时用 `7zsd_All`。
+- **Deflate / PPMd 专用模块属于老旧方法，建议淘汰**：它们只比 LZMA2 变体小几 KB，却必须配合 `-mhc=off` 打包（不含 LZMA 解码器，读不了压缩归档头），很容易踩坑。保留仅为兼容历史使用习惯，未来大版本可能移除。
+- `7zsd_LZMA` 专用模块的意义同样在下降（`7zsd_LZMA2` 已完整覆盖其能力），仅在对体积极致敏感时可选用。
+
+> 参考：官方 7-Zip 26.06 自带的 SFX 有 `7zSD.sfx`（安装器型，本项目的修改基础）、`7z.sfx`（纯 GUI 解压）与 `7zCon.sfx`（控制台解压）。本项目暂不提供控制台型 SFX，如有需要可作为后续迭代方向。
+
 ### 打包时的压缩方法与归档头（重要）
 
 模块与打包所用的 7-Zip 压缩方法必须匹配（用 `7z a -sfx<模块> -m0=<方法>`）：
 
 | 模块 | 打包参数 |
 |---|---|
-| `7zsd_LZMA` / `7zsd_LZMA2` | `-m0=LZMA` / `-m0=LZMA2`（推荐，默认即可） |
-| `7zsd_All` / `7zsd_LZMA_Dialogs` | 任意方法均可 |
+| `7zsd_LZMA` / `7zsd_LZMA2` / `7zsd_LZMA_Dialogs` / `7zsd_LZMA2_Dialogs` | `-m0=LZMA` / `-m0=LZMA2`（推荐，默认即可） |
+| `7zsd_All` | 任意方法均可 |
 | `7zsd_Deflate` | `-m0=Deflate -mhc=off` |
 | `7zsd_PPMd` | `-m0=PPMd -mhc=off` |
 
@@ -74,8 +98,8 @@ CHM 由上游俄语文档（7zsd_chm_170_3900_ru）翻译而来；拆分器为�
 
 ```bat
 cd 7zSfxMod
-Make7zsd.cmd /x86 /deflate /lzma /lzma2 /ppmd /all /dialogs
-Make7zsd.cmd /x64 /deflate /lzma /lzma2 /ppmd /all /dialogs
+Make7zsd.cmd /x86 /deflate /lzma /lzma2 /ppmd /all /dialogs /lzma2dialogs
+Make7zsd.cmd /x64 /deflate /lzma /lzma2 /ppmd /all /dialogs /lzma2dialogs
 ```
 
 产物位于仓库根目录的 `output\*.sfx`。
