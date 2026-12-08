@@ -15,8 +15,10 @@
 
 #include <wmmintrin.h>
 
-void MY_FAST_CALL AesCbc_Encode_Intel(__m128i *p, __m128i *data, size_t numBlocks)
+void MY_FAST_CALL AesCbc_Encode_Intel(UInt32 *p32, Byte *data8, size_t numBlocks)
 {
+  __m128i *p = (__m128i *)p32;
+  __m128i *data = (__m128i *)data8;
   __m128i m = *p;
   for (; numBlocks != 0; numBlocks--, data++)
   {
@@ -52,8 +54,10 @@ void MY_FAST_CALL AesCbc_Encode_Intel(__m128i *p, __m128i *data, size_t numBlock
 #define AES_ENC(n) AES_OP_W(_mm_aesenc_si128, n)
 #define AES_ENC_LAST(n) AES_OP_W(_mm_aesenclast_si128, n)
 
-void MY_FAST_CALL AesCbc_Decode_Intel(__m128i *p, __m128i *data, size_t numBlocks)
+void MY_FAST_CALL AesCbc_Decode_Intel(UInt32 *p32, Byte *data8, size_t numBlocks)
 {
+  __m128i *p = (__m128i *)p32;
+  __m128i *data = (__m128i *)data8;
   __m128i iv = *p;
   for (; numBlocks >= NUM_WAYS; numBlocks -= NUM_WAYS, data += NUM_WAYS)
   {
@@ -107,8 +111,10 @@ void MY_FAST_CALL AesCbc_Decode_Intel(__m128i *p, __m128i *data, size_t numBlock
   *p = iv;
 }
 
-void MY_FAST_CALL AesCtr_Code_Intel(__m128i *p, __m128i *data, size_t numBlocks)
+void MY_FAST_CALL AesCtr_Code_Intel(UInt32 *p32, Byte *data8, size_t numBlocks)
 {
+  __m128i *p = (__m128i *)p32;
+  __m128i *data = (__m128i *)data8;
   __m128i ctr = *p;
   __m128i one;
   one.m128i_u64[0] = 1;
