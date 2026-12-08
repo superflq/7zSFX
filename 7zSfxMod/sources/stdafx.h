@@ -67,6 +67,23 @@ extern "C" {
 	#include "../C/7zcrc.h"
 }
 
+/* 7zSFX-cn: 7-Zip 26.06 兼容层 -------------------------------------------------
+ * 26.06 相对 15.14 的接口变化（本模块涉及的）：
+ *  1) MyCom/MyUnknown 重构：MY_UNKNOWN_IMP* 宏被 Z7_COM_UNKNOWN_IMP_* 取代
+ *  2) IArchive.h 不再提供 7zSD 作者改版的 INTERFACE_IArchiveOpenCallback 宏
+ *  3) UString/AString::SetFromAscii 移除（strings.h 已改用 operator=）
+ *  4) CMultiStream/CSubStreamInfo 移入 UI/Common 且接口重设计（已 vendor 至本目录）
+ */
+#ifndef MY_UNKNOWN_IMP1
+	#define MY_UNKNOWN_IMP1(i)              Z7_COM_UNKNOWN_IMP_1(i)
+#endif
+#ifndef INTERFACE_IArchiveOpenCallback
+	#define INTERFACE_IArchiveOpenCallback(x) \
+		STDMETHOD(SetTotal)(const UInt64 *files, const UInt64 *bytes) x; \
+		STDMETHOD(SetCompleted)(const UInt64 *files, const UInt64 *bytes) x;
+#endif
+/* end 兼容层 */
+
 #ifndef MUI_LANGUAGE_ID
 	#define MUI_LANGUAGE_ID                     0x4      // Use traditional language ID convention
 #endif // MUI_LANGUAGE_ID
