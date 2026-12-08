@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+	<head>
+		<title>改造模块概述</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link href="common/styles.css" type="text/css" rel=stylesheet>
+		<script language="javascript" src="common/scripts.js" type="text/javascript"></script>
+		<script language="javascript" src="misc/menu.js" type="text/javascript"></script>
+	</head>
+
+<body onLoad="OnLoadBody()">
+
+<h2>改造模块概述</h2>
+<ul>
+	<li>原作者：Oleg Scherbakov</li>
+	<li>本模块遵循 <a href="http://www.gnu.org/" target="_blank" class="ext">GNU LGPL</a> 协议发布</li>
+</ul>
+
+<p>压缩包内共有四个模块。其中三个分别针对单一压缩方法（LZMA、Deflate、PPMd），第四个与上述所有方法兼容。所有模块功能完全一致。</p>
+
+<p>该改造模块为制作 SFX 压缩包（SFX 即自解压）提供了丰富的选项。使用本模块可以实现：</p>
+
+<ul>
+	<li>指定解压路径</li>
+	<li>支持绝对路径和相对路径</li>
+	<li>可选用交互式、静默式或隐藏式解压</li>
+	<li>自定义对话框提示与文本的外观</li>
+	<li>为打包的应用程序配置不同的安装方案，并可通过命令行开关选择所需的安装场景</li>
+	<li>简单地将压缩包解压到指定文件夹</li>
+	<li>解压后依次运行多个文件（.exe、.msi、.reg 等），完成应用程序安装</li>
+	<li>取代 .bat / .cmd 批处理，不再需要 "StartX.exe"、"msistub.exe" 之类的辅助工具</li>
+	<li>为程序创建快捷方式，并可用自选图标</li>
+	<li>支持 7-Zip 的各种压缩方法（LZMA、Deflate、PPMd）</li>
+	<li>用完删除临时文件，也可自删除 SFX 压缩包</li>
+	<li>以及更多……</li>
+</ul>
+
+<p>通常你通过<a href="configinfo.html" class="int">配置文件</a>定义安装场景：在其中指定各种<a href="parameters.html" class="int">参数</a>（部分情况下还要用到<a href="prefixes.html" class="int">前缀</a>）。之后可以利用模块支持的命令行<a href="switches.html" class="int">开关</a>选择不同的场景（也可以配置成完全无需开关的场景）。请参阅<a href="examples.html" class="int">使用示例</a>，了解模块的用法。</p>
+
+<p>本模块的开发源于 <a href="http://forum.oszone.net/" target="_blank" class="ext">Forum.OSZone.net</a> 俄语无人值守安装社区的功能需求，因此许多功能都围绕无人值守安装场景设计。</p>
+
+<p>自 1.1 beta 版起，模块要求 Windows 2000 或更高版本。
+不再支持 Windows 95、Windows 98 和 Windows Me。</p>
+
+<p>模块仍在持续开发中，新功能可参阅<a href="history.html" class="int">版本历史</a>。与此同时也可能存在一些缺陷，可通过页面顶部的联系方式反馈。</p>
+
+<p>模块没有内置更换 SFX 压缩包图标的功能 <img src="misc/wink.gif" alt="" class="inlineimg">，但你可以自己动手，具体做法参见<a href="icon.html" class="int">更换 7z SFX 压缩包图标</a>。</p>
+
+<p><b>注意！</b>经 UPX 压缩的模块<strong>无法</strong>更换图标。</p>
+
+<p>&nbsp;</p>
+<p>致谢：</p>
+<ul>
+	<li>Igor Pavlov（<a href="http://7-zip.org/" target="_blank" class="ext">7-Zip 压缩工具</a>）</li>
+	<li>Vadim Sterkin aka <a href="http://www.msfn.org/board/index.php?showuser=14702" target="_blank" class="ext">Vadikan</a>（文档整理与英文翻译）</li>
+	<li><a href="http://forum.oszone.net/member.php?userid=8802" target="_blank" class="ext">gora</a>（协助更新文档）</li>
+	<li><a href="http://forum.oszone.net/" target="_blank" class="ext">Forum.OSZone.net</a> 全体成员（测试与宝贵建议）</li>
+</ul>
+
+<p>&nbsp;</p>
+</body>
+</html>

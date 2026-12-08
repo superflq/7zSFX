@@ -1,0 +1,28 @@
+# ---- 构建产物 ----
+7zSfxMod/../Intermediate/
+Intermediate/
+output/
+bin/
+snapshots/
+
+# 对象文件与中间产物
+*.obj
+*.res
+*.pch
+*.pdb
+*.map
+*.ilk
+*.sfx
+*.exe
+*.7z
+
+# ---- Visual Studio / IDE ----
+*.user
+*.ncb
+*.suo
+.vs/
+*.VC.db
+
+# ---- 系统文件 ----
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,79 @@
+name: Build 7zSFX Chinese Modules
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+  release:
+    types: [created]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        arch: [x86, x64]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC (x86)
+        if: matrix.arch == 'x86'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+
+      - name: Setup MSVC (x64)
+        if: matrix.arch == 'x64'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Build all module variants
+        shell: cmd
+        run: |
+          cd 7zSfxMod
+          Make7zsd.cmd /${{ matrix.arch }} /all /crypto /volumes || exit /b 1
+
+      - name: List outputs
+        shell: cmd
+        run: dir output\*.sfx 7zSfxMod\..\output\*.sfx || dir /s *.sfx
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: 7zsd-cn-${{ matrix.arch }}
+          path: |
+            **/output/*.sfx
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.event_name == 'release'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download x86 artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: 7zsd-cn-x86
+          path: dist/x86
+
+      - name: Download x64 artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: 7zsd-cn-x64
+          path: dist/x64
+
+      - name: Package and attach to release
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist\* -DestinationPath 7zsd-cn-all.zip
+          Get-ChildItem -Recurse dist -Filter *.sfx | ForEach-Object {
+            Copy-Item $_.FullName -Destination .
+          }
+          gh release upload $env:GITHUB_REF_NAME 7zsd-cn-all.zip *.sfx --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

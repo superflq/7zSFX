@@ -1,0 +1,265 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<HTML><HEAD><meta http-equiv="Content-Language" content="en">
+
+<TITLE>Command line</TITLE>
+
+<META http-equiv=Content-Type content="text/html; charset=Windows-1251">
+
+<LINK href="misc/styles.css" type="text/css" rel=stylesheet>
+
+</HEAD>
+
+<BODY>
+
+
+
+<H2>Command line</H2>
+
+<ul>
+
+	<li>The Module Supports The Command-line. Keys Module Is Not Case Sensitive. There May BeFew And They Are Written Sequentially. For Example Both &quot;sfx.exe -ai -fm1 -gf+256-8&quot; Or So &quot;sfx.exe /ai /fm1 /gf+256-8&quot; And Even So &quot;sfx.exe /Ai -fM1 /GF+256-8&quot;.
+
+	<li>It Can Give The Keys Of The Executable Program Inside The Archive. If You Need To Pass The Executable Program Keys Used By The Module Should Be In Front Of Them Use The Key '<tt>-!</tt>'.
+
+	<li>The Module Is Looking For &quot;their&quot; (Listed On This Page) Keys On The Command line Before The First Unknown Key. After That, Everything Else (Key Parameters) Is Transmitted To The Calling Program. For Example In The Configuration File RunProgram=&quot;some_program.exe&quot; After The Launch Of SFX Archive: &quot;sfx.exe -gm2 /key=1 /silent&quot; Executed: &quot;some_program.exe /key=1 /silent&quot;. At The Same Time, The Module Will Treat The Key '<tt>-gm2</tt>' And Make &quot;Slow&quot; Unpacking. In This Case, Use The Key '<tt>-!</tt>' Not Necessarily.
+
+	<li>All Keys Are Passed To An Executable Program Inside The Archive Will Be Transferred Only To The First Program Executed In The Moment Type Of Commands Run. For Example In The Configuration File Is Line:
+
+<pre>RunProgram=&quot;\&quot;%ProgramFiles%\\Setup.exe\&quot;&quot;
+
+RunProgram=&quot;\&quot;regedit\&quot; settings.reg&quot;
+
+AutoInstall=&quot;\&quot;%ProgramFiles%\\Setup.exe\&quot;&quot;
+
+AutoInstall=&quot;\&quot;regedit\&quot; settings.reg&quot;</pre>
+
+	<p>After Launching SFX Archive &quot;sfx.exe -gm2 -s -y&quot;, Keys &quot;-s -y&quot; Will Be Transferred To The First Row And Executed</p>
+
+<pre>RunProgram="\"%ProgramFiles%\\Setup.exe\" -s -y"
+
+RunProgram="\"regedit\" settings.reg".</pre>
+
+	<p>If This SFX Archive To Launch So, &quot;sfx.exe -ai -s -y&quot;, Then The Keys &quot;-s -y&quot; Will Be Transferred To The Third Line And Executed</p>
+
+<pre>AutoInstall=&quot;\&quot;%ProgramFiles%\\Setup.exe\&quot; -s -y&quot;
+
+AutoInstall=&quot;\&quot;regedit\&quot; settings.reg&quot;</pre>
+
+	<li><p>Most Parameters Can Be Used As a Command-line Parameters When Launching SFX Archive. Exceptions Are These Multiple Parameters:<br>
+
+	<p><tt>AutoInstall<br>AutoInstallX<br>Delete<br>DeleteX<br>RunProgram<br>Shortcut<br>ShortcutX</tt></p>
+
+	<p>Parameters of The Same Name in The Configuration File When It Will Be Reassigned (The Parameters In The Command line Take Precedence), Missing - Will Be Added. Possible Recording Parameters In The Command line:</p>
+
+<pre>sfx.exe -InstallPath=&quot;%ProgramFiles%\\IEPro&quot;
+
+sfx.exe -SetEnvironment=&quot;Var1=E:\\totalcmd&quot; -SetEnvironment=&quot;Var2=%%T\\&quot;
+
+sfx.exe -FinishMessage=&quot;new_finish_message&quot;
+
+sfx.exe -InstallPath=&quot;%Path7z%\\7zSFX_Tools&quot; -FinishMessage=&quot;7z SFX Tools Installed!&quot; -ai -gm2 -fm20
+
+</pre>
+
+</ul>
+
+<TABLE><TBODY class="main">
+
+	<TR>
+
+		<TH width="86" class="main"><P>Key</P></TH>
+
+		<TH class="main"><P>Description</P></TH></TR>
+
+	<TR id="breakcmdline">
+
+		<TD class="main"><tt><b>-!</b></tt></TD>
+
+		<TD class="main"><P>Terminates Parsing Command line. All Keys Listed After It Can Be Transferred (As Is) Only In The First Executed Program (<a href="parameters.html#RunProgram">'RunProgram'</a>, <a href="parameters.html#ExecuteFile">'ExecuteFile'</a>, <a href="parameters.html#AutoInstall">'AutoInstall'</a> Or <a href="parameters.html#AutoInstallX">'AutoInstallX'</a>). It May Be Necessary If You Want To Specify The KeyThat Is Used In The SFX Module And Performed Programme.Naprimer.<br>In The Configuration File RunProgram=&quot;setup.exe -s&quot;, And Must Comply With &quot;setup.exe -s -y&quot; (Key <a href="#y">'-y'</a> Is Used By Module). To Send It To The 'RunProgram' Need To Perform &quot;sfx.exe -gm2 -! -y". Key '<tt>-y</tt>' Will Be Ignored By a Module Referred To The Command Prompt And Execute &quot;setup.exe -s -y&quot;. At The Same Time, The Module Will Treat The Key '<tt>-gm2</tt>' And Make &quot;quiet&quot; Unpacking.</P></TD></TR>
+
+	<TR id="ai">
+
+		<TD class="main"><tt><B>-ai</b></tt></TD>
+
+		<TD class="main"><P>Unattended.</P>
+
+		<P>Use The Option <A href="parameters.html#AutoInstall">'AutoInstall'</A> Instead Of <A href="parameters.html#RunProgram">'RunProgram'</A>, <A href="parameters.html#ExecuteFile">'ExecuteFile'</A> Or <A href="parameters.html#AutoInstallX">'AutoInstallX'</A> From The Configuration File. If 'AutoInstall' Is Not Specified - This Key Is Ignored.</P>
+
+		<P>Key Automatically Suppresses Dialog <A href="parameters.html#BeginPrompt">'BeginPrompt'</A>, I.e. You Can Not Specify The Key <A href="#y">'-y'</A>.</P></TD></TR>
+
+	<TR id="aiX">
+
+		<TD class="main"><tt><B>-aiX</b></tt></TD>
+
+		<TD class="main"><P>Automatic Installation Of a (Literal) Option. As The Letters X Allowed [0...9], [A...Z], [a...z]. For Options To Be Caused By The Corresponding Row In The Configuration File (Parameter <A href="parameters.html#AutoInstallX">'AutoInstallX'</A>), I.e., If You Specify '<tt>-ai7</tt>', Something In The Configuration File Must Be Present Line Of The Form AutoInstall7=&quot;auto_install.exe Parameters For Scenario 7&quot;, Otherwise It Will Display an Error Message.</P>
+
+		<P>Batch Mode Automatic Installations As Possible. After '<tt>-ai</tt>' Letters Indicate Automatic Installations For Example If You Execute &quot;sfx.exe -ai3R2&quot;, It Will Be Implemented Consistently '<tt>AutoInstall3</tt>', Then '<tt>AutoInstallR</tt>', And Then '<tt>AutoInstall2</tt>'. If Some Of The '<tt>AutoInstallX</tt>' Plants a Few Commands - They Are Carried Out Consistently, And only Then Proceed To The Next Execution Of The Said '<tt>AutoInstallX</tt>'.<br>For Each Option Called '<tt>AutoInstallX</tt>', Letters After '<tt>-ai</tt>', Be The Corresponding Line In The Configuration File (Parameter '<tt>AutoInstallX</tt>'). Thus If you Specify '<tt>-ai37</tt>', In The Configuration File Must Be Present At Least One Line Of The Form AutoInstall3=&quot;auto_install3.exe Switches For Program3&quot; And AutoInstall7=&quot;auto_install7.exe Switches For Program7&quot;, Otherwise It Wll Display An Error Message.</P>
+
+		<P>Key Automatically Suppresses Dialog <A href="parameters.html#BeginPrompt">'BeginPrompt'</A>, I.e. You Can Not Specify The Key <A href="#y">'-y'</A>.</P></TD></TR>
+
+	<TR id="fmX">
+
+		<TD class="main"><tt><B>-fmX</b></tt></TD>
+
+		<TD class="main"><P>Mode / Time Display Window 'FinishMessage' Where X: Mode/Time Display Window <A href="parameters.html#FinishMessage">'FinishMessage'</A>, Where X:</P>
+
+<UL>
+
+	<LI>0 - Do Not Display Window
+
+	<LI>1 - Display Box
+
+	<LI>(N= 2...999) - Display a Window For N Seconds Countdown Is Displayed On The Button &quot;OK&quot;, And On Its Expiry Window '<tt>FinishMessage</tt>' Is Cosed AndThe Work Of The Module Stops
+
+</UL>
+
+		<P>Key Override Prefixes <A href="prefixes.html#fmXp">'fmX'</A> In The Configuration File. Command line Has Prioritet.<br> no '<tt>FinishMessage</tt>' In The Configuration File Keys '<tt>-fmX</tt>' Ignored. </P></TD></TR>
+
+	<TR id="gfX">
+
+		<TD class="main"><tt><B>-gfX</b></tt></TD>
+
+		<TD class="main"><P>Display Mode Dialog.<br>okon.Iz Command line, You Can Change Some Flags In The '<tt>GUIFlags</tt>' Configuration File:</P>
+
+<ul>
+
+	<li>-gf-8&nbsp; - Would Remove The XP Style (Minus The Front Of Eight), Will Take The Rest Of The Configuration File
+
+	<li>-gf+256&nbsp; - Add Confirmation Cancel The Installation, The Rest Will Take From The Configuration File
+
+	<li>-gf-8+256&nbsp; Or
+
+	<li>-gf+256-8&nbsp; - Would Remove The XP Style Will Add a Confirmation Cancel The Installation And The Rest Will Take From The Configuration File
+
+</ul>
+
+		<P>Attempts To Reset The Flag Is Not Set, Or Add An Already Installed Flag - Ignorantly.<br>Naprimer If The Configuration File Was GUIFlags=&quot;136&quot; (8+128), And Run The SFX Archive With The Key &quot;-gf-8+128-256+1024&quot;, It Only Resets Flag 8 And Add The Flag In 1024, And Ignore The Rest (In '<tt>GUIFlags</tt>' Flag 128 Has Already Been Installed And The Flag 256 Is Not Reset And Nothing). As a Result Of SFX Archive To Run For GUIFlags=&quot;128+1024&quot;.</P>
+
+		<P>If You Do Not Specify Anticipatory Sign (+ Or -), You Can Completely Replace '<tt>GUIFlags</tt>' Configuration File:</P>
+
+<ul>
+
+	<li>-gf64+8&nbsp; - '<tt>GUIFlags</tt>' Will Be Equal To &quot;72&quot;, Regardless Of What Is Stated In The Configuration File.
+
+</ul>
+
+		<P>Key Parameter Was Varied <A href="parameters.html#GUIFlags">'GUIFlags'</A> In The Configuration File. </P></TD></TR>
+
+	<TR id="gmX">
+
+		<TD class="main"><tt><B>-gmX</b></tt></TD>
+
+		<TD class="main"><P>Display Mode Unpack Where X:</P>
+
+<UL>
+
+	<LI>0 - Normal Mode - <i>Native Mode 7-Zip Archiver</i>, I.E. With Buttons &quot;Cancel&quot; And &quot;Close&quot; (Which In The UpperRight Corner)
+
+	<LI>1 - Display The Process Of Unpacking But Hide The &quot;Cancel&quot;,  Button To Block The Close &quot;Button&quot; (Which Is In The Upper Right Corner Of The Window) And Press [Esc] Key On Your Keyboard
+
+	<LI>2 - Do Not Display The Extraction Dialog Completely (ie &quot;quiet&quot; Mode)
+
+</UL>
+
+		<P>Key Override Option <A href="parameters.html#GUIMode">'GUIMode'</A> In The Configuration File. Key Not Suppresses Dialog <A href="parameters.html#BeginPrompt">'BeginPrompt'</A>, It Needs To Use The Keys <A href="#ai">'-ai'</A>, <A href="#aiX">'-aiX'</A> Or <A href="#y">'-y'</A>.</P></TD></TR>
+
+	<TR id="h">
+
+		<TD class="main"><P><tt><B>-h</B></tt> Or <B><tt>-?</tt></b></TD>
+
+	<TD class="main"><P>Displays a Dialog With The Text Contained In <A href="parameters.html#HelpText">'HelpText'</A>, And Click 'OK'. If '<tt>HelpText</tt>' In The Configuration File It Will Display a Message: (Option &quot;HelpText&quot; Is Not Specified In The Configuration File)</P>
+
+		<P>After Closing This Dialog, Work Unit Will Be Interrupted (Ie Nothing Will Unpack/install).</P></TD></TR>
+
+	<TR id="nr">
+
+		<TD class="main"><tt><B>-nr</b></tt></TD>
+
+		<TD class="main"><P>Suppresses startup programs listed in <A href="parameters.html#RunProgram">'RunProgram'</A>, <A href="parameters.html#ExecuteFile">'ExecuteFile'</A>, <A href="parameters.html#AutoInstall">'AutoInstall'</A>or <A href="parameters.html#AutoInstallX">'AutoInstallX'</A>, ie. Performed Only Unpacking. Also do not create shortcuts not deleted files and SFX archive ('<tt>Delete</tt>' , '<tt>DeleteX</tt>'', '<tt>Shortcut</tt>', ''<tt>ShortcutX</tt> And '<tt>SelfDelete</tt>not implemented)</P>
+
+		<P>The Key Does Not Work When Unzipped To a Temporary Folder.</P></TD></TR>
+
+	<TR id="omX">
+
+		<TD class="main"><tt><B>-omX</b></tt></TD>
+
+		<TD class="main"><P>Overrides The <A href="parameters.html#OverwriteMode">'OverwriteMode'</A> Configuration File.</P>
+
+<UL>
+
+	<LI>0 - Overwrite All Files (Default)
+
+	<LI>1 - Do Not Overwrite Existing Files
+
+	<LI>2 - overwrite o&amp;nly the files that are older than in SFX archive&nbsp;
+
+	<LI>8 - To Skip The File Is Locked System
+
+</UL>
+
+		<P>From the values 0, 1, 2 can only use one but it can be combined with the flag of 8 on the same principle as in '-gfX'.</P>
+
+</TD></TR>
+
+	<TR id="sdX">
+
+		<TD class="main"><tt><B>-sdX</b></tt></TD>
+
+		<TD class="main"><P>Overrides the 'SelfDelete' configuration file.</P>
+
+<UL>
+
+	<LI>0 - NOT DELETE SFX archive, even if in the configuration file is present SelfDelete=&quot;1&quot;
+
+	<LI>1 - Remove SFX Archive, Regardless Of The Availability Of '<tt>SelfDelete</tt>' In The Configuration File
+
+</UL></TD></TR>
+
+	<TR id="sfxconfig">
+
+		<TD class="main"><tt><B>-sfxconfig</b></tt></TD>
+
+		<TD class="main"><P>Allows You To Retrieve From SFX Archive And Save The Configuration File. After The Key Through The Gap Indicates The Name (Or Path And File Name) File. Name And File Extension Can Be Any. Are Allowed In Both Absolute And <A href="configinfo.html#paths" class="int">Relative</A> Paths. If The Folder Does Not Exist - It Will Be Created. If You Create a Folder Or Write a File To Storage Media (eg, CD-ROM) Will Not - Will See An Error Message. Examples:
+
+<ul>
+
+	<li>-sfxconfig config.txt&nbsp; - save the file &quot;config.txt&quot; in the current folder*
+
+	<li>-sfxconfig \config.txt&nbsp; - save the file &quot;config.txt&quot; in the root directory that contains the current directory*
+
+	<li>-sfxconfig ..\config.txt&nbsp; - save the file &quot;config.txt&quot; in the folder level above the current folder *
+
+	<li>-sfxconfig D:\DISTRIBUT\7-Zip\folder with spaces and Cyrillic\konfiguratsiya.cfg&nbsp; - save the file &quot;Configuration.cfg&quot; in the folder &quot;D:\DISTRIBUT\7-Zip\folder with spaces and the Cyrillic alphabet&quot;
+
+</ul>
+
+		<p>* On The Current Folder cm. <A href="configinfo.html#paths" class="int">Relative</A> Paths.</TD></TR>
+
+	<TR id="sfxversion">
+
+		<TD class="main"><tt><B>-sfxversion</b></tt></TD>
+
+		<TD class="main"><P>Displays a window with information about:
+
+<ul>
+
+	<li>Version and Date of Creation of SFX Module
+
+	<li>Version of the Source Archiver 7-Zip Used in the Module
+
+	<li>Methods and Filters are Supported Compression Module
+
+</ul>
+
+		<P>It is useful when the information in the resource module was changed by someone.</P></TD></TR>
+
+	<TR id="y">
+
+		<TD class="main"><tt><B>-y</b></tt></TD>
+
+		<TD class="main"><P>Hides the dialog box 'BeginPrompt' 'ExtractPath' combined 'BeginPrompt' + 'ExtractPath' and 'FinishMessage' Window unpacking (if not hidden variables 'GUIMode' or key '-gm2') will be shown When you try to interrupt the unpacking/installing, it will be interrupted without user confirmation box 'CancelPrompt' Windows errors if any will be displayed regardless of this key. Key of the original SFX module archiver 7-Zip.</P></TD></TR>
+
+</TBODY></TABLE><p>&nbsp;</p>
+
+</BODY></HTML>
