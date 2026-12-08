@@ -75,7 +75,9 @@ extern "C" {
  *  4) CMultiStream/CSubStreamInfo 移入 UI/Common 且接口重设计（已 vendor 至本目录）
  */
 #ifndef MY_UNKNOWN_IMP1
-	#define MY_UNKNOWN_IMP1(i)              Z7_COM_UNKNOWN_IMP_1(i)
+	/* Z7_COM_UNKNOWN_IMP_* 的展开以 private: 结尾（AddRef/Release 故意私有），
+	 * 旧版宏不改变访问段，故映射后在尾部重新打开 public: */
+	#define MY_UNKNOWN_IMP1(i)          Z7_COM_UNKNOWN_IMP_1(i) public:
 #endif
 #ifndef INTERFACE_IArchiveOpenCallback
 	#define INTERFACE_IArchiveOpenCallback(x) \
