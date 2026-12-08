@@ -269,7 +269,6 @@ SFX_RESOURCES =					\
 
 7ZIP_OBJS_ASM =					\
 	$(INTERMEDIATE)\7zCrcOpt.obj		\
-	$(INTERMEDIATE)\AesOpt.obj		\
 
 !IFDEF USE_MSVC
 OBJS =						\
