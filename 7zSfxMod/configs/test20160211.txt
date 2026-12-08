@@ -1,12 +1,12 @@
-;!@Install@!UTF-8!
-Title="Переменные 11 %SfxVarModulePlatform% модуля в %%P ОС"
-BeginPrompt="	Проверка переменных %SfxVarModulePlatform% модуля в %%P ОС
+﻿;!@Install@!UTF-8!
+Title="%%P 系统中 %SfxVarModulePlatform% 模块的变量 11"
+BeginPrompt="	检查 %%P 系统中 %SfxVarModulePlatform% 模块的变量
 
-• Нажмите 'OK', переменные будут показаны в окне консоли
+• 点击'确定'，变量将显示在控制台窗口
 
-• Нажмите 'OK', удерживая [Shift], переменные будет
-  сохранены в файл %SystemDrive%\\vars_%SfxVarModulePlatform%_module_on_%%P_OS.txt"
-FinishMessage="Модуль %SfxVarModulePlatform% завершил работу"
+• 按住 [Shift] 点击'确定'，变量将被
+  保存到文件 %SystemDrive%\vars_%SfxVarModulePlatform%_module_on_%%P_OS.txt"
+FinishMessage="模块 %SfxVarModulePlatform% 已完成操作"
 SetEnvironment="cmnd=@Echo Off& Title Module - %SfxVarModulePlatform%, OS - %%P& Echo 	Module - %SfxVarModulePlatform%,	OS - %%P& Echo.& Echo Folders:&Set SfxFolder& Echo.& Echo Vars:&Set SfxVar& Echo %%^M=%%M& Echo %%^P=%%P& Echo %%^S=%%S& Echo %%^T=%%T& Set CommonD& Set MyDoc& Echo UserDesktop=%UserDesktop%& Echo."
 
 ExecuteOnLoad="hidcon:cmd /c Echo Command ExecuteOnLoad>ttt.txt"

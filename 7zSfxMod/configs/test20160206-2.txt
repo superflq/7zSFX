@@ -1,4 +1,4 @@
- ;!@Install@!UTF-8!
+﻿ ;!@Install@!UTF-8!
 Title="Variables %SfxVarModulePlatform% module in %%P OS"
 BeginPrompt="	Check of variables %SfxVarModulePlatform% module in %%P OS
 
@@ -23,13 +23,13 @@ AutoInstall="%%P:fm20:hidcon:cmd /c (%cmnd%)>%SystemDrive%\\vars_%SfxVarModulePl
 GUIMode="2"
 GUIFlags="2+4+8+16+32+2048+4096"
 ;!@InstallEnd@!
-;!@Install@!UTF-8:Language:1049!
-Title="Переменные %SfxVarModulePlatform% модуля в %%P ОС"
-BeginPrompt="	Проверка переменных %SfxVarModulePlatform% модуля в %%P ОС
+;!@Install@!UTF-8:Language:2058!
+Title="%%P 系统中 %SfxVarModulePlatform% 模块的变量"
+BeginPrompt="	检查 %%P 系统中 %SfxVarModulePlatform% 模块的变量
 
-• Нажмите 'OK', переменные будут показаны в окне консоли
+• 点击'确定'，变量将显示在控制台窗口
 
-• Нажмите 'OK', удерживая [Shift], переменные будет
-  сохранены в файл %SystemDrive%\\vars_%SfxVarModulePlatform%_module_on_%%P_OS.txt"
-FinishMessage="Модуль %SfxVarModulePlatform% завершил работу"
-;!@InstallEnd@:Language:1049!
+• 按住 [Shift] 点击'确定'，变量将被
+  保存到文件 %SystemDrive%\\vars_%SfxVarModulePlatform%_module_on_%%P_OS.txt"
+FinishMessage="模块 %SfxVarModulePlatform% 已完成操作"
+;!@InstallEnd@:Language:2058!
