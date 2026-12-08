@@ -12,7 +12,7 @@
 | 阶段 | 状态 | 内容 |
 | --- | --- | --- |
 | 阶段 1 | 已完成 | 保持 build 3900 的功能与版本（底层 7-Zip 15.14），把源码字符串、对话框资源、帮助站点全部中文化；用现代 MSVC + GitHub Actions 重新构建（Release `v1.7.1514.3900`） |
-| 阶段 2 | 已完成 | 底层内核整体升级为官方 [7-Zip 26.06](https://www.7-zip.org/)（2026-11-07 发布），完成 7zSfxMod 源码 API 移植并通过 CI 全量构建与功能测试；模块版本升为 2.0.2606.0001 |
+| 阶段 2 | 已完成 | 底层内核整体升级为官方 [7-Zip 26.06](https://www.7-zip.org/)（2026-11-07 发布），完成 7zSfxMod 源码 API 移植并通过 CI 全量构建与功能测试；模块版本升为 2.0.2606.0001（主线 Release `v2.0.2606.0001`） |
 
 ## 功能特性
 
@@ -26,6 +26,14 @@
 ## 快速开始
 
 从 [Releases](https://github.com/superflq/7zSFX/releases) 下载模块，然后按如下顺序拼接：
+
+**Release 一览**（版本号体系 `v<大版本>.<内核版本>.<迭代号>`）：
+
+| Release | 定位 |
+|---|---|
+| [`v2.0.2606.0001`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0001) | **主线最新**：10 模块 + 2.0 版中文 CHM + 拆分器 |
+| [`v2.0.2606.0000`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0000) | 26.06 移植初始存档（14 模块，含已移除的 Deflate/PPMd） |
+| [`v1.7.1514.3900`](https://github.com/superflq/7zSFX/releases/tag/v1.7.1514.3900) | 阶段 1 中文完整版（12 模块 + 1.7 版中文 CHM） |
 
 ```bat
 copy /b 7zsd_LZMA2_x86.sfx + config.txt + archive.7z installer.exe
