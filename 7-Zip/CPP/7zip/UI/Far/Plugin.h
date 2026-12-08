@@ -1,7 +1,7 @@
 // 7zip/Far/Plugin.h
 
-#ifndef __7ZIP_FAR_PLUGIN_H
-#define __7ZIP_FAR_PLUGIN_H
+#ifndef ZIP7_INC_7ZIP_FAR_PLUGIN_H
+#define ZIP7_INC_7ZIP_FAR_PLUGIN_H
 
 #include "../../../Common/MyCom.h"
 
@@ -31,6 +31,12 @@ class CPlugin
   NWindows::NFile::NFind::CFileInfo m_FileInfo;
 
   UString _archiveTypeName;
+
+public:
+
+  bool PasswordIsDefined;
+  UString Password;
+private:
   
   InfoPanelLine m_InfoLines[kNumInfoLinesMax];
 
@@ -38,9 +44,9 @@ class CPlugin
   char m_CurrentDirBuffer[1024];
   char m_PannelTitleBuffer[1024];
 
-  AString PanelModeColumnTypes;
-  AString PanelModeColumnWidths;
-  // PanelMode _PanelMode;
+  // AString PanelModeColumnTypes;
+  // AString PanelModeColumnWidths;
+  // PanelMode _panelMode;
   void AddColumn(PROPID aPropID);
 
   void EnterToDirectory(const UString &dirName);
@@ -50,10 +56,7 @@ class CPlugin
 
 public:
 
-  bool PasswordIsDefined;
-  UString Password;
-
-  CPlugin(const FString &fileName, CAgent *agent, UString archiveTypeName);
+  CPlugin(const FString &fileName, CAgent *agent Z7_lifetimebound, UString archiveTypeName);
   ~CPlugin();
 
   void ReadPluginPanelItem(PluginPanelItem &panelItem, UInt32 itemIndex);
@@ -62,7 +65,7 @@ public:
   void FreeFindData(PluginPanelItem *panelItem,int ItemsNumber);
   int SetDirectory(const char *aszDir, int opMode);
   void GetOpenPluginInfo(struct OpenPluginInfo *info);
-  int DeleteFiles(PluginPanelItem *panelItems, int itemsNumber, int opMode);
+  int DeleteFiles(PluginPanelItem *panelItems, unsigned itemsNumber, int opMode);
 
   HRESULT ExtractFiles(
       bool decompressAllItems,
@@ -74,19 +77,19 @@ public:
       const UString &destPath,
       bool passwordIsDefined, const UString &password);
 
-  NFar::NFileOperationReturnCode::EEnum GetFiles(struct PluginPanelItem *panelItem, int itemsNumber,
+  NFar::NFileOperationReturnCode::EEnum GetFiles(struct PluginPanelItem *panelItem, unsigned itemsNumber,
       int move, char *destPath, int opMode);
   
   NFar::NFileOperationReturnCode::EEnum GetFilesReal(struct PluginPanelItem *panelItems,
-      int itemsNumber, int move, const char *_aDestPath, int opMode, bool showBox);
+      unsigned itemsNumber, int move, const char *_aDestPath, int opMode, bool showBox);
 
-  NFar::NFileOperationReturnCode::EEnum PutFiles(struct PluginPanelItem *panelItems, int itemsNumber,
+  NFar::NFileOperationReturnCode::EEnum PutFiles(struct PluginPanelItem *panelItems, unsigned itemsNumber,
       int move, int opMode);
   HRESULT CreateFolder();
 
   HRESULT ShowAttributesWindow();
 
-  int ProcessKey(int key, unsigned int controlState);
+  int ProcessKey(int key, unsigned controlState);
 };
 
 HRESULT CompressFiles(const CObjectVector<PluginPanelItem> &pluginPanelItems);
