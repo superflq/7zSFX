@@ -15,16 +15,8 @@
 #include "7zSfxModInt.h"
 
 #ifdef _MSC_VER
-	#if defined(_WIN32) && !defined(_DEBUG) && defined(_MSC_VER_OK) && defined(_SFX_USE_CUSTOM_MSVCRT)
-		// only MS VC, only release versions
-		#if !defined(_WIN64) && defined(_M_IX86)
-#pragma comment( lib, "S:/Develop/Lib/Custom/x86/msvcrt.lib" )
-		#elif defined(_WIN64) && defined(_M_X64)
-#pragma comment( lib, "S:/Develop/Lib/Custom/x64/msvcrt.lib" )
-		#endif // platform
-	#else
-		#pragma comment( lib, "msvcrt.lib" )
-	#endif // defined(_WIN32) && !defined(_DEBUG) && defined(_MSC_VER_OK) && defined(_SFX_USE_CUSTOM_MSVCRT)
+	// 使用当前 Visual Studio/Windows SDK 提供的 CRT 导入库，不再依赖作者本地 S:/Develop 目录
+	#pragma comment( lib, "msvcrt.lib" )
 
 	#if _MSC_VER == 1900
 // sample new & delete operators
