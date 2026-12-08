@@ -234,6 +234,8 @@ SFX_RESOURCES =					\
 	$(INTERMEDIATE)\FileIO.obj		\
 	$(INTERMEDIATE)\PropVariant.obj		\
 	$(INTERMEDIATE)\FileDir.obj		\
+	$(INTERMEDIATE)\FileFind.obj		\
+	$(INTERMEDIATE)\FileName.obj		\
 	$(INTERMEDIATE)\System.obj			\
 
 7ZIP_OBJS_COMMON =				\
