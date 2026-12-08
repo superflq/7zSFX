@@ -107,6 +107,7 @@ CFLAGS = $(CFLAGS)			\
 	-DEXTRACT_ONLY			\
 	-DZ7_EXTRACT_ONLY		\
 	-DZ7_SFX				\
+	-DZ7_ST					\
 	-D_NO_EXCEPTIONS		\
 	-D_SFX				\
 	-D_MT				\
@@ -276,6 +277,7 @@ SFX_RESOURCES =					\
 	$(INTERMEDIATE)\7zCrc.obj		\
 	$(INTERMEDIATE)\Alloc.obj		\
 	$(INTERMEDIATE)\CpuArch.obj		\
+	$(INTERMEDIATE)\Threads.obj		\
 
 7ZIP_OBJS_ASM =					\
 	$(INTERMEDIATE)\7zCrcOpt.obj		\
