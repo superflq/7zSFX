@@ -1,63 +1,87 @@
-# 7zSFX 中文版（superflq/7zSFX）
+# 7zSFX 中文版
 
-修改版 7-Zip SFX 模块（7zSD）——用于制作 Windows 安装包的中文翻新型分支。
+[![Build 7zSFX Chinese Modules](https://github.com/superflq/7zSFX/actions/workflows/build.yml/badge.svg)](https://github.com/superflq/7zSFX/actions/workflows/build.yml)
+[![License: LGPL-2.1-or-later](https://img.shields.io/badge/license-LGPL--2.1--or--later-blue.svg)](7-Zip/DOC/copying.txt)
 
-本项目基于 [OlegScherbakov/7zSFX](https://github.com/OlegScherbakov/7zSFX)（最后更新于 2018 年，7zSD 1.7.0 build 3900，底层为 7-Zip 15.14）进行翻新：
+**7zSD 1.7.0 build 3900** 的中文翻新分支：把上游的英文/俄文界面、资源与帮助文档完整中文化，并用 GitHub Actions 自动编译出可直接使用的 SFX 模块。
 
-- **阶段 1（当前）**：保持原有功能与版本，将全部俄语内容（源码字符串、资源、注释、帮助文档）以英文为对照**中文化**；
-- **阶段 2（计划）**：参考 [7-Zip 官网](https://www.7-zip.org/) 与 [myfreeer/7z-build-nsis](https://github.com/myfreeer/7z-build-nsis)，将底层升级到新版 7-Zip，并使用现代工具链（VS2022）构建；
-- **持续**：由 GitHub Actions 自动编译全部 6 种模块（Deflate / LZMA / LZMA2 / PPMd / All / Dialogs）× 2 种架构（x86 / x64），push 自动出构建产物、打 tag 自动发布 Release。
+本项目不是 7-Zip 官方项目，也不替代官方 `7z.sfx`。
 
-## 这是什么
+## 项目目标
 
-SFX（自解压）模块是可以挂在 7z 压缩包前面的一个小型 EXE 骨架，双击后解压并执行配置文件里定义的操作。7zSD 相比官方 7z.sfx 增加了完整的安装器能力：
+| 阶段 | 状态 | 内容 |
+| --- | --- | --- |
+| 阶段 1 | 已完成 | 保持 build 3900 的功能与版本，把源码字符串、对话框资源、帮助站点全部中文化；用现代 MSVC + GitHub Actions 重新构建 |
+| 阶段 2 | 计划中 | 参考 [7-Zip 官网](https://www.7-zip.org/) 与 [myfreeer/7z-build-nsis](https://github.com/myfreeer/7z-build-nsis)，将底层升级到新版 7-Zip 并使用现代工具链重构 |
 
-- 配置文件驱动：`BeginPrompt` / `ExtractPath` / `ExtractDialog` / `FinishMessage` 等对话框随意组合
-- `RunProgram` 顺序执行多个安装程序（exe / msi / reg / bat 等）
-- `AutoInstall` / `AutoInstallX`：用命令行开关切换预定义安装场景，可完全静默
-- `Shortcut` 创建快捷方式、`SfxFolderNN` 特殊目录、分卷、密码（SFX_CRYPTO）、解压前自检等
+## 功能特性
 
-## 目录结构
+- 配置文件驱动：`BeginPrompt` / `ExtractPath` / `ExtractDialog` / `FinishMessage` 等对话框可自由组合
+- `RunProgram` 可顺序执行多个安装程序（exe / msi / reg / bat 等），支持 `hidcon`、`nowait`、`fmX` 等前缀
+- `AutoInstall` / `AutoInstallX`：用命令行开关切换预定义安装场景，可做全静默安装
+- 支持快捷方式创建（`Shortcut`）、特殊目录（`SfxFolderNN`）、分卷、密码（`SFX_CRYPTO`）等
+- 界面提示、错误信息与帮助文档均为中文；界面语言 ID 为简体中文 `0x804`
+- 每次 push 自动构建 **x86 / x64 × 6 种模块 = 12 个 `.sfx`**；打 `v*` tag 自动创建 Release 并上传产物
 
-```
-7-Zip/        7-Zip 15.14 源码树（构建 SFX 所需的解压内核与公共库）
-7zSfxMod/     7zSD 模块源码（本项目核心,含中文语言表）
-  sources/    C++ 源文件
-    langstrs.cpp   ← 界面/错误提示语言表(中/英对照)
-    res/7zSfxMod.rc2  ← 对话框资源(使用 %SfxStringNN% 占位符)
-  configs/    示例与工具配置
-docs/         中文帮助文档(改造自上游英文文档)
-.github/
-  workflows/  GitHub Actions 自动构建
-```
+## 快速开始
 
-## 构建
-
-### 本地（需 Visual Studio 2017+ 任意版含 Build Tools）
+从 [Releases](https://github.com/superflq/7zSFX/releases) 下载模块，然后按如下顺序拼接：
 
 ```bat
-:: 在 "x86 Native Tools Command Prompt" 中（构建 64 位用 x64 prompt）
-cd 7zSfxMod
-Make7zsd.cmd /x86 /all
-Make7zsd.cmd /x64 /all
-:: 产物在 ..\output\*.sfx
-```
-
-### 在线（推荐）
-
-直接 push 到 GitHub,Actions 会自动构建并上传产物；打形如 `v1.7.0-cn.1` 的 tag 会自动创建 Release。
-
-## SFX 成品的用法
-
-模块本身只是骨架，需要与配置文件、7z 档案按顺序拼接成 exe：
-
-```
 copy /b 7zsd_LZMA2_x86.sfx + config.txt + archive.7z installer.exe
 ```
 
-配置文件以 `;!@Install@!UTF-8!` 开头、`;!@InstallEnd@!` 结尾，全部参数说明见 `docs/`。
+配置文件示例：
 
-## 许可
+```ini
+;!@Install@!UTF-8!
+Title="我的安装包"
+BeginPrompt="是否继续安装？"
+ExtractDialogText="正在解压，请稍候……"
+RunProgram="setup.exe /s"
+FinishMessage="安装完成"
+;!@InstallEnd@!
+```
 
-7-Zip 与 7zSD 均基于 **GNU LGPL** 发布，本分支同样以 LGPL 释出。
-原模块作者：Oleg N. Scherbakov（http://7zsfx.info）。中文翻译与 CI 由本项目维护。
+完整参数、前缀、开关与示例见 [`docs/index.html`](docs/index.html)。
+
+## 构建
+
+### 本地构建
+
+需要 Visual Studio 2017 或更新版本（含 Build Tools）与 Windows SDK。在 “x86 Native Tools Command Prompt” 或 “x64 Native Tools Command Prompt” 中执行：
+
+```bat
+cd 7zSfxMod
+Make7zsd.cmd /x86 /deflate /lzma /lzma2 /ppmd /all /dialogs
+Make7zsd.cmd /x64 /deflate /lzma /lzma2 /ppmd /all /dialogs
+```
+
+产物位于仓库根目录的 `output\*.sfx`。
+
+### 在线构建（推荐）
+
+直接 push 到 `main` 即会触发 [GitHub Actions](https://github.com/superflq/7zSFX/actions)，构建产物以 artifact 形式上传；推送形如 `v1.7.0-cn.1` 的 tag 会自动创建 Release 并附加全部模块。
+
+## 目录结构
+
+```text
+7-Zip/          7-Zip 15.14 源码树（解压内核与公共库）
+7zSfxMod/       7zSD 模块源码（本项目核心）
+  sources/      C++ 源文件；langstrs.cpp 为中文语言表
+  configs/      示例配置文件
+docs/           中文帮助站点（入口 index.html）
+.github/workflows/  GitHub Actions 构建与发布工作流
+ABOUT.md        项目背景、贡献者与许可摘要
+```
+
+## 许可与致谢
+
+本项目是 7zSD 的中文翻新分支，整体沿用其许可：**GNU Lesser General Public License v2.1 或更高版本（LGPL-2.1-or-later）**。
+
+- **7-Zip**：Copyright (C) 1999-2015 Igor Pavlov。许可摘要见 [`7-Zip/DOC/License.txt`](7-Zip/DOC/License.txt)，完整文本见 [`7-Zip/DOC/copying.txt`](7-Zip/DOC/copying.txt)。
+- **7zSD**：Copyright (C) Oleg N. Scherbakov（<http://7zsfx.info>）。上游模块说明见 [`docs/intro.html`](docs/intro.html)。
+- `7-Zip/CPP/7zip/Compress/Rar*` 相关文件在 LGPL 之外还附带 **unRAR 限制**，详见 [`7-Zip/DOC/unRarLicense.txt`](7-Zip/DOC/unRarLicense.txt)。
+- 本分支的中文翻译、构建适配与 CI 配置：Copyright (C) 2026 superflq contributors，按同一 LGPL-2.1-or-later 许可发布。修改内容见 Git 历史与源码注释。
+
+> LGPL 要求保留原版权及许可声明、对修改作出显著说明；分发二进制模块时应同时提供对应源码或获取方式，并附带上述许可文件。更多背景见 [`ABOUT.md`](ABOUT.md)。

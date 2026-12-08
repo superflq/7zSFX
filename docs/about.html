@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+	<head>
+		<title>关于本项目</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link href="common/styles.css" type="text/css" rel=stylesheet>
+		<script language="javascript" src="common/scripts.js" type="text/javascript"></script>
+		<script language="javascript" src="misc/menu.js" type="text/javascript"></script>
+	</head>
+
+<body onLoad="OnLoadBody()">
+
+<h2>关于 7zSFX 中文版</h2>
+
+<p>本项目源自 <a href="https://github.com/OlegScherbakov/7zSFX" target="_blank" class="ext">OlegScherbakov/7zSFX</a>。上游最后更新于 2018 年，最新模块为 <b>7zSD 1.7.0 build 3900</b>，底层基于 7-Zip 15.14。它功能强大但长期未维护：界面和帮助以英文/俄文为主，构建脚本依赖作者本机路径，老版本 MSVC 才能编译。</p>
+
+<p>本分支希望让这个经典模块继续可用：先完整中文化并保持原有功能，再用现代工具链和 GitHub Actions 把它编译出来、发布出去。</p>
+
+<h3>阶段 1（已完成）</h3>
+<ul>
+	<li>约 45 条界面字符串完整翻译为简体中文，语言 ID 改为 <tt>0x804</tt></li>
+	<li>帮助站点全部页面中文化，并补齐样式、脚本与截图资源</li>
+	<li>移除作者本地路径，适配现代 MSVC 与 Windows SDK</li>
+	<li>每次 push 自动构建 x86 / x64 各 6 种模块；推送 <tt>v*</tt> tag 自动创建 Release</li>
+</ul>
+
+<h3>阶段 2（计划中）</h3>
+<ul>
+	<li>参考新版 7-Zip 与现代构建方法，升级底层源码</li>
+	<li>在保持配置文件兼容的前提下重构代码</li>
+</ul>
+
+<h3>版本与许可</h3>
+<p>模块版本仍沿用 <b>1.7.0 build 3900</b> 表示功能基线；Release 采用 <tt>v1.7.0-cn.N</tt> 形式。整体许可为 <b>GNU LGPL v2.1 或更高版本</b>，完整文本见 <a href="../7-Zip/DOC/copying.txt" class="int">copying.txt</a>（仓库根目录）。RAR 相关文件另受 <a href="../7-Zip/DOC/unRarLicense.txt" class="int">unRAR 限制</a>约束。</p>
+
+<p>项目背景、贡献者与许可详情另见仓库根目录的 <a href="https://github.com/superflq/7zSFX/blob/main/ABOUT.md" target="_blank" class="ext">ABOUT.md</a> 与 <a href="https://github.com/superflq/7zSFX/blob/main/README.md" target="_blank" class="ext">README.md</a>。</p>
+
+</body>
+</html>

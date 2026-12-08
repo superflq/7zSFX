@@ -10,6 +10,7 @@ function SetMenuData( menuFlags )
 	strMenuData += "<HR>";
 	strMenuData += "<table class='menu'>";
 	strMenuData += CreateMenuItem( "改造模块", "intro.html", "icon1.ico" );
+	strMenuData += CreateMenuItem( "关于本项目", "about.html", "icon1.ico" );
 	strMenuData += CreateMenuItem( "配置文件", "configinfo.html", "icon3.ico" );
 	if( menuFlags&1 )
 	{
