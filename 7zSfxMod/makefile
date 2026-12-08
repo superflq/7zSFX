@@ -105,6 +105,8 @@ CFLAGS = $(CFLAGS)			\
 	-DUNICODE			\
 	-D_UNICODE			\
 	-DEXTRACT_ONLY			\
+	-DZ7_EXTRACT_ONLY		\
+	-DZ7_SFX				\
 	-D_NO_EXCEPTIONS		\
 	-D_SFX				\
 	-D_MT				\
@@ -211,6 +213,7 @@ SFX_OBJS = 					\
 	$(INTERMEDIATE)\SfxDialogs.obj		\
 	$(INTERMEDIATE)\SfxInStream.obj		\
 	$(INTERMEDIATE)\MultiStream.obj		\
+	$(INTERMEDIATE)\Guids.obj			\
 	$(INTERMEDIATE)\SfxTest.obj		\
 	$(INTERMEDIATE)\strings.obj		\
 
@@ -312,6 +315,9 @@ $(SFX_OBJS): $(SOURCES_SFX)/$(*B).cpp
 
 $(SFX_OBJS_METHODS): $(SOURCES_SFX)/methods/$(*B).cpp
 	$(COMPL_METHODS)
+
+$(INTERMEDIATE)\Guids.obj: $(SOURCES_SFX)/Guids.cpp
+	$(COMPL_CPP)
 
 $(INTERMEDIATE)\7zSfxMod.res: $(SOURCES_SFX)/7zSfxMod.rc
 	$(COMPL_RC)

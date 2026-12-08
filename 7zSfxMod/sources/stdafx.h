@@ -51,7 +51,8 @@
 #include <commctrl.h>
 #include <shlobj.h>
 #include <shellapi.h>
-#include <initguid.h>
+/* 7zSFX-cn: 26.06 下 INITGUID 只能在一个编译单元定义（见 sources/Guids.cpp），
+ * 不能在 PCH 头中包含 <initguid.h>，否则每个 TU 重复定义接口 IID */
 #include <richedit.h>
 
 
