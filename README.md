@@ -3,7 +3,7 @@
 [![Build 7zSFX Chinese Modules](https://github.com/superflq/7zSFX/actions/workflows/build.yml/badge.svg)](https://github.com/superflq/7zSFX/actions/workflows/build.yml)
 [![License: LGPL-2.1-or-later](https://img.shields.io/badge/license-LGPL--2.1--or--later-blue.svg)](7-Zip/DOC/copying.txt)
 
-**7zSD 1.7.0 build 3900** 的中文翻新分支：把上游的英文/俄文界面、资源与帮助文档完整中文化，并用 GitHub Actions 自动编译出可直接使用的 SFX 模块。阶段 2 起底层解压内核升级为 **7-Zip 26.06**（模块版本 2.0.0 build 2606）。
+**7zSD 1.7.0 build 3900** 的中文翻新分支：把上游的英文/俄文界面、资源与帮助文档完整中文化，并用 GitHub Actions 自动编译出可直接使用的 SFX 模块。阶段 2 起底层解压内核升级为 **7-Zip 26.06**（模块版本 2.0.2606.0001）。
 
 本项目不是 7-Zip 官方项目，也不替代官方 `7z.sfx`。
 
@@ -12,7 +12,7 @@
 | 阶段 | 状态 | 内容 |
 | --- | --- | --- |
 | 阶段 1 | 已完成 | 保持 build 3900 的功能与版本（底层 7-Zip 15.14），把源码字符串、对话框资源、帮助站点全部中文化；用现代 MSVC + GitHub Actions 重新构建 |
-| 阶段 2 | 已完成 | 底层内核整体升级为官方 [7-Zip 26.06](https://www.7-zip.org/)（2026-11-07 发布），完成 7zSfxMod 源码 API 移植并通过 CI 全量构建与功能测试；模块版本升为 2.0.0 |
+| 阶段 2 | 已完成 | 底层内核整体升级为官方 [7-Zip 26.06](https://www.7-zip.org/)（2026-11-07 发布），完成 7zSfxMod 源码 API 移植并通过 CI 全量构建与功能测试；模块版本升为 2.0.2606.0001 |
 
 ## 功能特性
 
@@ -47,8 +47,8 @@ FinishMessage="安装完成"
 
 ### 中文帮助文档（CHM）与拆分器
 
-- **`7zsd_chm_200_2606_cn.7z`**：2.0.0 版（build 2606）模块帮助文档 CHM 的完整中文翻译，覆盖配置文件参数、变量、CSIDL 常量、命令行开关与使用示例，可离线查阅。配置参数与 1.7 版无变化，版本历史已同步至 2.0.0。见 [Releases](https://github.com/superflq/7zSFX/releases) 或 [`docs/files/`](docs/files/)。
-- **`7zsd_chm_170_3900_cn.7z`**：1.7 版（build 3900）历史文档存档（配置参数与 2.0.0 一致）。
+- **`7zsd_chm_200_2606_cn.7z`**：2.0.2606.0001 版模块帮助文档 CHM 的完整中文翻译，覆盖配置文件参数、变量、CSIDL 常量、命令行开关与使用示例，可离线查阅。配置参数与 1.7 版无变化，版本历史已同步至 2.0.2606.0001。见 [Releases](https://github.com/superflq/7zSFX/releases) 或 [`docs/files/`](docs/files/)。
+- **`7zsd_chm_170_3900_cn.7z`**：1.7 版（build 3900）历史文档存档（配置参数与 2.0.2606.0001 一致）。
 - **`7z_splitter_cn_1017.7z`**：7z SFX 归档拆分器（0.2 build 1017）中文版，可把拼接好的 SFX 安装包重新拆分为 SFX 模块、配置文件与 7z 归档三部分；包含中文界面 `7ZSplit_CN.exe` 与原版对照。
 
 CHM 由上游俄语文档（7zsd_chm_170_3900_ru）翻译而来；拆分器为闭源小工具，通过二进制资源与字符串本地化实现中文界面。CHM 内部采用 GBK 编码（与上游俄语版使用 windows-1251 的做法一致），在简体中文 Windows 上双击即可正常显示标题、目录与正文。
@@ -70,7 +70,7 @@ CHM 由上游俄语文档（7zsd_chm_170_3900_ru）翻译而来；拆分器为�
 - **新项目首选 `7zsd_LZMA2` 或 `7zsd_LZMA2_Dialogs`**：LZMA2 是 7-Zip 当前默认压缩方法，压缩比与速度综合最优，且两个变体都同时内含 LZMA 解码器，归档头压缩（默认开启）不受影响。
 - 需要**附加对话框**（密码输入框、覆盖确认等 `_SFXTOOLS` 界面元素）时选带 `Dialogs` 的变体。
 - 归档来源不可控（可能含 Deflate/PPMd 方法）时用 `7zsd_All`。
-- **Deflate / PPMd 专用模块已在 v2.0.0-cn.2 移除**：两者均为遗留压缩方法，专用模块必须配合 `-mhc=off` 打包（不含 LZMA 解码器，读不了压缩归档头），很容易踩坑，且比 LZMA2 变体只小几 KB。若确需解压 Deflate/PPMd 压缩的归档，请使用 `7zsd_All`（仍内含全部解码器）；需要这两个旧模块文件本身，可从历史 Release（v2.0.0-cn.1 及更早）获取。
+- **Deflate / PPMd 专用模块已在 v2.0.2606.0001 移除**：两者均为遗留压缩方法，专用模块必须配合 `-mhc=off` 打包（不含 LZMA 解码器，读不了压缩归档头），很容易踩坑，且比 LZMA2 变体只小几 KB。若确需解压 Deflate/PPMd 压缩的归档，请使用 `7zsd_All`（仍内含全部解码器）；需要这两个旧模块文件本身，可从历史 Release（v2.0.0-cn.1 及更早）获取。
 - `7zsd_LZMA` 专用模块的意义同样在下降（`7zsd_LZMA2` 已完整覆盖其能力），仅在对体积极致敏感时可选用。
 
 > 参考：官方 7-Zip 26.06 自带的 SFX 有 `7zSD.sfx`（安装器型，本项目的修改基础）、`7z.sfx`（纯 GUI 解压）与 `7zCon.sfx`（控制台解压）。本项目暂不提供控制台型 SFX，如有需要可作为后续迭代方向。
@@ -84,7 +84,7 @@ CHM 由上游俄语文档（7zsd_chm_170_3900_ru）翻译而来；拆分器为�
 | `7zsd_LZMA` / `7zsd_LZMA2` / `7zsd_LZMA_Dialogs` / `7zsd_LZMA2_Dialogs` | `-m0=LZMA` / `-m0=LZMA2`（推荐，默认即可） |
 | `7zsd_All` | 任意方法均可（含 Deflate/PPMd 压缩的旧归档） |
 
-> 旧版含 `7zsd_Deflate` / `7zsd_PPMd`（须 `-m0=... -mhc=off`），已于 v2.0.0-cn.2 移除，仅可从历史 Release 获取。
+> 旧版含 `7zsd_Deflate` / `7zsd_PPMd`（须 `-m0=... -mhc=off`），已于 v2.0.2606.0001 移除，仅可从历史 Release 获取。
 
 ## 构建
 
@@ -102,7 +102,7 @@ Make7zsd.cmd /x64 /lzma /lzma2 /all /dialogs /lzma2dialogs
 
 ### 在线构建（推荐）
 
-直接 push 到 `main` 即会触发 [GitHub Actions](https://github.com/superflq/7zSFX/actions)，构建产物以 artifact 形式上传；推送形如 `v2.0.0-cn.1` 的 tag 会自动创建 Release 并附加全部模块。
+直接 push 到 `main` 即会触发 [GitHub Actions](https://github.com/superflq/7zSFX/actions)，构建产物以 artifact 形式上传；推送形如 `v2.0.2606.0001` 的 tag 会自动创建 Release 并附加全部模块。
 
 ## 目录结构
 

@@ -343,16 +343,17 @@
 /*						Correct 'x86' and 'x64' prefixes workflow			 */
 /*						for 'RunProgram'									 */
 /*---------------------------------------------------------------------------*/
-#define VERSION_H_REVISION 2606
+/* 7zSFX-cn 版本号体系：2.0.2606.0001 —— 2.0 大版本 / 2606 对应 7-Zip 内核版本 / 0001 迭代号 */
+#define VERSION_H_REVISION 0001
 #define VERSION_REVISION VERSION_H_REVISION
 
 #ifndef _VERSION_H_INCLUDED_
 #define _VERSION_H_INCLUDED_
 
 /* 7zSFX-cn 阶段2：底层内核整体升级为 7-Zip 26.06（官方 ip7z/7zip），
- * 模块功能代码仍为 7zSfxMod 1.7.0 build 3900 的移植版，故模块版本升为 2.0.0 */
-#define VERSION_SFX_NUM_TEXT		"2.0.0"
-#define VERSION_SFX_NUM_BIN			2,0,0,VERSION_REVISION
+ * 模块功能代码仍为 7zSfxMod 1.7.0 build 3900 的移植版 */
+#define VERSION_SFX_NUM_TEXT		"2.0.2606"
+#define VERSION_SFX_NUM_BIN			2,0,2606,VERSION_REVISION
 #define VERSION_SFX_DATE_EN			"December 8, 2026"
 #define VERSION_SFX_DATE_CN			"2026年12月8日"
 #define VERSION_SFX_BRANCH_EN		"cn"
