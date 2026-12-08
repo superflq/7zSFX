@@ -15,6 +15,7 @@ snapshots/
 *.sfx
 *.exe
 *.7z
+!docs/files/*.7z
 
 # ---- Visual Studio / IDE ----
 *.user

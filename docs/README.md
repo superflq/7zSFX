@@ -11,6 +11,11 @@
 - `examples.html` — 使用示例
 - `icon.html` — 更换 SFX 图标
 - `history.html` — 版本历史
-- `download.html` — 下载页（指向 Release）
+- `download.html` — 下载页（优先指向本项目的 Release，附上游历史存档）
+
+目录说明：
+- `common/` — 页面样式与框架脚本
+- `misc/` — 菜单脚本及界面截图
+- `files/` — 上游历史版本附件（仅作参考）
 
 打开 `index.html` 开始阅读。

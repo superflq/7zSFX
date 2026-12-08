@@ -10,7 +10,7 @@
 
 <body onLoad="OnLoadBody(1)">
 
-<h2>Configuration file parameters</h2><br>
+<h2>配置文件参数</h2><br>
 
 <table class="main"><tbody>
 	<tr>
@@ -336,7 +336,7 @@ AutoInstall2="hidcon:cmd /c copy Keyb.txt %var9%"
 
 	<tr id="BeginPrompt">
 		<td class="main">
-			<p><b><tt>BeginPrompt</tt>="some_text"</b><br>&nbsp;</p><img alt="BeginPrompt" src="misc/beginprompt1.png">
+			<p><b><tt>BeginPrompt</tt>="some_text"</b><br>&nbsp;</p><img alt="BeginPrompt 参数截图" src="misc/beginprompt1.png">
 		</td>
 		<td class="main">
 			SFX 启动时在对话框窗口中显示一条消息。<em>7-Zip 原版 SFX 参数。</em>
@@ -348,7 +348,7 @@ AutoInstall2="hidcon:cmd /c copy Keyb.txt %var9%"
 
 	<tr id="ExtractPathText">
 		<td class="main">
-			<p><b><tt>ExtractPathText</tt>="some_text"</b><br>&nbsp;</p><img alt="BeginPrompt with ExtractPath" src="misc/beginprompt2.png">
+			<p><b><tt>ExtractPathText</tt>="some_text"</b><br>&nbsp;</p><img alt="BeginPrompt 与 ExtractPath 配合使用" src="misc/beginprompt2.png">
 		</td>
 		<td class="main">
 			可编辑解压路径输入框上方的文字（默认为 "Extraction path:"）。
@@ -359,7 +359,7 @@ AutoInstall2="hidcon:cmd /c copy Keyb.txt %var9%"
 
 	<tr id="ExtractPath">
 		<td class="main">
-			<p><b><tt>ExtractPathTitle</tt>="title_text"</b><br>&nbsp;</p><img alt="ExtractPath" src="misc/extractpath.png">
+			<p><b><tt>ExtractPathTitle</tt>="title_text"</b><br>&nbsp;</p><img alt="ExtractPath 参数截图" src="misc/extractpath.png">
 		</td>
 		<td class="main">
 			更改解压路径对话框窗口的标题（默认为 "Extraction path"）。该参数仅用于独立的解压路径对话框窗口（通过 '<tt>GUIFlags</tt>' 参数的标志 128 调用），如左侧所示。如果标志 128 不存在，'<tt>ExtractPathTitle</tt>' 参数将被忽略。
@@ -370,7 +370,7 @@ AutoInstall2="hidcon:cmd /c copy Keyb.txt %var9%"
 
 	<tr id="ExtractTitle">
 		<td class="main">
-			<p><b><tt>ExtractTitle</tt>="new_title"</b><br>&nbsp;</p><img alt="Progress" src="misc/extractdialog.png">
+			<p><b><tt>ExtractTitle</tt>="new_title"</b><br>&nbsp;</p><img alt="进度窗口" src="misc/extractdialog.png">
 		</td>
 		<td class="main">
 			更改解压对话框窗口的标题（默认为 "Extracting"）。你可以指定类似 "Preparing the installation" 的文字。'<tt>GUIFlags</tt>' 参数的标志 32 会强制在解压对话框中显示图标，如左侧所示。
@@ -399,7 +399,7 @@ AutoInstall2="hidcon:cmd /c copy Keyb.txt %var9%"
 
 	<tr id="CancelPrompt">
 		<td class="main">
-			<p><b><tt>CancelPrompt</tt>="cancel_dialog_text"</b><br>&nbsp;</p><img alt="Cancel" src="misc/cancelprompt.png">
+			<p><b><tt>CancelPrompt</tt>="cancel_dialog_text"</b><br>&nbsp;</p><img alt="取消按钮" src="misc/cancelprompt.png">
 		</td>
 		<td class="main">
 			显示一个对话框，其中包含你选择的文字（默认为 "Really cancel installation?"），用于确认从任意对话框中取消操作。如果 <a href="#GUIFlags">'GUIFlags'</a> 参数中标志 256 不存在，'<tt>CancelPrompt</tt>' 参数被忽略且不显示该窗口。否则，窗口会显示 '<tt>CancelPrompt</tt>' 中指定的文字或默认文字。
@@ -409,7 +409,7 @@ AutoInstall2="hidcon:cmd /c copy Keyb.txt %var9%"
 
 	<tr id="ErrorTitle">
 		<td class="main">
-			<p><b><tt>ErrorTitle</tt>="title_for_errors_windows"</b><br>&nbsp;</p><img alt="Error" src="misc/errortitle.png">
+			<p><b><tt>ErrorTitle</tt>="title_for_errors_windows"</b><br>&nbsp;</p><img alt="错误提示窗口" src="misc/errortitle.png">
 		</td>
 		<td class="main">
 			错误窗口的标题。希望你永远看不到它 <img src="misc/wink.gif" alt="" class="inlineimg">。默认标题为 "7-Zip SFX: error"。
@@ -420,7 +420,7 @@ AutoInstall2="hidcon:cmd /c copy Keyb.txt %var9%"
 
 	<tr id="FinishMessage">
 		<td class="main">
-			<p><b><tt>FinishMessage</tt>="finish_message"</b><br>&nbsp;</p><img alt="Finish" src="misc/finishmessage.png">
+			<p><b><tt>FinishMessage</tt>="finish_message"</b><br>&nbsp;</p><img alt="完成提示窗口" src="misc/finishmessage.png">
 		</td>
 		<td class="main">
 			完成所有操作（解压、程序执行、文件删除、快捷方式创建等）后，会显示一个包含 '<tt>FinishMessage</tt>' 文字的对话框。注意：自动调用任何自动安装（'<tt>AutoInstall</tt>' 或 '<tt>AutoInstallX</tt>'）都会屏蔽完成消息（本模块非常偏向无人值守场景 <img src="misc/smile.gif" alt="" class="inlineimg">）。
@@ -437,7 +437,7 @@ AutoInstall2="hidcon:cmd /c copy Keyb.txt %var9%"
 
 	<tr id="HelpText">
 		<td class="main">
-			<p><tt><b>HelpText</b></tt><b>="some_text"</b><br>&nbsp;</p><img alt="Help" src="misc/helptext.png">
+			<p><tt><b>HelpText</b></tt><b>="some_text"</b><br>&nbsp;</p><img alt="帮助文本窗口" src="misc/helptext.png">
 		</td>
 		<td class="main">
 			可指定帮助文字，通过带 <a href="switches.html#h">'-h'</a> 或 <a href="switches.html#h">'-?'</a> 开关启动 SFX 压缩包来显示。
