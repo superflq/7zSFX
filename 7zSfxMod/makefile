@@ -277,7 +277,6 @@ SFX_RESOURCES =					\
 	$(INTERMEDIATE)\7zCrc.obj		\
 	$(INTERMEDIATE)\Alloc.obj		\
 	$(INTERMEDIATE)\CpuArch.obj		\
-	$(INTERMEDIATE)\Threads.obj		\
 
 7ZIP_OBJS_ASM =					\
 	$(INTERMEDIATE)\7zCrcOpt.obj		\
