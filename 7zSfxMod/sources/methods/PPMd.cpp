@@ -16,7 +16,7 @@
 #ifdef COMPRESS_PPMD
 	#include "7zip\Compress\PPMDDecoder.cpp"
 	#include "7zip\Compress\PPMDRegister.cpp"
-	#include "7zip\Common\CWrappers.cpp"
+	/* CWrappers 已移至 Wrappers.cpp 统一编译 */
 	#include "..\C\Ppmd7.c"
 	#include "..\C\Ppmd7Dec.c"
 #endif

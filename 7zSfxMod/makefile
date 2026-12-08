@@ -213,6 +213,7 @@ SFX_OBJS = 					\
 	$(INTERMEDIATE)\SfxDialogs.obj		\
 	$(INTERMEDIATE)\SfxInStream.obj		\
 	$(INTERMEDIATE)\MultiStream.obj		\
+	$(INTERMEDIATE)\Wrappers.obj		\
 	$(INTERMEDIATE)\SfxTest.obj		\
 	$(INTERMEDIATE)\strings.obj		\
 

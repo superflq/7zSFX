@@ -22,5 +22,9 @@
 			#include "../C/LzmaDec.c"
 		#endif
 		#include "../C/Lzma2Dec.c"
+		/* 7zSFX-cn: 26.06 LZMA2Decoder 使用 Lzma2DecMt 多线程解码 */
+		#include "../C/Lzma2DecMt.c"
+		#include "../C/MtDec.c"
+		#include "../C/Threads.c"
 	}
 #endif
