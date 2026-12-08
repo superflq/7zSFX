@@ -29,6 +29,7 @@
 	<li>底层解压内核整体升级为官方 <b>7-Zip 26.06</b>（2026-11-07 发布），仓库内源码树替换为官方 26.06 版</li>
 	<li>完成 7zSfxMod 源码对新版 7-Zip API 的移植：新增兼容层（COM 宏映射、单 IID 编译单元、补齐 MultiStream/CWrappers）、LZMA2 解码采用 <tt>Z7_ST</tt> 单线程路径等</li>
 	<li>CI 全量构建 12 个模块（x86 / x64 × 6 变体）全部通过，并完成各压缩方法的实际解压功能测试</li>
+	<li>v2.0.0-cn.2：新增 <tt>7zsd_LZMA2_Dialogs</tt>；移除 Deflate / PPMd 专用模块（遗留方法），现有 10 个模块</li>
 	<li>模块版本升为 <b>2.0.0 build 2606</b>；配置文件格式与用法保持完全兼容</li>
 </ul>
 

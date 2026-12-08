@@ -21,7 +21,7 @@
 - `AutoInstall` / `AutoInstallX`：用命令行开关切换预定义安装场景，可做全静默安装
 - 支持快捷方式创建（`Shortcut`）、特殊目录（`SfxFolderNN`）、分卷、密码（`SFX_CRYPTO`）等
 - 界面提示、错误信息与帮助文档均为中文；界面语言 ID 为简体中文 `0x804`
-- 每次 push 自动构建 **x86 / x64 × 6 种模块 = 12 个 `.sfx`**；打 `v*` tag 自动创建 Release 并上传产物
+- 每次 push 自动构建 **x86 / x64 × 5 种模块 = 10 个 `.sfx`**；打 `v*` tag 自动创建 Release 并上传产物
 
 ## 快速开始
 
@@ -61,8 +61,6 @@ CHM 由上游俄语文档（7zsd_chm_170_3900_ru）翻译而来；拆分器为�
 |---|---|---|---|---|
 | `7zsd_LZMA` | Copy、BCJ/BCJ2、Delta、LZMA | ✅ 可用 | ✗ | LZMA1 专用模块，体积最小 |
 | `7zsd_LZMA2` | 上述全部 **+ LZMA2** | ✅ 可用 | ✗ | **推荐**，7-Zip 现代默认压缩 |
-| `7zsd_Deflate` | Copy、Deflate | ❌ 必须 `-mhc=off` | ✗ | 遗留方法（见下方淘汰说明） |
-| `7zsd_PPMd` | Copy、PPMd | ❌ 必须 `-mhc=off` | ✗ | 遗留方法（见下方淘汰说明） |
 | `7zsd_All` | LZMA、LZMA2、Deflate、PPMd 全部 | ✅ 可用 | ✗ | 万能模块，任意 7z 归档都能解 |
 | `7zsd_LZMA_Dialogs` | 同 `7zsd_LZMA` | ✅ 可用 | ✅ | LZMA + 附加交互对话框 |
 | `7zsd_LZMA2_Dialogs` | 同 `7zsd_LZMA2` | ✅ 可用 | ✅ | **推荐** LZMA2 + 附加交互对话框 |
@@ -72,7 +70,7 @@ CHM 由上游俄语文档（7zsd_chm_170_3900_ru）翻译而来；拆分器为�
 - **新项目首选 `7zsd_LZMA2` 或 `7zsd_LZMA2_Dialogs`**：LZMA2 是 7-Zip 当前默认压缩方法，压缩比与速度综合最优，且两个变体都同时内含 LZMA 解码器，归档头压缩（默认开启）不受影响。
 - 需要**附加对话框**（密码输入框、覆盖确认等 `_SFXTOOLS` 界面元素）时选带 `Dialogs` 的变体。
 - 归档来源不可控（可能含 Deflate/PPMd 方法）时用 `7zsd_All`。
-- **Deflate / PPMd 专用模块属于老旧方法，建议淘汰**：它们只比 LZMA2 变体小几 KB，却必须配合 `-mhc=off` 打包（不含 LZMA 解码器，读不了压缩归档头），很容易踩坑。保留仅为兼容历史使用习惯，未来大版本可能移除。
+- **Deflate / PPMd 专用模块已在 v2.0.0-cn.2 移除**：两者均为遗留压缩方法，专用模块必须配合 `-mhc=off` 打包（不含 LZMA 解码器，读不了压缩归档头），很容易踩坑，且比 LZMA2 变体只小几 KB。若确需解压 Deflate/PPMd 压缩的归档，请使用 `7zsd_All`（仍内含全部解码器）；需要这两个旧模块文件本身，可从历史 Release（v2.0.0-cn.1 及更早）获取。
 - `7zsd_LZMA` 专用模块的意义同样在下降（`7zsd_LZMA2` 已完整覆盖其能力），仅在对体积极致敏感时可选用。
 
 > 参考：官方 7-Zip 26.06 自带的 SFX 有 `7zSD.sfx`（安装器型，本项目的修改基础）、`7z.sfx`（纯 GUI 解压）与 `7zCon.sfx`（控制台解压）。本项目暂不提供控制台型 SFX，如有需要可作为后续迭代方向。
@@ -84,11 +82,9 @@ CHM 由上游俄语文档（7zsd_chm_170_3900_ru）翻译而来；拆分器为�
 | 模块 | 打包参数 |
 |---|---|
 | `7zsd_LZMA` / `7zsd_LZMA2` / `7zsd_LZMA_Dialogs` / `7zsd_LZMA2_Dialogs` | `-m0=LZMA` / `-m0=LZMA2`（推荐，默认即可） |
-| `7zsd_All` | 任意方法均可 |
-| `7zsd_Deflate` | `-m0=Deflate -mhc=off` |
-| `7zsd_PPMd` | `-m0=PPMd -mhc=off` |
+| `7zsd_All` | 任意方法均可（含 Deflate/PPMd 压缩的旧归档） |
 
-**`-mhc=off` 不能省**：Deflate、PPMd 专用模块不含 LZMA 解码器，而 7-Zip 默认开启归档头压缩（`-mhc=on`，头用 LZMA 编码），会导致运行时报“该文件不是 7z 压缩包”。内容极少（单文件且头未被压缩）时可能侥幸可用，但请始终显式加上。建议优先使用 LZMA/LZMA2/All 模块，兼容性最好。
+> 旧版含 `7zsd_Deflate` / `7zsd_PPMd`（须 `-m0=... -mhc=off`），已于 v2.0.0-cn.2 移除，仅可从历史 Release 获取。
 
 ## 构建
 
@@ -98,8 +94,8 @@ CHM 由上游俄语文档（7zsd_chm_170_3900_ru）翻译而来；拆分器为�
 
 ```bat
 cd 7zSfxMod
-Make7zsd.cmd /x86 /deflate /lzma /lzma2 /ppmd /all /dialogs /lzma2dialogs
-Make7zsd.cmd /x64 /deflate /lzma /lzma2 /ppmd /all /dialogs /lzma2dialogs
+Make7zsd.cmd /x86 /lzma /lzma2 /all /dialogs /lzma2dialogs
+Make7zsd.cmd /x64 /lzma /lzma2 /all /dialogs /lzma2dialogs
 ```
 
 产物位于仓库根目录的 `output\*.sfx`。

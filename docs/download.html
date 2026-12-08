@@ -45,7 +45,7 @@
 
 	<TD class="main" colspan="4"><P>模块与打包时选用的压缩方法必须匹配（<tt>7z a -sfx&lt;模块&gt; -m0=&lt;方法&gt;</tt>）。
 	推荐使用 <b>LZMA / LZMA2 / All</b> 模块，与新版 7-Zip 默认设置完全兼容。
-	使用 <b>Deflate</b> 或 <b>PPMd</b> 专用模块时必须附加 <tt>-mhc=off</tt> 关闭归档头压缩——这两类模块不含 LZMA 解码器，无法解开默认（<tt>-mhc=on</tt>）被 LZMA 压缩的归档头，运行时会报“该文件不是 7z 压缩包”。详见 <A href="https://github.com/superflq/7zSFX#打包时的压缩方法与归档头重要" target="_blank" class="ext">README 说明</A>。</P></TD></TR>
+	注意：<b>Deflate</b> 与 <b>PPMd</b> 专用模块已在 v2.0.0-cn.2 移除（遗留方法，且必须附加 <tt>-mhc=off</tt> 才能解开压缩归档头，容易出错）。如需解压 Deflate/PPMd 压缩的归档，请使用通用模块 <b>7zsd_All</b>（内含全部解码器）；旧模块文件可从历史 Release 获取。详见 <A href="https://github.com/superflq/7zSFX#模块一览与选型" target="_blank" class="ext">README 说明</A>。</P></TD></TR>
 
 <TR id="beta">
 
@@ -253,7 +253,7 @@
 
 		2026 年 12 月 8 日</P></TD>
 
-		<TD class="main"><P>本项目构建的模块（界面与错误信息中文化），底层内核升级为官方 7-Zip 26.06。包含 12 个模块（6 个 32 位和 6 个 64 位）：LZMA、LZMA2、Deflate、PPMd 各有专用模块，另有支持上述任意方法的通用模块（All）与带额外对话框的模块（LZMA_Dialogs）。从 <A href="https://github.com/superflq/7zSFX/releases" target="_blank" class="ext">GitHub Releases</A> 下载。</P></TD></TR>
+		<TD class="main"><P>本项目构建的模块（界面与错误信息中文化），底层内核升级为官方 7-Zip 26.06。包含 10 个模块（5 个 32 位和 5 个 64 位）：LZMA、LZMA2 各有专用模块，另有支持任意方法的通用模块（All）与带额外对话框的模块（LZMA_Dialogs、LZMA2_Dialogs）。Deflate、PPMd 专用模块已移除（遗留方法），如需解压此类归档请使用 All。从 <A href="https://github.com/superflq/7zSFX/releases" target="_blank" class="ext">GitHub Releases</A> 下载。</P></TD></TR>
 
 	<TR>
 

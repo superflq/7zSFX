@@ -35,7 +35,7 @@ jobs:
         shell: cmd
         run: |
           cd 7zSfxMod
-          Make7zsd.cmd /${{ matrix.arch }} /deflate /lzma /lzma2 /ppmd /all /dialogs /lzma2dialogs /crypto /volumes || exit /b 1
+          Make7zsd.cmd /${{ matrix.arch }} /lzma /lzma2 /all /dialogs /lzma2dialogs /crypto /volumes || exit /b 1
 
       - name: List outputs
         shell: cmd
