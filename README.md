@@ -50,7 +50,7 @@ FinishMessage="安装完成"
 - **`7zsd_chm_170_3900_cn.7z`**：1.7 版（build 3900）模块帮助文档 CHM 的完整中文翻译，覆盖配置文件参数、变量、CSIDL 常量、命令行开关与使用示例，可离线查阅。见 [Releases](https://github.com/superflq/7zSFX/releases) 或 [`docs/files/`](docs/files/)。
 - **`7z_splitter_cn_1017.7z`**：7z SFX 归档拆分器（0.2 build 1017）中文版，可把拼接好的 SFX 安装包重新拆分为 SFX 模块、配置文件与 7z 归档三部分；包含中文界面 `7ZSplit_CN.exe` 与原版对照。
 
-CHM 由上游俄语文档（7zsd_chm_170_3900_ru）翻译而来；拆分器为闭源小工具，通过二进制资源与字符串本地化实现中文界面。
+CHM 由上游俄语文档（7zsd_chm_170_3900_ru）翻译而来；拆分器为闭源小工具，通过二进制资源与字符串本地化实现中文界面。CHM 内部采用 GBK 编码（与上游俄语版使用 windows-1251 的做法一致），在简体中文 Windows 上双击即可正常显示标题、目录与正文。
 
 ### 打包时的压缩方法与归档头（重要）
 
