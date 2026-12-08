@@ -173,7 +173,7 @@ PROG=$(OUTPUT)\$(PROGNAME)
 MANIFEST_FILE=$(SOURCES_SFX)\res\manifest$(PLATFORM_BITS).xml
 
 # custom
-MKDIR=mkdir
+MKDIR=cmd /c md
 SOURCES_SFX=sources
 SOURCES_7ZIP=..\7-Zip
 
