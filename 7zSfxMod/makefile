@@ -213,7 +213,6 @@ SFX_OBJS = 					\
 	$(INTERMEDIATE)\SfxDialogs.obj		\
 	$(INTERMEDIATE)\SfxInStream.obj		\
 	$(INTERMEDIATE)\MultiStream.obj		\
-	$(INTERMEDIATE)\Guids.obj			\
 	$(INTERMEDIATE)\SfxTest.obj		\
 	$(INTERMEDIATE)\strings.obj		\
 
@@ -282,6 +281,7 @@ OBJS =						\
 
 OBJS =	$(OBJS)					\
 	$(SFX_OBJS)				\
+	$(INTERMEDIATE)\Guids.obj			\
 	$(SFX_OBJS_METHODS)			\
 	$(7ZIP_OBJS_WINDOWS)			\
 	$(7ZIP_OBJS_COMMON)			\

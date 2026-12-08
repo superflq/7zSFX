@@ -32,7 +32,9 @@
 #endif // _MSC_VER
 
 #define WIN32_LEAN_AND_MEAN
+#ifndef _WIN32_WINNT
 #define _WIN32_WINNT 0x0500
+#endif
 #define _RICHEDIT_VER	0x0200
 
 #if defined(_MSC_VER) && _MSC_VER == 1200

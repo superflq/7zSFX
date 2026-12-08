@@ -11,4 +11,4 @@
 
 /* stdafx.h 链未包含、但模块代码会引用其 IID 的接口头 */
 #include "7zip/IPassword.h"
-#include "7zip/ICrypto.h"
+#include "7zip/Crypto/MyAes.h" /* 26.06: ICryptoProperties 等声明于此 */
