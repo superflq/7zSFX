@@ -37,7 +37,17 @@
 
 <!-- -->
 
-	<TR id="beta">
+	<TR id="mhc-note">
+
+	<TH class="main" colspan="4"><P>打包提示（重要）</P></TH></TR>
+
+<TR>
+
+	<TD class="main" colspan="4"><P>模块与打包时选用的压缩方法必须匹配（<tt>7z a -sfx&lt;模块&gt; -m0=&lt;方法&gt;</tt>）。
+	推荐使用 <b>LZMA / LZMA2 / All</b> 模块，与新版 7-Zip 默认设置完全兼容。
+	使用 <b>Deflate</b> 或 <b>PPMd</b> 专用模块时必须附加 <tt>-mhc=off</tt> 关闭归档头压缩——这两类模块不含 LZMA 解码器，无法解开默认（<tt>-mhc=on</tt>）被 LZMA 压缩的归档头，运行时会报“该文件不是 7z 压缩包”。详见 <A href="https://github.com/superflq/7zSFX#打包时的压缩方法与归档头重要" target="_blank" class="ext">README 说明</A>。</P></TD></TR>
+
+<TR id="beta">
 
 		<TH class="main" colspan="4"><P>测试版</P></TH></TR>
 

@@ -45,6 +45,19 @@ FinishMessage="安装完成"
 
 完整参数、前缀、开关与示例见 [`docs/index.html`](docs/index.html)。
 
+### 打包时的压缩方法与归档头（重要）
+
+模块与打包所用的 7-Zip 压缩方法必须匹配（用 `7z a -sfx<模块> -m0=<方法>`）：
+
+| 模块 | 打包参数 |
+|---|---|
+| `7zsd_LZMA` / `7zsd_LZMA2` | `-m0=LZMA` / `-m0=LZMA2`（推荐，默认即可） |
+| `7zsd_All` / `7zsd_LZMA_Dialogs` | 任意方法均可 |
+| `7zsd_Deflate` | `-m0=Deflate -mhc=off` |
+| `7zsd_PPMd` | `-m0=PPMd -mhc=off` |
+
+**`-mhc=off` 不能省**：Deflate、PPMd 专用模块不含 LZMA 解码器，而 7-Zip 默认开启归档头压缩（`-mhc=on`，头用 LZMA 编码），会导致运行时报“该文件不是 7z 压缩包”。内容极少（单文件且头未被压缩）时可能侥幸可用，但请始终显式加上。建议优先使用 LZMA/LZMA2/All 模块，兼容性最好。
+
 ## 构建
 
 ### 本地构建
