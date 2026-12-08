@@ -86,5 +86,6 @@ jobs:
             Copy-Item $_.FullName -Destination .
           }
           gh release upload $env:GITHUB_REF_NAME --repo "$env:GITHUB_REPOSITORY" 7zsd-cn-all.zip *.sfx --clobber
+          gh release upload $env:GITHUB_REF_NAME --repo "$env:GITHUB_REPOSITORY" docs/files/7z_splitter_cn_1017.7z docs/files/7zsd_chm_170_3900_cn.7z --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

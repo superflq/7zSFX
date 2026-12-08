@@ -45,6 +45,13 @@ FinishMessage="安装完成"
 
 完整参数、前缀、开关与示例见 [`docs/index.html`](docs/index.html)。
 
+### 中文帮助文档（CHM）与拆分器
+
+- **`7zsd_chm_170_3900_cn.7z`**：1.7 版（build 3900）模块帮助文档 CHM 的完整中文翻译，覆盖配置文件参数、变量、CSIDL 常量、命令行开关与使用示例，可离线查阅。见 [Releases](https://github.com/superflq/7zSFX/releases) 或 [`docs/files/`](docs/files/)。
+- **`7z_splitter_cn_1017.7z`**：7z SFX 归档拆分器（0.2 build 1017）中文版，可把拼接好的 SFX 安装包重新拆分为 SFX 模块、配置文件与 7z 归档三部分；包含中文界面 `7ZSplit_CN.exe` 与原版对照。
+
+CHM 由上游俄语文档（7zsd_chm_170_3900_ru）翻译而来；拆分器为闭源小工具，通过二进制资源与字符串本地化实现中文界面。
+
 ### 打包时的压缩方法与归档头（重要）
 
 模块与打包所用的 7-Zip 压缩方法必须匹配（用 `7z a -sfx<模块> -m0=<方法>`）：
@@ -84,6 +91,7 @@ Make7zsd.cmd /x64 /deflate /lzma /lzma2 /ppmd /all /dialogs
   sources/      C++ 源文件；langstrs.cpp 为中文语言表
   configs/      示例配置文件
 docs/           中文帮助站点（入口 index.html）
+  files/        CHM 中文帮助文档与拆分器中文版等下载存档
 .github/workflows/  GitHub Actions 构建与发布工作流
 ABOUT.md        项目背景、贡献者与许可摘要
 ```
