@@ -233,14 +233,14 @@ bool SaveConfiguration( LPCWSTR lpwszFileName, CSfxStringA & CfgData )
 	COutFileStream	cfg;
 	UInt32 writed;
 	static BYTE utf8prefix[4] = { 0xEF, 0xBB, 0xBF, 0 };
-	if( cfg.Create( lpwszFileName, true ) == false )
+	if( cfg.Create_ALWAYS( lpwszFileName ) /* 7zSFX-cn: 26.06 API */ == false )
 	{
 		CSfxStringU filePath = lpwszFileName;
 		int nPos  = GetDirectorySeparatorPos( filePath );
 		if( nPos < 0 )
 			return false;
 		filePath.ReleaseBuffer( nPos );
-		if( CreateFolderTree( (LPCWSTR)filePath ) == FALSE || cfg.Create( lpwszFileName, true ) == false )
+		if( CreateFolderTree( (LPCWSTR)filePath ) == FALSE || cfg.Create_ALWAYS( lpwszFileName ) /* 7zSFX-cn: 26.06 API */ == false )
 			return false;
 	}
 	CSfxStringA fullCfg;
