@@ -59,9 +59,9 @@ jobs:
       - name: Ensure GitHub Release exists
         shell: pwsh
         run: |
-          gh release view "$env:GITHUB_REF_NAME" 2>$null
+          gh release view "$env:GITHUB_REF_NAME" --repo "$env:GITHUB_REPOSITORY" 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create "$env:GITHUB_REF_NAME" --title "$env:GITHUB_REF_NAME" --notes "由 GitHub Actions 自动编译生成"
+            gh release create "$env:GITHUB_REF_NAME" --repo "$env:GITHUB_REPOSITORY" --title "$env:GITHUB_REF_NAME" --notes "由 GitHub Actions 自动编译生成"
           }
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -85,6 +85,6 @@ jobs:
           Get-ChildItem -Recurse dist -Filter *.sfx | ForEach-Object {
             Copy-Item $_.FullName -Destination .
           }
-          gh release upload $env:GITHUB_REF_NAME 7zsd-cn-all.zip *.sfx --clobber
+          gh release upload $env:GITHUB_REF_NAME --repo "$env:GITHUB_REPOSITORY" 7zsd-cn-all.zip *.sfx --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
