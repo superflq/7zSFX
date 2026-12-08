@@ -1,12 +1,12 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 
-<HTML><HEAD><meta http-equiv="Content-Language" content="en">
+<HTML><HEAD><meta http-equiv="Content-Language" content="zh-CN">
 
-<TITLE>Command line</TITLE>
+<TITLE>命令行开关</TITLE>
 
-<META http-equiv=Content-Type content="text/html; charset=Windows-1251">
+<META http-equiv=Content-Type content="text/html; charset=utf-8">
 
-<LINK href="misc/styles.css" type="text/css" rel=stylesheet>
+<LINK href="common/styles.css" type="text/css" rel=stylesheet>
 
 </HEAD>
 
@@ -14,17 +14,17 @@
 
 
 
-<H2>Command line</H2>
+<H2>命令行开关</H2>
 
 <ul>
 
-	<li>The Module Supports The Command-line. Keys Module Is Not Case Sensitive. There May BeFew And They Are Written Sequentially. For Example Both &quot;sfx.exe -ai -fm1 -gf+256-8&quot; Or So &quot;sfx.exe /ai /fm1 /gf+256-8&quot; And Even So &quot;sfx.exe /Ai -fM1 /GF+256-8&quot;.
+	<li>模块支持命令行。开关<b>不区分大小写</b>。开关可以只写一部分，并按顺序连续书写。例如 &quot;sfx.exe -ai -fm1 -gf+256-8&quot;、&quot;sfx.exe /ai /fm1 /gf+256-8&quot;，甚至 &quot;sfx.exe /Ai -fM1 /GF+256-8&quot; 都是合法的。
 
-	<li>It Can Give The Keys Of The Executable Program Inside The Archive. If You Need To Pass The Executable Program Keys Used By The Module Should Be In Front Of Them Use The Key '<tt>-!</tt>'.
+	<li>可以向压缩包内的可执行程序传递开关。如果需要传递程序自身的参数，而这些参数可能被模块占用，请使用 '<tt>-!</tt>' 开关。
 
-	<li>The Module Is Looking For &quot;their&quot; (Listed On This Page) Keys On The Command line Before The First Unknown Key. After That, Everything Else (Key Parameters) Is Transmitted To The Calling Program. For Example In The Configuration File RunProgram=&quot;some_program.exe&quot; After The Launch Of SFX Archive: &quot;sfx.exe -gm2 /key=1 /silent&quot; Executed: &quot;some_program.exe /key=1 /silent&quot;. At The Same Time, The Module Will Treat The Key '<tt>-gm2</tt>' And Make &quot;Slow&quot; Unpacking. In This Case, Use The Key '<tt>-!</tt>' Not Necessarily.
+	<li>模块在命令行中查找<b>本页所列</b>的开关，直到遇到第一个未知开关为止；此后所有内容（开关及参数）都原样传递给被调用的程序。例如配置文件中有 RunProgram=&quot;some_program.exe&quot;，启动 SFX 压缩包时使用 &quot;sfx.exe -gm2 /key=1 /silent&quot;，实际执行的是 &quot;some_program.exe /key=1 /silent&quot;。同时模块仍会识别 '<tt>-gm2</tt>' 开关并进行“安静”解压。这种情况下并非必须使用 '<tt>-!</tt>' 开关。
 
-	<li>All Keys Are Passed To An Executable Program Inside The Archive Will Be Transferred Only To The First Program Executed In The Moment Type Of Commands Run. For Example In The Configuration File Is Line:
+	<li>所有传递给压缩包内可执行程序的开关，只会传给<b>当前执行方式下第一条被执行的程序</b>。例如配置文件中有如下几行：
 
 <pre>RunProgram=&quot;\&quot;%ProgramFiles%\\Setup.exe\&quot;&quot;
 
@@ -34,27 +34,27 @@ AutoInstall=&quot;\&quot;%ProgramFiles%\\Setup.exe\&quot;&quot;
 
 AutoInstall=&quot;\&quot;regedit\&quot; settings.reg&quot;</pre>
 
-	<p>After Launching SFX Archive &quot;sfx.exe -gm2 -s -y&quot;, Keys &quot;-s -y&quot; Will Be Transferred To The First Row And Executed</p>
+	<p>启动 SFX 压缩包 &quot;sfx.exe -gm2 -s -y&quot; 后，开关 &quot;-s -y&quot; 会传给第一行并执行：</p>
 
 <pre>RunProgram="\"%ProgramFiles%\\Setup.exe\" -s -y"
 
 RunProgram="\"regedit\" settings.reg".</pre>
 
-	<p>If This SFX Archive To Launch So, &quot;sfx.exe -ai -s -y&quot;, Then The Keys &quot;-s -y&quot; Will Be Transferred To The Third Line And Executed</p>
+	<p>如果这样启动 &quot;sfx.exe -ai -s -y&quot;，开关 &quot;-s -y&quot; 则会传给第三行并执行：</p>
 
 <pre>AutoInstall=&quot;\&quot;%ProgramFiles%\\Setup.exe\&quot; -s -y&quot;
 
 AutoInstall=&quot;\&quot;regedit\&quot; settings.reg&quot;</pre>
 
-	<li><p>Most Parameters Can Be Used As a Command-line Parameters When Launching SFX Archive. Exceptions Are These Multiple Parameters:<br>
+	<li><p>大多数参数都可以在启动 SFX 压缩包时作为命令行参数使用。例外是以下这些<b>可重复</b>参数：<br>
 
 	<p><tt>AutoInstall<br>AutoInstallX<br>Delete<br>DeleteX<br>RunProgram<br>Shortcut<br>ShortcutX</tt></p>
 
-	<p>Parameters of The Same Name in The Configuration File When It Will Be Reassigned (The Parameters In The Command line Take Precedence), Missing - Will Be Added. Possible Recording Parameters In The Command line:</p>
+	<p>命令行中与配置文件同名的参数会对其<b>重新赋值</b>（命令行参数优先），配置文件中缺失的参数则会被新增。命令行中参数的写法示例：</p>
 
 <pre>sfx.exe -InstallPath=&quot;%ProgramFiles%\\IEPro&quot;
 
-sfx.exe -SetEnvironment=&quot;Var1=E:\\totalcmd&quot; -SetEnvironment=&quot;Var2=%%T\\&quot;
+sfx.exe -SetEnvironment=&quot;Var1=E:\totalcmd&quot; -SetEnvironment=&quot;Var2=%%T\\&quot;
 
 sfx.exe -FinishMessage=&quot;new_finish_message&quot;
 
@@ -68,137 +68,137 @@ sfx.exe -InstallPath=&quot;%Path7z%\\7zSFX_Tools&quot; -FinishMessage=&quot;7z S
 
 	<TR>
 
-		<TH width="86" class="main"><P>Key</P></TH>
+		<TH width="86" class="main"><P>开关</P></TH>
 
-		<TH class="main"><P>Description</P></TH></TR>
+		<TH class="main"><P>说明</P></TH></TR>
 
 	<TR id="breakcmdline">
 
 		<TD class="main"><tt><b>-!</b></tt></TD>
 
-		<TD class="main"><P>Terminates Parsing Command line. All Keys Listed After It Can Be Transferred (As Is) Only In The First Executed Program (<a href="parameters.html#RunProgram">'RunProgram'</a>, <a href="parameters.html#ExecuteFile">'ExecuteFile'</a>, <a href="parameters.html#AutoInstall">'AutoInstall'</a> Or <a href="parameters.html#AutoInstallX">'AutoInstallX'</a>). It May Be Necessary If You Want To Specify The KeyThat Is Used In The SFX Module And Performed Programme.Naprimer.<br>In The Configuration File RunProgram=&quot;setup.exe -s&quot;, And Must Comply With &quot;setup.exe -s -y&quot; (Key <a href="#y">'-y'</a> Is Used By Module). To Send It To The 'RunProgram' Need To Perform &quot;sfx.exe -gm2 -! -y". Key '<tt>-y</tt>' Will Be Ignored By a Module Referred To The Command Prompt And Execute &quot;setup.exe -s -y&quot;. At The Same Time, The Module Will Treat The Key '<tt>-gm2</tt>' And Make &quot;quiet&quot; Unpacking.</P></TD></TR>
+		<TD class="main"><P>终止命令行解析。其后列出的所有开关只能（原样）传递给第一个被执行的程序（<a href="parameters.html#RunProgram">'RunProgram'</a>、<a href="parameters.html#ExecuteFile">'ExecuteFile'</a>、<a href="parameters.html#AutoInstall">'AutoInstall'</a> 或 <a href="parameters.html#AutoInstallX">'AutoInstallX'</a>）。当你想指定的开关同时被 SFX 模块和被执行程序使用时，就需要它。例如：配置文件中 RunProgram=&quot;setup.exe -s&quot;，而实际需要执行 &quot;setup.exe -s -y&quot;（开关 <a href="#y">'-y'</a> 会被模块占用）。要把它传给 'RunProgram'，须执行 &quot;sfx.exe -gm2 -! -y&quot;。开关 '<tt>-y</tt>' 会被模块忽略并原样传给命令行，从而执行 &quot;setup.exe -s -y&quot;。同时模块仍会识别 '<tt>-gm2</tt>' 开关并进行“安静”解压。</P></TD></TR>
 
 	<TR id="ai">
 
 		<TD class="main"><tt><B>-ai</b></tt></TD>
 
-		<TD class="main"><P>Unattended.</P>
+		<TD class="main"><P>无人值守安装。</P>
 
-		<P>Use The Option <A href="parameters.html#AutoInstall">'AutoInstall'</A> Instead Of <A href="parameters.html#RunProgram">'RunProgram'</A>, <A href="parameters.html#ExecuteFile">'ExecuteFile'</A> Or <A href="parameters.html#AutoInstallX">'AutoInstallX'</A> From The Configuration File. If 'AutoInstall' Is Not Specified - This Key Is Ignored.</P>
+		<P>使用配置文件中的 <A href="parameters.html#AutoInstall">'AutoInstall'</A> 参数，代替 <A href="parameters.html#RunProgram">'RunProgram'</A>、<A href="parameters.html#ExecuteFile">'ExecuteFile'</A> 或 <A href="parameters.html#AutoInstallX">'AutoInstallX'</A>。如果配置文件中没有指定 'AutoInstall'，此开关被忽略。</P>
 
-		<P>Key Automatically Suppresses Dialog <A href="parameters.html#BeginPrompt">'BeginPrompt'</A>, I.e. You Can Not Specify The Key <A href="#y">'-y'</A>.</P></TD></TR>
+		<P>该开关会自动屏蔽 <A href="parameters.html#BeginPrompt">'BeginPrompt'</A> 对话框，因此无需再指定 <A href="#y">'-y'</A> 开关。</P></TD></TR>
 
 	<TR id="aiX">
 
 		<TD class="main"><tt><B>-aiX</b></tt></TD>
 
-		<TD class="main"><P>Automatic Installation Of a (Literal) Option. As The Letters X Allowed [0...9], [A...Z], [a...z]. For Options To Be Caused By The Corresponding Row In The Configuration File (Parameter <A href="parameters.html#AutoInstallX">'AutoInstallX'</A>), I.e., If You Specify '<tt>-ai7</tt>', Something In The Configuration File Must Be Present Line Of The Form AutoInstall7=&quot;auto_install.exe Parameters For Scenario 7&quot;, Otherwise It Will Display an Error Message.</P>
+		<TD class="main"><P>按字面调用的自动安装选项。X 允许为 [0...9]、[A...Z]、[a...z] 中的字母。每个选项对应配置文件中的一行（参数 <A href="parameters.html#AutoInstallX">'AutoInstallX'</A>）。例如指定 '<tt>-ai7</tt>'，配置文件中必须存在 AutoInstall7=&quot;auto_install.exe 场景7的参数&quot; 这样的行，否则会显示错误信息。</P>
 
-		<P>Batch Mode Automatic Installations As Possible. After '<tt>-ai</tt>' Letters Indicate Automatic Installations For Example If You Execute &quot;sfx.exe -ai3R2&quot;, It Will Be Implemented Consistently '<tt>AutoInstall3</tt>', Then '<tt>AutoInstallR</tt>', And Then '<tt>AutoInstall2</tt>'. If Some Of The '<tt>AutoInstallX</tt>' Plants a Few Commands - They Are Carried Out Consistently, And only Then Proceed To The Next Execution Of The Said '<tt>AutoInstallX</tt>'.<br>For Each Option Called '<tt>AutoInstallX</tt>', Letters After '<tt>-ai</tt>', Be The Corresponding Line In The Configuration File (Parameter '<tt>AutoInstallX</tt>'). Thus If you Specify '<tt>-ai37</tt>', In The Configuration File Must Be Present At Least One Line Of The Form AutoInstall3=&quot;auto_install3.exe Switches For Program3&quot; And AutoInstall7=&quot;auto_install7.exe Switches For Program7&quot;, Otherwise It Wll Display An Error Message.</P>
+		<P>可以批量进行自动安装。'<tt>-ai</tt>' 后面的字母依次表示要执行的自动安装场景。例如执行 &quot;sfx.exe -ai3R2&quot;，将依次执行 '<tt>AutoInstall3</tt>'、'<tt>AutoInstallR</tt>'、'<tt>AutoInstall2</tt>'。如果某个 '<tt>AutoInstallX</tt>' 包含多条命令，这些命令会先依次执行完毕，然后才进行下一个自动安装场景。<br>对于通过 '<tt>-ai</tt>' 后字母调用的每一个 '<tt>AutoInstallX</tt>'，配置文件中都必须有相应的行（参数 '<tt>AutoInstallX</tt>'）。因此指定 '<tt>-ai37</tt>' 时，配置文件中至少要存在 AutoInstall3=&quot;auto_install3.exe 程序3的开关&quot; 和 AutoInstall7=&quot;auto_install7.exe 程序7的开关&quot; 这样的行，否则会显示错误信息。</P>
 
-		<P>Key Automatically Suppresses Dialog <A href="parameters.html#BeginPrompt">'BeginPrompt'</A>, I.e. You Can Not Specify The Key <A href="#y">'-y'</A>.</P></TD></TR>
+		<P>该开关会自动屏蔽 <A href="parameters.html#BeginPrompt">'BeginPrompt'</A> 对话框，因此无需再指定 <A href="#y">'-y'</A> 开关。</P></TD></TR>
 
 	<TR id="fmX">
 
 		<TD class="main"><tt><B>-fmX</b></tt></TD>
 
-		<TD class="main"><P>Mode / Time Display Window 'FinishMessage' Where X: Mode/Time Display Window <A href="parameters.html#FinishMessage">'FinishMessage'</A>, Where X:</P>
+		<TD class="main"><P>'FinishMessage' 窗口的显示方式/显示时长，其中 X 的取值为：</P>
 
 <UL>
 
-	<LI>0 - Do Not Display Window
+	<LI>0 - 不显示窗口
 
-	<LI>1 - Display Box
+	<LI>1 - 显示窗口
 
-	<LI>(N= 2...999) - Display a Window For N Seconds Countdown Is Displayed On The Button &quot;OK&quot;, And On Its Expiry Window '<tt>FinishMessage</tt>' Is Cosed AndThe Work Of The Module Stops
+	<LI>N（N = 2...999）- 显示窗口 N 秒。倒计时显示在 &quot;OK&quot; 按钮上，时间到后 '<tt>FinishMessage</tt>' 窗口关闭，模块结束运行。
 
 </UL>
 
-		<P>Key Override Prefixes <A href="prefixes.html#fmXp">'fmX'</A> In The Configuration File. Command line Has Prioritet.<br> no '<tt>FinishMessage</tt>' In The Configuration File Keys '<tt>-fmX</tt>' Ignored. </P></TD></TR>
+		<P>该开关会<b>覆盖</b>配置文件中的 <A href="prefixes.html#fmXp">'fmX'</A> 前缀，命令行优先级更高。<br>如果配置文件中没有 '<tt>FinishMessage</tt>'，'<tt>-fmX</tt>' 开关将被忽略。</P></TD></TR>
 
 	<TR id="gfX">
 
 		<TD class="main"><tt><B>-gfX</b></tt></TD>
 
-		<TD class="main"><P>Display Mode Dialog.<br>okon.Iz Command line, You Can Change Some Flags In The '<tt>GUIFlags</tt>' Configuration File:</P>
+		<TD class="main"><P>对话框显示模式。<br>可以从命令行修改配置文件中 '<tt>GUIFlags</tt>' 的部分标志：</P>
 
 <ul>
 
-	<li>-gf-8&nbsp; - Would Remove The XP Style (Minus The Front Of Eight), Will Take The Rest Of The Configuration File
+	<li>-gf-8&nbsp; - 移除 XP 样式（8 前带减号），其余标志从配置文件读取
 
-	<li>-gf+256&nbsp; - Add Confirmation Cancel The Installation, The Rest Will Take From The Configuration File
+	<li>-gf+256&nbsp; - 添加“取消安装确认”，其余标志从配置文件读取
 
-	<li>-gf-8+256&nbsp; Or
+	<li>-gf-8+256&nbsp; 或
 
-	<li>-gf+256-8&nbsp; - Would Remove The XP Style Will Add a Confirmation Cancel The Installation And The Rest Will Take From The Configuration File
+	<li>-gf+256-8&nbsp; - 移除 XP 样式、添加“取消安装确认”，其余标志从配置文件读取
 
 </ul>
 
-		<P>Attempts To Reset The Flag Is Not Set, Or Add An Already Installed Flag - Ignorantly.<br>Naprimer If The Configuration File Was GUIFlags=&quot;136&quot; (8+128), And Run The SFX Archive With The Key &quot;-gf-8+128-256+1024&quot;, It Only Resets Flag 8 And Add The Flag In 1024, And Ignore The Rest (In '<tt>GUIFlags</tt>' Flag 128 Has Already Been Installed And The Flag 256 Is Not Reset And Nothing). As a Result Of SFX Archive To Run For GUIFlags=&quot;128+1024&quot;.</P>
+		<P>试图清除未设置的标志，或添加已设置的标志，都会被忽略。例如配置文件中为 GUIFlags=&quot;136&quot;（8+128），用开关 &quot;-gf-8+128-256+1024&quot; 启动 SFX 压缩包时，只会清除标志 8 并添加标志 1024，其余被忽略（'<tt>GUIFlags</tt>' 中标志 128 已设置，标志 256 未被清除所以无操作）。结果相当于 GUIFlags=&quot;128+1024&quot;。</P>
 
-		<P>If You Do Not Specify Anticipatory Sign (+ Or -), You Can Completely Replace '<tt>GUIFlags</tt>' Configuration File:</P>
+		<P>如果不写前缀符号（+ 或 -），则可以<b>完全替换</b>配置文件中的 '<tt>GUIFlags</tt>'：</P>
 
 <ul>
 
-	<li>-gf64+8&nbsp; - '<tt>GUIFlags</tt>' Will Be Equal To &quot;72&quot;, Regardless Of What Is Stated In The Configuration File.
+	<li>-gf64+8&nbsp; - '<tt>GUIFlags</tt>' 将等于 &quot;72&quot;，无论配置文件中写的是什么。
 
 </ul>
 
-		<P>Key Parameter Was Varied <A href="parameters.html#GUIFlags">'GUIFlags'</A> In The Configuration File. </P></TD></TR>
+		<P>该开关用于改变配置文件中的 <A href="parameters.html#GUIFlags">'GUIFlags'</A> 参数。</P></TD></TR>
 
 	<TR id="gmX">
 
 		<TD class="main"><tt><B>-gmX</b></tt></TD>
 
-		<TD class="main"><P>Display Mode Unpack Where X:</P>
+		<TD class="main"><P>解压显示模式，其中 X 的取值为：</P>
 
 <UL>
 
-	<LI>0 - Normal Mode - <i>Native Mode 7-Zip Archiver</i>, I.E. With Buttons &quot;Cancel&quot; And &quot;Close&quot; (Which In The UpperRight Corner)
+	<LI>0 - 正常模式，即 <i>7-Zip 原生模式</i>，带“取消”和“关闭”按钮（在窗口右上角）
 
-	<LI>1 - Display The Process Of Unpacking But Hide The &quot;Cancel&quot;,  Button To Block The Close &quot;Button&quot; (Which Is In The Upper Right Corner Of The Window) And Press [Esc] Key On Your Keyboard
+	<LI>1 - 显示解压过程，但隐藏“取消”按钮，并屏蔽“关闭”按钮（窗口右上角）和键盘 [Esc] 键
 
-	<LI>2 - Do Not Display The Extraction Dialog Completely (ie &quot;quiet&quot; Mode)
+	<LI>2 - 完全不显示解压对话框（即“安静”模式）
 
 </UL>
 
-		<P>Key Override Option <A href="parameters.html#GUIMode">'GUIMode'</A> In The Configuration File. Key Not Suppresses Dialog <A href="parameters.html#BeginPrompt">'BeginPrompt'</A>, It Needs To Use The Keys <A href="#ai">'-ai'</A>, <A href="#aiX">'-aiX'</A> Or <A href="#y">'-y'</A>.</P></TD></TR>
+		<P>该开关会覆盖配置文件中的 <A href="parameters.html#GUIMode">'GUIMode'</A> 选项。它<b>不会</b>屏蔽 <A href="parameters.html#BeginPrompt">'BeginPrompt'</A> 对话框，如需屏蔽请使用 <A href="#ai">'-ai'</A>、<A href="#aiX">'-aiX'</A> 或 <A href="#y">'-y'</A> 开关。</P></TD></TR>
 
 	<TR id="h">
 
-		<TD class="main"><P><tt><B>-h</B></tt> Or <B><tt>-?</tt></b></TD>
+		<TD class="main"><P><tt><B>-h</B></tt> 或 <B><tt>-?</tt></b></TD>
 
-	<TD class="main"><P>Displays a Dialog With The Text Contained In <A href="parameters.html#HelpText">'HelpText'</A>, And Click 'OK'. If '<tt>HelpText</tt>' In The Configuration File It Will Display a Message: (Option &quot;HelpText&quot; Is Not Specified In The Configuration File)</P>
+	<TD class="main"><P>显示一个对话框，内容为 <A href="parameters.html#HelpText">'HelpText'</A> 中指定的文本，点击“OK”关闭。如果配置文件中没有 '<tt>HelpText</tt>'，将显示消息：（配置文件中未指定“HelpText”选项）。</P>
 
-		<P>After Closing This Dialog, Work Unit Will Be Interrupted (Ie Nothing Will Unpack/install).</P></TD></TR>
+		<P>关闭此对话框后，模块会中断运行（即不解压、不安装任何内容）。</P></TD></TR>
 
 	<TR id="nr">
 
 		<TD class="main"><tt><B>-nr</b></tt></TD>
 
-		<TD class="main"><P>Suppresses startup programs listed in <A href="parameters.html#RunProgram">'RunProgram'</A>, <A href="parameters.html#ExecuteFile">'ExecuteFile'</A>, <A href="parameters.html#AutoInstall">'AutoInstall'</A>or <A href="parameters.html#AutoInstallX">'AutoInstallX'</A>, ie. Performed Only Unpacking. Also do not create shortcuts not deleted files and SFX archive ('<tt>Delete</tt>' , '<tt>DeleteX</tt>'', '<tt>Shortcut</tt>', ''<tt>ShortcutX</tt> And '<tt>SelfDelete</tt>not implemented)</P>
+		<TD class="main"><P>不启动 <A href="parameters.html#RunProgram">'RunProgram'</A>、<A href="parameters.html#ExecuteFile">'ExecuteFile'</A>、<A href="parameters.html#AutoInstall">'AutoInstall'</A> 或 <A href="parameters.html#AutoInstallX">'AutoInstallX'</A> 列出的程序，即<b>只执行解压</b>。同时也不创建快捷方式、不删除文件和 SFX 压缩包（'<tt>Delete</tt>'、'<tt>DeleteX</tt>'、'<tt>Shortcut</tt>'、'<tt>ShortcutX</tt>' 和 '<tt>SelfDelete</tt>' 均不执行）。</P>
 
-		<P>The Key Does Not Work When Unzipped To a Temporary Folder.</P></TD></TR>
+		<P>解压到临时文件夹时，该开关无效。</P></TD></TR>
 
 	<TR id="omX">
 
 		<TD class="main"><tt><B>-omX</b></tt></TD>
 
-		<TD class="main"><P>Overrides The <A href="parameters.html#OverwriteMode">'OverwriteMode'</A> Configuration File.</P>
+		<TD class="main"><P>覆盖配置文件中的 <A href="parameters.html#OverwriteMode">'OverwriteMode'</A>。</P>
 
 <UL>
 
-	<LI>0 - Overwrite All Files (Default)
+	<LI>0 - 覆盖所有文件（默认）
 
-	<LI>1 - Do Not Overwrite Existing Files
+	<LI>1 - 不覆盖已存在的文件
 
-	<LI>2 - overwrite o&amp;nly the files that are older than in SFX archive&nbsp;
+	<LI>2 - 只覆盖比 SFX 压缩包中文件更旧的文件
 
-	<LI>8 - To Skip The File Is Locked System
+	<LI>8 - 跳过被系统锁定的文件
 
 </UL>
 
-		<P>From the values 0, 1, 2 can only use one but it can be combined with the flag of 8 on the same principle as in '-gfX'.</P>
+		<P>0、1、2 三个值只能选其一，但可以像 '<tt>-gfX</tt>' 那样与标志 8 组合使用。</P>
 
 </TD></TR>
 
@@ -206,13 +206,13 @@ sfx.exe -InstallPath=&quot;%Path7z%\\7zSFX_Tools&quot; -FinishMessage=&quot;7z S
 
 		<TD class="main"><tt><B>-sdX</b></tt></TD>
 
-		<TD class="main"><P>Overrides the 'SelfDelete' configuration file.</P>
+		<TD class="main"><P>覆盖配置文件中的 'SelfDelete'。</P>
 
 <UL>
 
-	<LI>0 - NOT DELETE SFX archive, even if in the configuration file is present SelfDelete=&quot;1&quot;
+	<LI>0 - 不删除 SFX 压缩包，即使配置文件中有 SelfDelete=&quot;1&quot;
 
-	<LI>1 - Remove SFX Archive, Regardless Of The Availability Of '<tt>SelfDelete</tt>' In The Configuration File
+	<LI>1 - 删除 SFX 压缩包，无论配置文件中是否指定 '<tt>SelfDelete</tt>'
 
 </UL></TD></TR>
 
@@ -220,45 +220,45 @@ sfx.exe -InstallPath=&quot;%Path7z%\\7zSFX_Tools&quot; -FinishMessage=&quot;7z S
 
 		<TD class="main"><tt><B>-sfxconfig</b></tt></TD>
 
-		<TD class="main"><P>Allows You To Retrieve From SFX Archive And Save The Configuration File. After The Key Through The Gap Indicates The Name (Or Path And File Name) File. Name And File Extension Can Be Any. Are Allowed In Both Absolute And <A href="configinfo.html#paths" class="int">Relative</A> Paths. If The Folder Does Not Exist - It Will Be Created. If You Create a Folder Or Write a File To Storage Media (eg, CD-ROM) Will Not - Will See An Error Message. Examples:
+		<TD class="main"><P>允许从 SFX 压缩包中提取并保存配置文件。开关后空一格，指明文件名（或路径和文件名），名称和扩展名任意。可使用绝对路径和<A href="configinfo.html#paths" class="int">相对</A>路径。如果目标文件夹不存在，会被创建。如果无法创建文件夹或向存储介质（如 CD-ROM）写入文件，将显示错误信息。示例：</P>
 
 <ul>
 
-	<li>-sfxconfig config.txt&nbsp; - save the file &quot;config.txt&quot; in the current folder*
+	<li>-sfxconfig config.txt&nbsp; - 将文件 &quot;config.txt&quot; 保存到当前文件夹*</li>
 
-	<li>-sfxconfig \config.txt&nbsp; - save the file &quot;config.txt&quot; in the root directory that contains the current directory*
+	<li>-sfxconfig \config.txt&nbsp; - 将文件 &quot;config.txt&quot; 保存到包含当前目录的驱动器的根目录*</li>
 
-	<li>-sfxconfig ..\config.txt&nbsp; - save the file &quot;config.txt&quot; in the folder level above the current folder *
+	<li>-sfxconfig ..\config.txt&nbsp; - 将文件 &quot;config.txt&quot; 保存到当前文件夹的上一级*</li>
 
-	<li>-sfxconfig D:\DISTRIBUT\7-Zip\folder with spaces and Cyrillic\konfiguratsiya.cfg&nbsp; - save the file &quot;Configuration.cfg&quot; in the folder &quot;D:\DISTRIBUT\7-Zip\folder with spaces and the Cyrillic alphabet&quot;
+	<li>-sfxconfig D:\DISTRIBUT\7-Zip\folder with spaces and Cyrillic\konfiguratsiya.cfg&nbsp; - 将文件 &quot;Configuration.cfg&quot; 保存到文件夹 &quot;D:\DISTRIBUT\7-Zip\folder with spaces and Cyrillic&quot;</li>
 
 </ul>
 
-		<p>* On The Current Folder cm. <A href="configinfo.html#paths" class="int">Relative</A> Paths.</TD></TR>
+		<p>* 关于“当前文件夹”的说明，见<A href="configinfo.html#paths" class="int">相对</A>路径。</p></TD></TR>
 
 	<TR id="sfxversion">
 
 		<TD class="main"><tt><B>-sfxversion</b></tt></TD>
 
-		<TD class="main"><P>Displays a window with information about:
+		<TD class="main"><P>显示一个窗口，包含以下信息：</P>
 
 <ul>
 
-	<li>Version and Date of Creation of SFX Module
+	<li>SFX 模块的版本和创建日期
 
-	<li>Version of the Source Archiver 7-Zip Used in the Module
+	<li>模块中使用的 7-Zip 源程序版本
 
-	<li>Methods and Filters are Supported Compression Module
+	<li>模块支持的压缩方法和过滤器
 
 </ul>
 
-		<P>It is useful when the information in the resource module was changed by someone.</P></TD></TR>
+		<P>当模块资源中的信息被他人改动过时，该开关非常有用。</P></TD></TR>
 
 	<TR id="y">
 
 		<TD class="main"><tt><B>-y</b></tt></TD>
 
-		<TD class="main"><P>Hides the dialog box 'BeginPrompt' 'ExtractPath' combined 'BeginPrompt' + 'ExtractPath' and 'FinishMessage' Window unpacking (if not hidden variables 'GUIMode' or key '-gm2') will be shown When you try to interrupt the unpacking/installing, it will be interrupted without user confirmation box 'CancelPrompt' Windows errors if any will be displayed regardless of this key. Key of the original SFX module archiver 7-Zip.</P></TD></TR>
+		<TD class="main"><P>隐藏 'BeginPrompt'、'ExtractPath'、'BeginPrompt' + 'ExtractPath' 组合对话框以及解压时的 'FinishMessage' 窗口（如果这些窗口未被 'GUIMode' 变量或 '<tt>-gm2</tt>' 开关隐藏，仍会显示）。当你试图中断解压/安装时，将不弹出 'CancelPrompt' 确认框而直接中断。如果出现错误窗口，无论此开关如何设置都会显示。这是 7-Zip 原版 SFX 模块的开关。</P></TD></TR>
 
 </TBODY></TABLE><p>&nbsp;</p>
 

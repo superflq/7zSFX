@@ -19,8 +19,6 @@
 
 
 <body onLoad="OnLoadBody()">
-<div style="background:#fff8e1;border:1px solid #e0c060;padding:6px 12px;margin-bottom:10px;font-size:13px">📌 本文档正在汉化中：标题与结构已中文化，<b>正文部分段落暂为英文原文</b>，将逐步翻译。参数名、代码示例保持原样。</div>
-
 
 
 
@@ -30,21 +28,17 @@
 
 <ul>
 
-	<li>All prefixes can be used only with the execution parameters, namely:
+	<li>所有前缀只能用于执行类参数，即：
+		<a href="parameters.html#RunProgram">'RunProgram'</a>、
+		<a href="parameters.html#ExecuteFile">'ExecuteFile'</a>、
+		<a href="parameters.html#AutoInstall">'AutoInstall'</a> 或
+		<a href="parameters.html#AutoInstallX">'AutoInstallX'</a>。</li>
 
-		<a href="parameters.html#RunProgram">'RunProgram'</a>,
+	<li>对上述任一参数，可以按任意顺序列出多个前缀。</li>
 
-		<a href="parameters.html#ExecuteFile">'ExecuteFile'</a>,
+	<li>前缀<b>不区分</b>大小写。</li>
 
-		<a href="parameters.html#AutoInstall">'AutoInstall'</a> or
-
-		<a href="parameters.html#AutoInstallX">'AutoInstallX'</a>.</li>
-
-	<li>Multiple prefixes can be listed in an arbitrary order for any of the above parameters.</li>
-
-	<li>The prefixes are NOT case sensitive.</li>
-
-	<li>The prefixes are separated from each other and from the parameter with a colon (<b>:</b>). For example:</li>
+	<li>前缀之间、前缀与参数之间用冒号（<b>:</b>）分隔。例如：</li>
 
 </ul>
 
@@ -62,9 +56,7 @@ RunProgram="NoWait:HidCon:fM0:install.cmd"
 
 <ul>
 
-	<li>If the file path and name have to be enclosed in double quotes, the prefixes SHOULD NOT be included
-
-		in the part of the string enclosed in double quotes. For example</li>
+	<li>如果文件路径和名称需要用双引号括起来，前缀<b>不应</b>包含在双引号之内。例如</li>
 
 </ul>
 
@@ -84,9 +76,9 @@ RunProgram="nowait:hidcon:\"%ProgramFiles%\\install.cmd\""
 
 	<tr>
 
-		<th class="main" width="73"><p>Prefix</p></th>
+		<th class="main" width="73"><p>前缀</p></th>
 
-		<th class="main"><p>Description</p></th>
+		<th class="main"><p>说明</p></th>
 
 	</tr>
 
@@ -98,31 +90,22 @@ RunProgram="nowait:hidcon:\"%ProgramFiles%\\install.cmd\""
 
 		<td class="main">
 
-			<p>Appearance mode and display duration for
-
-			   <a href="parameters.html#FinishMessage">'FinishMessage'</a>
-
-			   dialog window, where X is:</p>
+			<p><a href="parameters.html#FinishMessage">'FinishMessage'</a>
+			   对话框的显示方式和显示时长，其中 X 的取值为：</p>
 
 				<ul>
 
-					<li>0 - do not display the windows</li>
+					<li>0 - 不显示该窗口</li>
 
-					<li>1 - display the window</li>
+					<li>1 - 显示该窗口</li>
 
-					<li>N (N= 2...999) - display the window for N seconds. The countdown is displayed on the
-
-						"OK" button. When time expires, the window closes and the module finishesits operation.</li>
+					<li>N（N = 2...999）- 显示该窗口 N 秒。倒计时显示在
+						"OK" 按钮上。时间到后窗口关闭，模块结束运行。</li>
 
 				</ul>
 
-			<p>You can force '<tt>FinishMessage</tt>' window appearance ('<tt>fm1</tt>', '<tt>fmN</tt>'
-
-			   switches) or block it with '<tt>fm0</tt>' switch (if '<tt>FinishMessage</tt>' is present
-
-			   in the config file) by specifying the corresponding prefix before the command you need
-
-			   to execute. For example,</p>
+			<p>在要执行的命令前加上相应前缀，即可强制显示 '<tt>FinishMessage</tt>' 窗口（'<tt>fm1</tt>'、'<tt>fmN</tt>' 开关），
+			   或用 '<tt>fm0</tt>' 开关阻止其显示（当配置文件中存在 '<tt>FinishMessage</tt>' 时）。例如：</p>
 
 <blockquote><pre>
 
@@ -134,23 +117,14 @@ AutoInstall3="fm20:setup.exe"
 
 </pre></blockquote>
 
-			<p>executes "setup.exe" and hides '<tt>FinishMessage</tt>' window in the first case (standard
+			<p>以上命令都会执行 "setup.exe"。第一种情况（标准模式）隐藏 '<tt>FinishMessage</tt>' 窗口，
+			   第二、第三种情况则显示该窗口——即使自动安装场景
+			   （<a href="parameters.html#AutoInstall">'AutoInstall'</a> 或
+			   <a href="parameters.html#AutoInstallX">'AutoInstallX'</a>）默认会屏蔽
+			   '<tt>FinishMessage</tt>' 窗口。</p>
 
-			   mode), but displays it in the second and third cases, even though an automated scenario
-
-			   (<a href="parameters.html#AutoInstall">'AutoInstall'</a> or
-
-			   <a href="parameters.html#AutoInstallX">'AutoInstallX'</a>) blocks '<tt>FinishMessage</tt>'
-
-			   window by default.</p>
-
-			<p>For multiple instances of '<tt>RunProgram</tt>', '<tt>AutoInstall</tt>', and
-
-			   '<tt>AutoInstallX</tt>' parameters only the first '<tt>fmX</tt>' prefix found in
-
-			   the parameter value is used. It does not have to be in the first string of the
-
-			   installation scenario. For example, for </p>
+			<p>对于多个 '<tt>RunProgram</tt>'、'<tt>AutoInstall</tt>' 和 '<tt>AutoInstallX</tt>' 参数，
+			   只使用参数值中出现的<b>第一个</b> '<tt>fmX</tt>' 前缀。它不必位于安装场景的第一条语句中。例如：</p>
 
 <blockquote><pre>
 
@@ -162,13 +136,12 @@ RunProgram="fm1:setup3.exe"
 
 </pre></blockquote>
 
-			<p>'<tt>fm0</tt>' prefix is used while '<tt>fm1</tt>' prefix is ignored.</p>
+			<p>此时使用 '<tt>fm0</tt>' 前缀，'<tt>fm1</tt>' 前缀被忽略。</p>
 
-			<p>If '<tt>FinishMessage</tt>' parameter is not present in the config file, all prefixes are ignored.</p>
+			<p>如果配置文件中没有 '<tt>FinishMessage</tt>' 参数，所有前缀都会被忽略。</p>
 
-			<p>These prefixes can be OVERRIDDEN from the command line with
-
-			   <a href="switches.html#fmX">'-fmX'</a> switch.</p>
+			<p>这些前缀可以用命令行开关
+			   <a href="switches.html#fmX">'-fmX'</a> 从命令行<b>覆盖</b>。</p>
 
 		</td>
 
@@ -182,11 +155,11 @@ RunProgram="fm1:setup3.exe"
 
 		<td class="main">
 
-			<p>Hides console windows. For example,</p>
+			<p>隐藏控制台窗口。例如：</p>
 
 				<blockquote><pre>RunProgram="hidcon:install.cmd"</pre></blockquote>
 
-			<p>executes "install.cmd" and completely hides its console window.</p>
+			<p>执行 "install.cmd" 并完全隐藏其控制台窗口。</p>
 
 		</td>
 
@@ -200,19 +173,13 @@ RunProgram="fm1:setup3.exe"
 
 		<td class="main">
 
-			<p>Forces not to wait until an execution command completes its operation.</p>
+			<p>强制不等待执行命令完成操作。</p>
 
-			<p>By default the execution commands within every installation scenario are processed according
+			<p>默认情况下，每个安装场景中的执行命令按其在配置文件中出现的先后顺序处理，
+			   下一条命令会等待上一条命令完成。如果使用 '<tt>nowait</tt>' 前缀，
+			   带该前缀的命令之后的命令将立即执行（即启动下一个可执行文件、删除文件夹、创建快捷方式等）。</p>
 
-			   to the order of appearance in the config file, and the next command waits until the previous
-
-			   command is complete. If '<tt>nowait</tt>' prefix is used, the commands that appear after the
-
-			   command with this prefix are executed immediately (i.e. launching the next executable,
-
-			   deleting folders, creating shortcuts, etc).</p>
-
-			<p>This prefix is disabled when the SFX archive is extracted to a temporary folder.</p>
+			<p>当 SFX 压缩包解压到临时文件夹时，此前缀无效。</p>
 
 		</td>
 
@@ -227,4 +194,3 @@ RunProgram="fm1:setup3.exe"
 </body>
 
 </html>
-

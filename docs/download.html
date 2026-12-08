@@ -1,6 +1,6 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 
-<HTML><HEAD><TITLE>Downloads</TITLE>
+<HTML><HEAD><TITLE>下载</TITLE>
 
 <META http-equiv=Content-Type content="text/html; charset=utf-8">
 
@@ -16,27 +16,14 @@
 
 
 
-<H2>Download Links</H2>
+<H2>下载链接</H2>
 
-<P>You can download only uncompressed modules from this page. Instructions on 
+<P>本页只提供<b>未压缩</b>的模块下载。关于如何压缩模块以及压缩的注意事项，请参见
+<A href="firststeps.html#upx" class="int">这里</A>。</P>
 
-compressing them as well as the implications are <A href="firststeps.html#upx" class="int">
+<P>用于安装包的所有模块版本（<b>7zSD</b>）都依赖 MSVCRT.dll（Microsoft Visual C 运行库）。也就是说，部分功能通过这个动态链接库完成，从而减小了模块体积。该运行库存在于模块支持的所有操作系统中。早期不依赖 MSVCRT.dll 的模块版本（<b>7zS</b>）已不再支持。</P>
 
-here</A>.</P>
-
-<P>All module versions (<b>7zSD</b>) for installers use MSVCRT.dll (Microsoft 
-
-Visual C runtime library). In other words, some functions are performed via this 
-
-dynamic library, and this helps reduce the module size. This file is present in 
-
-all operating systems supported by the module. Old module versions (<b>7zS</b>) 
-
-that did not require MSVCRT.dll are no longer supported.</P>
-
-<P>Most files on this page are packed in 7z archives. Ensure that you have the 
-
-latest version of 7-Zip, or other software capable of unpacking 7z.
+<P>本页多数文件以 7z 压缩包形式提供。请确保已安装最新版 7-Zip，或其他能够解压 7z 的软件。</P>
 
 <P>&nbsp;</P>
 
@@ -48,17 +35,17 @@ latest version of 7-Zip, or other software capable of unpacking 7z.
 
 	<TR id="beta">
 
-		<TH class="main" colspan="4"><P>Beta Versions</P></TH></TR>
+		<TH class="main" colspan="4"><P>测试版</P></TH></TR>
 
 	<TR>
 
-		<TH class="main" width="149"><P>Link</P></TH>
+		<TH class="main" width="149"><P>链接</P></TH>
 
-		<TH class="main" width="75"><P>File Size</P></TH>
+		<TH class="main" width="75"><P>文件大小</P></TH>
 
-		<TH class="main" width="195"><P>Version/Date</P></TH>
+		<TH class="main" width="195"><P>版本/日期</P></TH>
 
-		<TH class="main"><P>Description</P></TH></TR>
+		<TH class="main"><P>说明</P></TH></TR>
 
 	<TR>
 
@@ -68,13 +55,11 @@ latest version of 7-Zip, or other software capable of unpacking 7z.
 
 		<TD class="main"><P>45 KB</P></TD>
 
-		<TD class="main"><P>1.6 develop (build 2712)<br>
+		<TD class="main"><P>1.6 开发版（内部版本 2712）<br>
 
-		December 30, 2012</P></TD>
+		2012 年 12 月 30 日</P></TD>
 
-		<TD class="main"><P>Modified 32-bit module (for LZMA compression method 
-
-		that 7-Zip uses by default).</P></TD></TR>
+		<TD class="main"><P>修改后的 32 位模块（适用于 7-Zip 默认使用的 LZMA 压缩方法）。</P></TD></TR>
 
 	<TR>
 
@@ -84,75 +69,61 @@ latest version of 7-Zip, or other software capable of unpacking 7z.
 
 		<TD class="main"><P>235 KB</P></TD>
 
-		<TD class="main"><P>1.6 develop (build 2712)<br>
+		<TD class="main"><P>1.6 开发版（内部版本 2712）<br>
 
-		December 30, 2012</P></TD>
+		2012 年 12 月 30 日</P></TD>
 
-		<TD class="main"><P>Contains 12 modified modules (six 32-bit modules and 
-
-		six 64-bit ones). There is a separate module for each compression method 
-
-		(LZMA, LZMA2, Deflate, PPMd), as well as universal modules that support 
-
-		any of these methods. Additionally, there are modules with extra dialogs 
-
-		and a banner.</P></TD></TR>
+		<TD class="main"><P>包含 12 个修改后的模块（6 个 32 位和 6 个 64 位）。每种压缩方法（LZMA、LZMA2、Deflate、PPMd）都有单独的模块，另有支持上述任意方法的通用模块。此外还有带额外对话框和横幅的模块。</P></TD></TR>
 
 	<TR>
 
 		<TD class="main" style="text-decoration:line-through"><P><A href="files/7zsd_chm_160_2712_en.7z" target="_blank" class="ext">
 
-		Documentation</A><br>(CHM Format)</P></TD>
+		帮助文档</A><br>(CHM 格式)</P></TD>
 
 		<TD class="main" style="text-decoration:line-through"><P>240 KB</P></TD>
 
-		<TD class="main" style="text-decoration:line-through"><P>1.6 develop (build 2712)</P></TD>
+		<TD class="main" style="text-decoration:line-through"><P>1.6 开发版（内部版本 2712）</P></TD>
 
-		<TD class="main"><P style="text-decoration:line-through">Help file for the modified module. It describes the 
-
-		configuration file parameters and provides usage examples.
+		<TD class="main"><P style="text-decoration:line-through">修改版模块的帮助文件，描述配置文件参数并提供使用示例。
 
 		<b><br>
 
-		Note</b>. The English help file has not been updated for a while, so it 
+		注意</b>：英文帮助文件已很久未更新，未涵盖最新功能。</P>
 
-		does not cover the latest features.</P>
-
-		<P style="color:red"><B>Only Russian help file is available</B></P></TD></TR>
+		<P style="color:red"><B>仅有俄语帮助文件</B></P></TD></TR>
 
 	<TR>
 
 		<TD class="main"><P><A href="files/7zsd_src_160_2712.7z" target="_blank" class="ext">
 
-		Source</A><br>(7z Archive)</P></TD>
+		源代码</A><br>(7z 压缩包)</P></TD>
 
 		<TD class="main"><P>710 KB</P></TD>
 
-		<TD class="main"><P>1.6 develop (build 2712)<br>
+		<TD class="main"><P>1.6 开发版（内部版本 2712）<br>
 
-		December 30, 2012</P></TD>
+		2012 年 12 月 30 日</P></TD>
 
-		<TD class="main"><P>The source code of the modified module and the 7-zip 
-
-		archiver used (version 9.22).</P></TD></TR>
+		<TD class="main"><P>修改版模块的源代码及所用的 7-Zip 程序（版本 9.22）。</P></TD></TR>
 
 
 
 	<TR id="stable">
 
-		<TH class="main" colspan="4"><P>Stable Versions</P></TH></TR>
+		<TH class="main" colspan="4"><P>稳定版</P></TH></TR>
 
 
 
  	<TR>
 
-		<TH class="main" width="149"><P>Link</P></TH>
+		<TH class="main" width="149"><P>链接</P></TH>
 
-		<TH class="main" width="75"><P>File Size</P></TH>
+		<TH class="main" width="75"><P>文件大小</P></TH>
 
-		<TH class="main" width="195"><P>Version/Date</P></TH>
+		<TH class="main" width="195"><P>版本/日期</P></TH>
 
-		<TH class="main"><P>Description</P></TH></TR>
+		<TH class="main"><P>说明</P></TH></TR>
 
 	<TR>
 
@@ -162,13 +133,11 @@ latest version of 7-Zip, or other software capable of unpacking 7z.
 
 		<TD class="main"><P>43 KB</P></TD>
 
-		<TD class="main"><P>1.5 Release (build 2712)<br>
+		<TD class="main"><P>1.5 正式版（内部版本 2712）<br>
 
-		December 30, 2012</P></TD>
+		2012 年 12 月 30 日</P></TD>
 
-		<TD class="main"><P>Modified 32-bit module (for LZMA compression method 
-
-		that 7-Zip uses by default).</P></TD></TR>
+		<TD class="main"><P>修改后的 32 位模块（适用于 7-Zip 默认使用的 LZMA 压缩方法）。</P></TD></TR>
 
 	<TR>
 
@@ -178,159 +147,133 @@ latest version of 7-Zip, or other software capable of unpacking 7z.
 
 		<TD class="main"><P>225 KB</P></TD>
 
-		<TD class="main"><P>1.5 Release (build 2712)<br>
+		<TD class="main"><P>1.5 正式版（内部版本 2712）<br>
 
-		December 30, 2012</P></TD>
+		2012 年 12 月 30 日</P></TD>
 
-		<TD class="main"><P>Contains 12 modified modules (six 32-bit modules and 
-
-		six 64-bit ones). There is a separate module for each compression method 
-
-		(LZMA, LZMA2, Deflate, PPMd), as well as universal modules that support 
-
-		any of these methods. Additionally, there are modules with extra dialogs 
-
-		and a banner.</P></TD></TR>
+		<TD class="main"><P>包含 12 个修改后的模块（6 个 32 位和 6 个 64 位）。每种压缩方法（LZMA、LZMA2、Deflate、PPMd）都有单独的模块，另有支持上述任意方法的通用模块。此外还有带额外对话框和横幅的模块。</P></TD></TR>
 
 	<TR>
 
 		<TD class="main" style="text-decoration:line-through"><P><A href="files/7zsd_chm_150_2712_en.7z" target="_blank" class="ext">
 
-		Documentation</A><br>(CHM Format)</P></TD>
+		帮助文档</A><br>(CHM 格式)</P></TD>
 
 		<TD class="main" style="text-decoration:line-through"><P>240 KB</P></TD>
 
-		<TD class="main" style="text-decoration:line-through"><P>1.5 Release (build 2712)</P></TD>
+		<TD class="main" style="text-decoration:line-through"><P>1.5 正式版（内部版本 2712）</P></TD>
 
-		<TD class="main"><P style="text-decoration:line-through">Help file for the modified module. It describes the 
-
-		configuration file parameters and provides usage examples.
+		<TD class="main"><P style="text-decoration:line-through">修改版模块的帮助文件，描述配置文件参数并提供使用示例。
 
 		<b><br>
 
-		Note</b>. The English help file has not been updated for a while, so it 
+		注意</b>：英文帮助文件已很久未更新，未涵盖最新功能。</P>
 
-		does not cover the latest features.</P>
-
-		<P style="color:red"><B>Only Russian help file is available</B></P></TD></TR>
+		<P style="color:red"><B>仅有俄语帮助文件</B></P></TD></TR>
 
 	<TR>
 
 		<TD class="main"><P><A href="files/7z_splitter_1017.7z" target="_blank" class="ext">
 
-		7z SFX Archive splitter</A></P></TD>
+		7z SFX 压缩包拆分器</A></P></TD>
 
 		<TD class="main"><P>4 KB</P></TD>
 
-		<TD class="main"><P>0.2 (build 1017)<br>
+		<TD class="main"><P>0.2（内部版本 1017）<br>
 
-		April 25, 2008</P></TD>
+		2008 年 4 月 25 日</P></TD>
 
-		<TD class="main"><P>The utility can extract 7z archive and configuration file as well as SFX module from 7z SFX archive.</P></TD></TR>
+		<TD class="main"><P>该工具可从 7z SFX 压缩包中提取 7z 压缩包、配置文件以及 SFX 模块。</P></TD></TR>
 
 	<TR>
 
 		<TD class="main"><P><A href="files/7zsd_tools_150_2712.7z" target="_blank" class="ext">
 
-		7z SFX Tools</A><br>(7z Archive)</P></TD>
+		7z SFX Tools</A><br>(7z 压缩包)</P></TD>
 
 		<TD class="main"><P>730 KB</P></TD>
 
-		<TD class="main"><P>1.5 Release (build 2712)<br>
+		<TD class="main"><P>1.5 正式版（内部版本 2712）<br>
 
-		December 30, 2012</P></TD>
+		2012 年 12 月 30 日</P></TD>
 
-		<TD class="main"><P>Set of tools for 7z SFX archives. It contains:<br>
+		<TD class="main"><P>7z SFX 压缩包工具集，包含：<br>
 
-		&#8226; 12 modified modules (two of them with extra dialogs and banners; you 
+		&#8226; 12 个修改后的模块（其中两个带额外对话框和横幅，运行安装程序时可见）<br>
 
-		can see one when you run the installer)<br>
+		&#8226; 7z SFX 压缩包拆分器<br>
 
-		&#8226; 7z SFX Archive Splitter<br>
-
-		&#8226; two help files (EN, RU)
+		&#8226; 两个帮助文件（英文、俄文）
 
 <br>
 
-		This bilingual (EN, RU) archive is an excellent demonstration of the 
+		这个双语（英、俄）压缩包很好地展示了修改版模块的功能。安装程序语言由系统语言决定，也可以用 <A href="switches.html#sfxlang" class="int">
 
-		modified module capabilities. The installer language is defined by the 
-
-		system language, or you can set it manually with <A href="switches.html#sfxlang" class="int">
-
-		-sfxlang</A> parameter.</P></TD></TR>
+		-sfxlang</A> 参数手动指定。</P></TD></TR>
 
 	<TR>
 
 		<TD class="main"><P><A href="files/7zsd_tools_150_2712.exe" target="_blank" class="ext">
 
-		7z SFX Tools</A><br>(7z SFX Archive)</P></TD>
+		7z SFX Tools</A><br>(7z SFX 压缩包)</P></TD>
 
 		<TD class="main"><P>862 KB</P></TD>
 
-		<TD class="main"><P>1.5 Release (build 2712)<br>
+		<TD class="main"><P>1.5 正式版（内部版本 2712）<br>
 
-		December 30, 2012</P></TD>
+		2012 年 12 月 30 日</P></TD>
 
-		<TD class="main"><P>Set of tools for 7z SFX archives. It contains:<br>
+		<TD class="main"><P>7z SFX 压缩包工具集，包含：<br>
 
-		&#8226; 12 modified modules (two of them with extra dialogs and banners; you 
+		&#8226; 12 个修改后的模块（其中两个带额外对话框和横幅，运行安装程序时可见）<br>
 
-		can see one when you run the installer)<br>
+		&#8226; 7z SFX 压缩包拆分器<br>
 
-		&#8226; 7z SFX Archive Splitter<br>
-
-		&#8226; two help files (EN, RU)
+		&#8226; 两个帮助文件（英文、俄文）
 
 <br>
 
-		This bilingual (EN, RU) archive is an excellent demonstration of the 
+		这个双语（英、俄）压缩包很好地展示了修改版模块的功能。安装程序语言由系统语言决定，也可以用 <A href="switches.html#sfxlang" class="int">
 
-		modified module capabilities. The installer language is defined by the 
-
-		system language, or you can set it manually with <A href="switches.html#sfxlang" class="int">
-
-		-sfxlang</A> parameter.</P></TD></TR>
+		-sfxlang</A> 参数手动指定。</P></TD></TR>
 
 	<TR>
 
 		<TD class="main"><P><A href="files/7zsd_src_150_2712.7z" target="_blank" class="ext">
 
-		Source</A><br>(7z Archive)</P></TD>
+		源代码</A><br>(7z 压缩包)</P></TD>
 
 		<TD class="main"><P>694 KB</P></TD>
 
-		<TD class="main"><P>1.5 Release (build 2712)<br>
+		<TD class="main"><P>1.5 正式版（内部版本 2712）<br>
 
-		December 30, 2012</P></TD>
+		2012 年 12 月 30 日</P></TD>
 
-		<TD class="main"><P>The source code of the modified module and the 7-zip 
-
-		archiver used (version 9.20).</P></TD></TR>
+		<TD class="main"><P>修改版模块的源代码及所用的 7-Zip 程序（版本 9.20）。</P></TD></TR>
 
 
 
 </TBODY></TABLE><p>&nbsp;</p>
 
-<P>Helpful links:</P>
+<P>有用的链接：</P>
 
 <UL>
 
-	<LI><A href="http://www.7-zip.org/ru/" target="_blank" class="ext">7-Zip 
+	<LI><A href="http://www.7-zip.org/ru/" target="_blank" class="ext">7-Zip
 
-	Archiver</A> (Author - Igor Pavlov)
+	压缩软件</A>（作者：Igor Pavlov）
 
 	<LI><a href="http://tools.oszone.net/7zsfx/conf/" target="_blank" class="ext">
 
-	Config File Generator (Online)</a> (Author - <a href="http://forum.oszone.net/member.php?userid=33178" target="_blank" class="ext">
+	配置文件生成器（在线）</a>（作者：<a href="http://forum.oszone.net/member.php?userid=33178" target="_blank" class="ext">
 
-	Sham</a>)
+	Sham</a>）
 
 	<LI><a href="http://forum.oszone.net/thread-83838.html" target="_blank" class="ext">
 
-	Button for Total Commander that helps create 7z SFX </a>(Author - <a href="http://forum.oszone.net/member.php?userid=8802" target="_blank" class="ext">
+	帮助 Total Commander 创建 7z SFX 的按钮</a>（作者：<a href="http://forum.oszone.net/member.php?userid=8802" target="_blank" class="ext">
 
-	gora</a>)
+	gora</a>）
 
 </UL>
 

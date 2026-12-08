@@ -17,7 +17,6 @@
 	</head>
 
 <body onLoad="OnLoadBody()">
-<div style="background:#fff8e1;border:1px solid #e0c060;padding:6px 12px;margin-bottom:10px;font-size:13px">📌 本文档正在汉化中：标题与结构已中文化，<b>正文部分段落暂为英文原文</b>，将逐步翻译。参数名、代码示例保持原样。</div>
 
 
 
@@ -30,9 +29,9 @@
 
 	<tr>
 
-		<th class="main" width="270"><p>Configuration file example</p></th>
+		<th class="main" width="270"><p>配置文件示例</p></th>
 
-		<th class="main"><p>Description of SFX archive operation</p></th>
+		<th class="main"><p>SFX 压缩包运行说明</p></th>
 
 	</tr>
 
@@ -58,13 +57,9 @@ GUIMode="2"
 
 		<td class="main">
 
-		<p>This is a switchless silent SFX.</p>
+		<p>这是一个无需开关的静默 SFX。</p>
 
-		<p>When you launch this SFX it will silently (with no extraction dialog windows displayed, GUIMode="2")
-
-		   unpack its content into a temporary folder and run setup.exe /s for the silent software installation.
-
-		   The temporary folder will be deleted after the installation.</p>
+		<p>启动该 SFX 时，它会静默地（不显示任何解压对话框，GUIMode="2"）把内容解压到临时文件夹，并运行 setup.exe /s 完成软件的静默安装。安装完成后临时文件夹会被删除。</p>
 
 		</td>
 
@@ -98,19 +93,13 @@ SelfDelete="1"
 
 		<td class="main">
 
-		<p>This is a switchless SFX.</p>
+		<p>这是一个无需开关的 SFX。</p>
 
-		<p>When you run this SFX it will scare the user to death <img src="misc/sad.gif" alt="" class="inlineimg"> with the extraction
+		<p>运行该 SFX 时，它会用一个标题为“<b>正在安装病毒……</b>”的解压对话框把用户吓一跳 <img src="misc/sad.gif" alt="" class="inlineimg">，同时没有“取消”按钮（GUIMode="1"），并把内容解压到 %ProgramFiles%\test 文件夹。</p>
 
-		   dialog titled "<b>Installing a virus...</b>", but without the "Cancel" button (GUIMode="1") while
+		<p>随后它运行 setup.exe /s 完成软件的静默安装。安装完成后 SFX 会被删除（如果它是从硬盘上启动的）。</p>
 
-		   unpacking its content to the %ProgramFiles%\test folder.</p>
-
-		<p>After that it will run setup.exe /s for the silent software installation. The SFX will be deleted
-
-		   after the installation (if it was launched from the hard drive).</p>
-
-		<p>The %ProgramFiles%\test folder will NOT be deleted after the installation.</p>
+		<p>%ProgramFiles%\test 文件夹在安装后<b>不会</b>被删除。</p>
 
 		</td>
 
@@ -142,35 +131,17 @@ AutoInstall="setup.exe /s"
 
 		<td class="main">
 
-		<p>This SFX can be used either for an interactive installation or for a totally silent installation
+		<p>该 SFX 既可用于交互式安装，也可配合相应开关实现完全静默安装。</p>
 
-		   with the corresponding switches.</p>
+		<p>不加开关运行该 SFX 时，会显示“<b>是否安装此程序？</b>”对话框，带“是”和“否”按钮。点击“是”会把 SFX 解压到临时文件夹，标题为“<b>正在准备安装……</b>”，并显示原版的解压对话框（带“取消”和“关闭”按钮）。</p>
 
-		<p>If you run this SFX without switches, it will show you the " <b>Install this program?</b>" dialog
+		<p>随后 setup.exe 立即运行，用户可自行控制软件的安装过程。</p>
 
-		   window with "Yes" and "No" buttons. Clicking "Yes" extracts the SFX into a temp folder with the
+		<p>如果按住 [SHIFT] 键的同时点击“是”（调用 <a href="parameters.html#AutoInstall">AutoInstall</a> 选项），setup.exe 会带 /s 开关运行，实现软件的静默安装。</p>
 
-		   "<b>Preparing the installation...</b>" title and the native extraction dialog with "Cancel" and
+		<p>如果用 -ai -gm2 开关运行同一个 SFX，“<b>是否安装此程序？</b>”对话框会被 '<tt>-ai</tt>' 开关屏蔽，<a href="parameters.html#AutoInstall">AutoInstall</a> 参数（setup.exe /s）被调用（<a href="switches.html#ai">-ai</a>），且不显示任何解压对话框（<a href="switches.html#gmX">-gm2</a>）。</p>
 
-		   "Close" buttons.</p>
-
-		<p>Setup.exe will run immediately after that, allowing user to control the software installation process.</p>
-
-		<p>If you click "Yes" while holding down the [SHIFT] key (invokes
-
-		   <a href="parameters.html#AutoInstall">AutoInstall</a> option), the setup.exe will run with the /s
-
-		   switch for the silent software installation.</p>
-
-		<p>If you run the same SFX with -ai -gm2 switches, then the "<b>Install this program?</b>" dialog window
-
-		   will be suppressed by '<tt>-ai</tt>' switch, <a href="parameters.html#AutoInstall">AutoInstall</a>
-
-		   parameter (setup.exe /s) will be invoked (<a href="switches.html#ai">-ai</a>), and no extraction
-
-		   dialog will be displayed (<a href="switches.html#gmX">-gm2</a>).</p>
-
-		<p>Either way the temporary folder will be deleted after the installation.</p>
+		<p>无论哪种方式，安装完成后临时文件夹都会被删除。</p>
 
 		</td>
 
@@ -218,31 +189,15 @@ AutoInstall2="mplayerc.exe /regvid"
 
 		<td class="main">
 
-		<p>Media Player Classic and its INI file are packed into an SFX archive. If you launch the archive
-
-		   without switches, user will see the following windows. The standard icon has been replaced with
-
-		   the module icon by using flag 2048 of '<tt>GUIFlags</tt>' parameter.</p>
+		<p>Media Player Classic 及其 INI 文件被打进一个 SFX 压缩包。不加开关启动该压缩包时，用户会看到如下窗口。标准图标已通过 '<tt>GUIFlags</tt>' 参数的标志 2048 替换为模块图标。</p>
 
 		<p><br></p>
 
 		<p align="center"><img alt="Example4" src="misc/Example4.png"></p>
 
-		<p>Clicking the "Yes" button extracts the SFX to system32 folder. The "Cancel" button is hidden
+		<p>点击“是”按钮会把 SFX 解压到 system32 文件夹。解压过程中“取消”按钮被隐藏，“关闭”按钮被屏蔽，百分比显示在窗口标题右侧，并使用 Windows XP 样式。同时为当前用户在桌面和“程序”菜单中创建名为“Media Player Classic”、描述相同的快捷方式。</p>
 
-		   during extraction and the "Close" button is blocked, the percentage is displayed on the right
-
-		   of the window title, and Windows XP styles are used. Shortcuts on the Desktop and in the Programs
-
-		   menu with 'Media Player Classic' name and description are created for the current user.</p>
-
-		<p>Launching the same SFX with "-ai -gm2" switches accomplishes the same task silently with no
-
-		   visible dialog windows. Similarly, '<tt>-ai1</tt>' or '<tt>-ai2</tt>' switch in conjunction
-
-		   with '<tt>-gm2</tt>' switch silently install and associate Media Player Classic with audio and
-
-		   video files respectively.</p>
+		<p>用 "-ai -gm2" 开关启动同一个 SFX 会以静默方式完成同样的任务，不显示任何对话框。类似地，'<tt>-ai1</tt>' 或 '<tt>-ai2</tt>' 开关配合 '<tt>-gm2</tt>' 可静默安装 Media Player Classic 并分别关联音频和视频文件。</p>
 
 		</td>
 
@@ -288,33 +243,17 @@ Shortcut="Du,{%%T\\7zSD_EN.chm},{},{},{Help file for 7z SFX modified module},{Ev
 
 		<td class="main">
 
-		<p>This is an interactive mode with the option of choosing the extraction folder. 7z SFX tools are
-
-		   packed into an archive. When the SFX archive is launched, the following window is displayed:</p>
+		<p>这是一个可选择解压文件夹的交互模式。7z SFX 工具被打包进压缩包。启动 SFX 压缩包时会显示如下窗口：</p>
 
 		<p><br></p>
 
 		<p align="center"><img alt="Example5" src="misc/Example5.png"></p>
 
-		<p>Standard buttons "Yes" and "No" have been replaced with "OK" and "Cancel" respectively by using
+		<p>标准按钮“是”和“否”已通过 '<tt>GUIFlags</tt>' 参数的标志 4096 分别替换为“确定”和“取消”。</p>
 
-		   flag 4096 of '<tt>GUIFlags</tt>' parameter.</p>
+		<p>点击“取消”试图取消解压时，会弹出 '<tt>CancelPrompt</tt>' 对话框。用户可以修改解压文件夹，默认路径取自 '<tt>InstallPath</tt>' 参数，同时通过 GUIFlags="8+32+64+256" 把解压对话框与 '<tt>BeginPrompt</tt>' 合并显示。</p>
 
-		<p>An attempt to cancel the extraction by clicking "Cancel" causes the '<tt>CancelPrompt</tt>'
-
-		   dialog window to be displayed. The extraction folder can be changed by user. The default path is
-
-		   retrieved from '<tt>InstallPath</tt>' parameter, while the extraction dialog is combined with
-
-		   '<tt>BeginPrompt</tt>' by using GUIFlags="8+32+64+256".</p>
-
-		<p>Only the older files will be overwritten during the extraction process ('<tt>OverwriteMode</tt>').
-
-		   A shortcut to the help file will be created on the current user's Desktop ("Du" for the
-
-		   '<tt>type</tt>' parameter). The shortcut icon is taken from&nbsp;7ZSplit.exe file), The help file
-
-		   is launched automatically when extraction is complete.</p>
+		<p>解压过程中只覆盖较旧的文件（'<tt>OverwriteMode</tt>'）。帮助文件的快捷方式会创建到当前用户的桌面（'<tt>type</tt>' 参数取 "Du"），快捷方式图标取自 7ZSplit.exe 文件。解压完成后帮助文件会自动打开。</p>
 
 		</td>
 
@@ -438,59 +377,31 @@ FinishMessage="Total Commander 7 has been installed.\n\nClick the TC icon on the
 
 		<td class="main">
 
-		<p>Total Commander, a popular file manager, is packed into the SFX archive along with additional
-
-		   files to enhance user experience. If the SFX is launched without switches, user is presented
-
-		   with '<tt>BeginPrompt</tt>' dialog window. The custom icon and buttons "OK"- "Cancel" are
-
-		   defined by GUIFlags="...+2048+4096".</p>
+		<p>流行的文件管理器 Total Commander 连同一些增强体验的附加文件一起被打进 SFX 压缩包。不加开关启动时，用户会看到 '<tt>BeginPrompt</tt>' 对话框。自定义图标和“确定”“取消”按钮由 GUIFlags="...+2048+4096" 定义。</p>
 
 		<p><br></p>
 
 		<p align="center"><img alt="Example6 BeginPrompt" src="misc/Example6_BeginPrompt.png"></p>
 
-		<p>If user wants to learn about other installation options, one can press the "Cancel" button, and
-
-		   then launch the SFX archive again with ' <tt>-?</tt>' or '<tt>-h</tt>' switches. The following
-
-		   '<tt>HelpText</tt>' window will be displayed.</p>
+		<p>如果用户想了解其他安装选项，可以点击“取消”按钮，然后带 '<tt>-?</tt>' 或 '<tt>-h</tt>' 开关再次启动 SFX 压缩包，此时会显示下面的 '<tt>HelpText</tt>' 窗口。</p>
 
 		<p align="center"><img alt="Example6 HelpText" src="misc/Example6_HelpText.png"></p>
 
-		<p>After deciding which installation option to go with, one can launch the SFX archive with the
-
-		   corresponding switches. For example, by using' <tt>-ai135</tt>' you can bypass '<tt>BeginPrompt</tt>'
-
-		   dialog window (suppressed by '<tt>-aiX</tt>' switch), and display the extraction window only.</p>
+		<p>确定要采用哪种安装方案后，可用相应开关启动 SFX 压缩包。例如使用 '<tt>-ai135</tt>' 可以绕过 '<tt>BeginPrompt</tt>' 对话框（由 '<tt>-aiX</tt>' 开关屏蔽），只显示解压窗口。</p>
 
 		<p align="center"><img alt="Example6 ExtractDialog" src="misc/Example6_ExtractDialog.png"></p>
 
-		<p>Its appearance is controlled by GUIFlags="2+4+8+16+32...", while the text is defined
+		<p>解压窗口的外观由 GUIFlags="2+4+8+16+32..." 控制，文字则在 '<tt>ExtractTitle</tt>' 和 '<tt>ExtractDialogText</tt>' 中定义。</p>
 
-		   in '<tt>ExtractTitle</tt>' è '<tt>ExtractDialogText</tt>'.</p>
-
-		<p>Total Commander installation is launched immediately after extraction. After the installation
-
-		   '<tt>FinishMessage</tt>' dialog window is displayed (for any installation scenario as defined
-
-		   by '<tt>fm20</tt>' prefix). The 20 second countdown is displayed on the "OK" button, and the
-
-		   window closes when time expires.</p>
+		<p>解压完成后立即启动 Total Commander 的安装。安装完成后会显示 '<tt>FinishMessage</tt>' 对话框（由 '<tt>fm20</tt>' 前缀决定，适用于任何安装方案）。“OK”按钮上显示 20 秒倒计时，时间到后窗口自动关闭。</p>
 
 		<p align="center"><img alt="Example6 FinishMessage" src="misc/Example6_FinishMessage.png"></p>
 
-		<p>A shortcut to Total Commander will be created in the current user Quick Launch panel
+		<p>按 '<tt>type</tt>' 选项取值 "26"（一个未公开的 <img src="misc/smile.gif" alt="" class="inlineimg"> 特性），Total Commander 的快捷方式会创建到当前用户的快速启动栏。</p>
 
-		   as defined by '<tt>type</tt>' option with the value of "26" (an undocumented
+		<p>如果用 "-sfxconfig cfg.txt" 开关启动 SFX 压缩包，输出的 "cfg.txt" 文件会包含该安装包作者使用的配置文件。</p>
 
-		   <img src="misc/smile.gif" alt="" class="inlineimg"> feature).</p>
-
-		<p>If one runs the SFX archive with "-sfxconfig cfg.txt" switch, the output file "cfg.txt" will
-
-		   contain the configuration file used by the package author.</p>
-
-		<p>Either scenario results in deletion of the temporary folder.</p>
+		<p>无论哪种方案，临时文件夹最后都会被删除。</p>
 
 		</td>
 
