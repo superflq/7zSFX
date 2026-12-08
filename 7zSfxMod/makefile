@@ -237,7 +237,7 @@ SFX_RESOURCES =					\
 	$(INTERMEDIATE)\FileFind.obj		\
 	$(INTERMEDIATE)\FileName.obj		\
 	$(INTERMEDIATE)\System.obj			\
-	$(INTERMEDIATE)\Time.obj			\
+	$(INTERMEDIATE)\TimeUtils.obj		\
 
 7ZIP_OBJS_COMMON =				\
 	$(INTERMEDIATE)\MyString.obj		\
