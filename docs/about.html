@@ -24,14 +24,16 @@
 	<li>每次 push 自动构建 x86 / x64 各 6 种模块；推送 <tt>v*</tt> tag 自动创建 Release</li>
 </ul>
 
-<h3>阶段 2（计划中）</h3>
+<h3>阶段 2（已完成）</h3>
 <ul>
-	<li>参考新版 7-Zip 与现代构建方法，升级底层源码</li>
-	<li>在保持配置文件兼容的前提下重构代码</li>
+	<li>底层解压内核整体升级为官方 <b>7-Zip 26.06</b>（2026-11-07 发布），仓库内源码树替换为官方 26.06 版</li>
+	<li>完成 7zSfxMod 源码对新版 7-Zip API 的移植：新增兼容层（COM 宏映射、单 IID 编译单元、补齐 MultiStream/CWrappers）、LZMA2 解码采用 <tt>Z7_ST</tt> 单线程路径等</li>
+	<li>CI 全量构建 12 个模块（x86 / x64 × 6 变体）全部通过，并完成各压缩方法的实际解压功能测试</li>
+	<li>模块版本升为 <b>2.0.0 build 2606</b>；配置文件格式与用法保持完全兼容</li>
 </ul>
 
 <h3>版本与许可</h3>
-<p>模块版本仍沿用 <b>1.7.0 build 3900</b> 表示功能基线；Release 采用 <tt>v1.7.0-cn.N</tt> 形式。整体许可为 <b>GNU LGPL v2.1 或更高版本</b>，完整文本见 <a href="../7-Zip/DOC/copying.txt" class="int">copying.txt</a>（仓库根目录）。RAR 相关文件另受 <a href="../7-Zip/DOC/unRarLicense.txt" class="int">unRAR 限制</a>约束。</p>
+<p>阶段 1 模块版本沿用 <b>1.7.0 build 3900</b>（Release 采用 <tt>v1.7.0-cn.N</tt> 形式）；阶段 2 起模块版本为 <b>2.0.0 build 2606</b>（Release 采用 <tt>v2.0.0-cn.N</tt> 形式）。整体许可为 <b>GNU LGPL v2.1 或更高版本</b>，完整文本见 <a href="../7-Zip/DOC/copying.txt" class="int">copying.txt</a>（仓库根目录）。RAR 相关文件另受 <a href="../7-Zip/DOC/unRarLicense.txt" class="int">unRAR 限制</a>约束。</p>
 
 <p>项目背景、贡献者与许可详情另见仓库根目录的 <a href="https://github.com/superflq/7zSFX/blob/main/ABOUT.md" target="_blank" class="ext">ABOUT.md</a> 与 <a href="https://github.com/superflq/7zSFX/blob/main/README.md" target="_blank" class="ext">README.md</a>。</p>
 
