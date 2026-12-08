@@ -179,7 +179,7 @@ STDMETHODIMP CSfxExtractEngine::GetStream( UInt32 index, ISequentialOutStream **
 
 	m_outFileStreamSpec = new COutFileStream;
 	CMyComPtr<ISequentialOutStream> outStreamLoc(m_outFileStreamSpec);
-	if( m_outFileStreamSpec->Create( m_diskFilePath, true ) == false )
+	if( m_outFileStreamSpec->Create_ALWAYS( m_diskFilePath ) /* 7zSFX-cn: 26.06 API */ == false )
 	{
 		DWORD dwLastError = ::GetLastError();
 		CSfxStringU filePath = m_diskFilePath;
@@ -189,7 +189,7 @@ STDMETHODIMP CSfxExtractEngine::GetStream( UInt32 index, ISequentialOutStream **
 		filePath.ReleaseBuffer( nPos );
 		if( CreateFolderTree( (LPCWSTR)filePath ) == FALSE )
 			return SetOperationResult( SfxErrors::seCreateFolder );
-		if( m_outFileStreamSpec->Create( m_diskFilePath, true ) == false )
+		if( m_outFileStreamSpec->Create_ALWAYS( m_diskFilePath ) /* 7zSFX-cn: 26.06 API */ == false )
 			return SayInternalError( SfxErrors::seCreateFile, ::GetLastError() );
 	}
 	m_outFileStream = outStreamLoc;

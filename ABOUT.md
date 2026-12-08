@@ -16,15 +16,18 @@
 - 移除构建脚本中的作者本地路径，适配现代 MSVC：修正旧 Mac 换行、CRT 库路径、`extern "C"` 签名冲突与 AES 符号重复定义
 - 建立 CI：x86 / x64 矩阵各构建 6 种模块，push 上传 artifacts，推送 `v*` tag 自动创建 Release
 
-### 阶段 2（计划中）
+### 阶段 2（已完成）
 
-- 参考 7-Zip 官网当前版本与 `myfreeer/7z-build-nsis` 的构建方法，升级底层 7-Zip 源码
-- 使用现代 C++/Windows SDK 重构，同时保持配置文件兼容性
+- 底层解压内核整体升级为官方 [7-Zip 26.06](https://www.7-zip.org/)（2026-11-07 发布），仓库内 `7-Zip/` 源码树替换为官方 26.06 版
+- 完成 7zSfxMod 源码对新版 7-Zip API 的移植：COM 宏兼容层（`Z7_COM_UNKNOWN_IMP_*`、手工定义 `IArchiveOpenCallback`）、单 IID 编译单元（`sources/Guids.cpp`）、补齐上游已移动的 `MultiStream`/`CWrappers`、`UString` ASCII 接口与 `COutFileStream` 新 API 适配、LZMA2 解码采用 `Z7_ST` 单线程路径（SFX 解压本为单线程）等
+- CI 全量构建 12 个模块（x86 / x64 × 6 变体）全部通过，并对 LZMA / LZMA2 / Deflate / PPMd / All / Dialogs 变体完成实际解压功能测试（含中文名文件、空文件、二进制完整性校验；Deflate/PPMd 按 `-mhc=off` 场景）
+- 模块版本升为 **2.0.0 build 2606**；配置文件格式与用法保持完全兼容
 
 ## 版本约定
 
-- 模块版本仍沿用上游的 **1.7.0 build 3900**，以表明功能基线
-- 仓库 Release 采用 `v1.7.0-cn.N` 形式，`N` 为本分支的迭代序号
+- 阶段 1 模块版本沿用上游的 **1.7.0 build 3900**，以表明功能基线
+- 阶段 2 起模块版本为 **2.0.0 build 2606**（7-Zip 内核整体升级，按约定升大版本）
+- 仓库 Release 采用 `v<模块版本>-cn.N` 形式（如 `v1.7.0-cn.1`、`v2.0.0-cn.1`），`N` 为本分支的迭代序号
 
 ## 与上游的关系
 
@@ -32,7 +35,7 @@
 
 ## 许可摘要
 
-- 7-Zip：Copyright (C) 1999-2015 Igor Pavlov；LGPL-2.1-or-later
+- 7-Zip：Copyright (C) 1999-2026 Igor Pavlov（本仓库使用官方 26.06 源码）；LGPL-2.1-or-later
 - 7zSD：Copyright (C) Oleg N. Scherbakov；LGPL
 - `7-Zip/CPP/7zip/Compress/Rar*` 文件另受 unRAR 限制约束
 - 本分支修改：Copyright (C) 2026 superflq contributors；LGPL-2.1-or-later

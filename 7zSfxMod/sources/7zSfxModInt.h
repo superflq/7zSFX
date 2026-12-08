@@ -277,7 +277,7 @@ void CreateConfigSignature(
 #if !defined(SFX_VOLUMES) && !defined(SFX_PROTECT)
 	#define CSfxInStream CInFileStream
 #else
-	#include "7zip/Archive/Common/MultiStream.h"
+	#include "MultiStream.h" /* 7zSFX-cn: vendor 版本，见文件头说明 */
 	class CSfxInStream : public CMultiStream
 	{
 	public:

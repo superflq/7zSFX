@@ -16,6 +16,7 @@
 	extern "C" {
 		#include "../C/Aes.c"
 		#include "../C/Sha256.c"
+		#include "../C/Sha256Opt.c" /* 7zSFX-cn: 26.06 Sha256.c 引用 HW 版本 */
 		#ifndef _SFX_MAINTAINER
 			#include "../C/AesOpt.c"
 		#endif // _SFX_MAINTAINER

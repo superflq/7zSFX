@@ -233,14 +233,14 @@ bool SaveConfiguration( LPCWSTR lpwszFileName, CSfxStringA & CfgData )
 	COutFileStream	cfg;
 	UInt32 writed;
 	static BYTE utf8prefix[4] = { 0xEF, 0xBB, 0xBF, 0 };
-	if( cfg.Create( lpwszFileName, true ) == false )
+	if( cfg.Create_ALWAYS( lpwszFileName ) /* 7zSFX-cn: 26.06 API */ == false )
 	{
 		CSfxStringU filePath = lpwszFileName;
 		int nPos  = GetDirectorySeparatorPos( filePath );
 		if( nPos < 0 )
 			return false;
 		filePath.ReleaseBuffer( nPos );
-		if( CreateFolderTree( (LPCWSTR)filePath ) == FALSE || cfg.Create( lpwszFileName, true ) == false )
+		if( CreateFolderTree( (LPCWSTR)filePath ) == FALSE || cfg.Create_ALWAYS( lpwszFileName ) /* 7zSFX-cn: 26.06 API */ == false )
 			return false;
 	}
 	CSfxStringA fullCfg;
@@ -248,7 +248,7 @@ bool SaveConfiguration( LPCWSTR lpwszFileName, CSfxStringA & CfgData )
 	fullCfg += kSignatureConfigStart;
 	fullCfg += (LPCSTR)CfgData;
 	fullCfg += kSignatureConfigEnd;
-	if( cfg.Write(fullCfg, fullCfg.Len(), &writed) != S_OK || writed != fullCfg.Len() )
+	if( !cfg.File.Write(fullCfg, fullCfg.Len(), writed) /* 7zSFX-cn: 26.06 COutFileStream::Write 私有化，改用内部 COutFile */ || writed != fullCfg.Len() )
 		return false;
 	return true;
 }
@@ -470,7 +470,7 @@ void ShowSfxVersion()
 	{
 		if( ki != 0 )
 			ustrVersion += L", ";
-		ustrVersion.AddAscii( g_Codecs[ki]->Name );
+		ustrVersion += g_Codecs[ki]->Name; /* 7zSFX-cn: 26.06 移除 AddAscii */
 	}
 #ifdef SFX_VOLUMES
 	if( ki != 0 )

@@ -105,6 +105,9 @@ CFLAGS = $(CFLAGS)			\
 	-DUNICODE			\
 	-D_UNICODE			\
 	-DEXTRACT_ONLY			\
+	-DZ7_EXTRACT_ONLY		\
+	-DZ7_SFX				\
+	-DZ7_ST					\
 	-D_NO_EXCEPTIONS		\
 	-D_SFX				\
 	-D_MT				\
@@ -210,6 +213,8 @@ SFX_OBJS = 					\
 	$(INTERMEDIATE)\sfxapi.obj		\
 	$(INTERMEDIATE)\SfxDialogs.obj		\
 	$(INTERMEDIATE)\SfxInStream.obj		\
+	$(INTERMEDIATE)\MultiStream.obj		\
+	$(INTERMEDIATE)\Wrappers.obj		\
 	$(INTERMEDIATE)\SfxTest.obj		\
 	$(INTERMEDIATE)\strings.obj		\
 
@@ -230,11 +235,17 @@ SFX_RESOURCES =					\
 7ZIP_OBJS_WINDOWS =				\
 	$(INTERMEDIATE)\FileIO.obj		\
 	$(INTERMEDIATE)\PropVariant.obj		\
+	$(INTERMEDIATE)\FileDir.obj		\
+	$(INTERMEDIATE)\FileFind.obj		\
+	$(INTERMEDIATE)\FileName.obj		\
+	$(INTERMEDIATE)\System.obj			\
+	$(INTERMEDIATE)\TimeUtils.obj		\
 
 7ZIP_OBJS_COMMON =				\
 	$(INTERMEDIATE)\MyString.obj		\
 	$(INTERMEDIATE)\MyVector.obj		\
 	$(INTERMEDIATE)\WildCard.obj		\
+	$(INTERMEDIATE)\IntToString.obj		\
 
 7ZIP_OBJS_7ZIP_COMMON =				\
 	$(INTERMEDIATE)\CreateCoder.obj		\
@@ -278,6 +289,7 @@ OBJS =						\
 
 OBJS =	$(OBJS)					\
 	$(SFX_OBJS)				\
+	$(INTERMEDIATE)\Guids.obj			\
 	$(SFX_OBJS_METHODS)			\
 	$(7ZIP_OBJS_WINDOWS)			\
 	$(7ZIP_OBJS_COMMON)			\
@@ -311,6 +323,9 @@ $(SFX_OBJS): $(SOURCES_SFX)/$(*B).cpp
 
 $(SFX_OBJS_METHODS): $(SOURCES_SFX)/methods/$(*B).cpp
 	$(COMPL_METHODS)
+
+$(INTERMEDIATE)\Guids.obj: $(SOURCES_SFX)/Guids.cpp
+	$(COMPL_CPP)
 
 $(INTERMEDIATE)\7zSfxMod.res: $(SOURCES_SFX)/7zSfxMod.rc
 	$(COMPL_RC)

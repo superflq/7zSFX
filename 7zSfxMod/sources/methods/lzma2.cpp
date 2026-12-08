@@ -22,5 +22,12 @@
 			#include "../C/LzmaDec.c"
 		#endif
 		#include "../C/Lzma2Dec.c"
+		/* 7zSFX-cn: 26.06 LZMA2Decoder 使用 Lzma2DecMt。
+		 * 本模块按单线程构建（makefile -DZ7_ST）：Lzma2DecMt.c 只走 ST 路径。
+		 * 不能编入 MtDec.h/CMtDec —— 它在 C 模式合法（tag 与 typedef 同名共存），
+		 * 但被 #include 进 extern "C" 的 C++ 编译单元时会触发
+		 * C2371（struct CMtDec 前向声明 与 typedef CMtDec 冲突），
+		 * 故 MT 相关代码（MtDec.c/Threads.c）在此被 Z7_ST 整体编译为空，无需包含。 */
+		#include "../C/Lzma2DecMt.c"
 	}
 #endif

@@ -35,10 +35,10 @@ class CSfxStringU : public UString
 public:
 	CSfxStringU::CSfxStringU() : UString() {};
 	CSfxStringU::CSfxStringU(const wchar_t *s) : UString(s){};
-	CSfxStringU::CSfxStringU(const char *s) : UString(){ SetFromAscii(s); };
+	CSfxStringU::CSfxStringU(const char *s) : UString(){ *((UString *)this)=s; }; /* 7zSFX-cn: 26.06 移除 SetFromAscii，改用 operator=(const char*) */
 	int Length() const { return (int)(UString::Len()); }
 	CSfxStringU &operator=(const wchar_t *s) { *((UString *)this)=s; return *this; };
-	CSfxStringU &operator=(const char *s) { SetFromAscii(s); return *this; };
+	CSfxStringU &operator=(const char *s) { *((UString *)this)=s; return *this; };
 	void ReleaseBuffer() { ReleaseBuffer( MyStringLen(Ptr()) ); };
 	void ReleaseBuffer(unsigned newLen) { ReleaseBuf_SetEnd(newLen); };
 	wchar_t * GetBuffer(unsigned minLen)

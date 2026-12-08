@@ -3,7 +3,7 @@
 [![Build 7zSFX Chinese Modules](https://github.com/superflq/7zSFX/actions/workflows/build.yml/badge.svg)](https://github.com/superflq/7zSFX/actions/workflows/build.yml)
 [![License: LGPL-2.1-or-later](https://img.shields.io/badge/license-LGPL--2.1--or--later-blue.svg)](7-Zip/DOC/copying.txt)
 
-**7zSD 1.7.0 build 3900** 的中文翻新分支：把上游的英文/俄文界面、资源与帮助文档完整中文化，并用 GitHub Actions 自动编译出可直接使用的 SFX 模块。
+**7zSD 1.7.0 build 3900** 的中文翻新分支：把上游的英文/俄文界面、资源与帮助文档完整中文化，并用 GitHub Actions 自动编译出可直接使用的 SFX 模块。阶段 2 起底层解压内核升级为 **7-Zip 26.06**（模块版本 2.0.0 build 2606）。
 
 本项目不是 7-Zip 官方项目，也不替代官方 `7z.sfx`。
 
@@ -11,8 +11,8 @@
 
 | 阶段 | 状态 | 内容 |
 | --- | --- | --- |
-| 阶段 1 | 已完成 | 保持 build 3900 的功能与版本，把源码字符串、对话框资源、帮助站点全部中文化；用现代 MSVC + GitHub Actions 重新构建 |
-| 阶段 2 | 计划中 | 参考 [7-Zip 官网](https://www.7-zip.org/) 与 [myfreeer/7z-build-nsis](https://github.com/myfreeer/7z-build-nsis)，将底层升级到新版 7-Zip 并使用现代工具链重构 |
+| 阶段 1 | 已完成 | 保持 build 3900 的功能与版本（底层 7-Zip 15.14），把源码字符串、对话框资源、帮助站点全部中文化；用现代 MSVC + GitHub Actions 重新构建 |
+| 阶段 2 | 已完成 | 底层内核整体升级为官方 [7-Zip 26.06](https://www.7-zip.org/)（2026-11-07 发布），完成 7zSfxMod 源码 API 移植并通过 CI 全量构建与功能测试；模块版本升为 2.0.0 |
 
 ## 功能特性
 
@@ -81,12 +81,12 @@ Make7zsd.cmd /x64 /deflate /lzma /lzma2 /ppmd /all /dialogs
 
 ### 在线构建（推荐）
 
-直接 push 到 `main` 即会触发 [GitHub Actions](https://github.com/superflq/7zSFX/actions)，构建产物以 artifact 形式上传；推送形如 `v1.7.0-cn.1` 的 tag 会自动创建 Release 并附加全部模块。
+直接 push 到 `main` 即会触发 [GitHub Actions](https://github.com/superflq/7zSFX/actions)，构建产物以 artifact 形式上传；推送形如 `v2.0.0-cn.1` 的 tag 会自动创建 Release 并附加全部模块。
 
 ## 目录结构
 
 ```text
-7-Zip/          7-Zip 15.14 源码树（解压内核与公共库）
+7-Zip/          7-Zip 26.06 官方源码树（解压内核与公共库）
 7zSfxMod/       7zSD 模块源码（本项目核心）
   sources/      C++ 源文件；langstrs.cpp 为中文语言表
   configs/      示例配置文件
@@ -100,7 +100,7 @@ ABOUT.md        项目背景、贡献者与许可摘要
 
 本项目是 7zSD 的中文翻新分支，整体沿用其许可：**GNU Lesser General Public License v2.1 或更高版本（LGPL-2.1-or-later）**。
 
-- **7-Zip**：Copyright (C) 1999-2015 Igor Pavlov。许可摘要见 [`7-Zip/DOC/License.txt`](7-Zip/DOC/License.txt)，完整文本见 [`7-Zip/DOC/copying.txt`](7-Zip/DOC/copying.txt)。
+- **7-Zip**：Copyright (C) 1999-2026 Igor Pavlov（本仓库使用其官方 26.06 源码）。许可摘要见 [`7-Zip/DOC/License.txt`](7-Zip/DOC/License.txt)，完整文本见 [`7-Zip/DOC/copying.txt`](7-Zip/DOC/copying.txt)。
 - **7zSD**：Copyright (C) Oleg N. Scherbakov（<http://7zsfx.info>）。上游模块说明见 [`docs/intro.html`](docs/intro.html)。
 - `7-Zip/CPP/7zip/Compress/Rar*` 相关文件在 LGPL 之外还附带 **unRAR 限制**，详见 [`7-Zip/DOC/unRarLicense.txt`](7-Zip/DOC/unRarLicense.txt)。
 - 本分支的中文翻译、构建适配与 CI 配置：Copyright (C) 2026 superflq contributors，按同一 LGPL-2.1-or-later 许可发布。修改内容见 Git 历史与源码注释。
