@@ -233,11 +233,14 @@ SFX_RESOURCES =					\
 7ZIP_OBJS_WINDOWS =				\
 	$(INTERMEDIATE)\FileIO.obj		\
 	$(INTERMEDIATE)\PropVariant.obj		\
+	$(INTERMEDIATE)\FileDir.obj		\
+	$(INTERMEDIATE)\System.obj			\
 
 7ZIP_OBJS_COMMON =				\
 	$(INTERMEDIATE)\MyString.obj		\
 	$(INTERMEDIATE)\MyVector.obj		\
 	$(INTERMEDIATE)\WildCard.obj		\
+	$(INTERMEDIATE)\IntToString.obj		\
 
 7ZIP_OBJS_7ZIP_COMMON =				\
 	$(INTERMEDIATE)\CreateCoder.obj		\
