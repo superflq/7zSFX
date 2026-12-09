@@ -15,7 +15,13 @@
 #include "version.h"
 
 /* RU-russian -> CN-simplified chinese */
+/* 7zSFX-cn: 英文版（-DSFX_LANG_EN）将次级语言 ID 置 0，GetLanguageString()
+ * 永远不会命中次级语言，从而始终显示英文主字符串列。 */
+#ifdef SFX_LANG_EN
+const UINT SfxSecondaryLangId = 0;
+#else
 const UINT SfxSecondaryLangId = 0x804;
+#endif
 
 LANGSTRING SfxLangStrings[] = {
 // 模块版本信息

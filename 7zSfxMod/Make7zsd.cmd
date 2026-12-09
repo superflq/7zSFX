@@ -47,6 +47,7 @@ IF /I "%~1"=="/lzma2"      SET "MODULE_SUBNAMES=%MODULE_SUBNAMES% LZMA2"     & S
 IF /I "%~1"=="/All"        SET "MODULE_SUBNAMES=%MODULE_SUBNAMES% All"      & SHIFT & GOTO Parse_Args
 IF /I "%~1"=="/Dialogs"    SET "MODULE_SUBNAMES=%MODULE_SUBNAMES% LZMA_Dialogs"  & SHIFT & GOTO Parse_Args
 IF /I "%~1"=="/lzma2dialogs" SET "MODULE_SUBNAMES=%MODULE_SUBNAMES% LZMA2_Dialogs" & SHIFT & GOTO Parse_Args
+IF /I "%~1"=="/en"         SET "SFX_LANG_EN=1" & SHIFT & GOTO Parse_Args
 
 IF /I "%~1"=="/size"       SET "BUILD_OPTIONS=%BUILD_OPTIONS% METHODS_OPTIMIZATION=-O1"	& SHIFT & GOTO Parse_Args
 IF /I "%~1"=="/speed"      SET "BUILD_OPTIONS=%BUILD_OPTIONS% METHODS_OPTIMIZATION=-O2"	& SHIFT & GOTO Parse_Args
@@ -66,6 +67,8 @@ goto Parse_args
 :process_make
 IF "x%TARGET_CPU%" == "x" SET TARGET_CPU=x86 x64
 IF "x%MODULE_SUBNAMES%" == "x" SET MODULE_SUBNAMES=LZMA LZMA2 All LZMA_Dialogs LZMA2_Dialogs
+set "SFX_LANG_FLAG="
+IF DEFINED SFX_LANG_EN SET "SFX_LANG_FLAG=SFX_LANG_EN=1"
 
 FOR %%c IN (%TARGET_CPU%) DO (
 	FOR %%m IN (%MODULE_SUBNAMES%) DO (
@@ -80,7 +83,7 @@ FOR %%c IN (%TARGET_CPU%) DO (
 
 		rem PATH 和 INCLUDE/LIB 直接继承当前 VS Developer 环境
 		set "%COMPILER%=1"
-		nmake -nologo SFX_CRYPTO=1 SFX_VOLUMES=1 CPU=%%c MODULE_SUBNAME=%%m !COMPRESSION_METHODS! %BUILD_OPTIONS% %NMAKE_CMDS% || exit /b 1
+		nmake -nologo SFX_CRYPTO=1 SFX_VOLUMES=1 CPU=%%c MODULE_SUBNAME=%%m !COMPRESSION_METHODS! %BUILD_OPTIONS% !SFX_LANG_FLAG! %NMAKE_CMDS% || exit /b 1
 	)
 )
 
@@ -91,3 +94,4 @@ ECHO Usage: "Make7zsd [/x86|/x64] [/lzma|/lzma2|/all|/dialogs|/lzma2dialogs] [/s
 ECHO.
 ECHO                 /x86     - Create 32-bit x86 applications
 ECHO                 /x64     - Create 64-bit x64 applications
+ECHO                 /en      - Build English (unlocalized) modules, output names get _en suffix

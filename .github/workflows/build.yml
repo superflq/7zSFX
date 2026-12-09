@@ -1,4 +1,4 @@
-name: Build 7zSFX Chinese Modules
+name: Build 7zSFX Chinese/English Modules
 
 on:
   push:
@@ -14,6 +14,7 @@ jobs:
     strategy:
       matrix:
         arch: [x86, x64]
+        lang: [cn, en]
       fail-fast: false
     steps:
       - name: Checkout
@@ -35,7 +36,7 @@ jobs:
         shell: cmd
         run: |
           cd 7zSfxMod
-          Make7zsd.cmd /${{ matrix.arch }} /lzma /lzma2 /all /dialogs /lzma2dialogs /crypto /volumes || exit /b 1
+          Make7zsd.cmd /${{ matrix.arch }} ${{ matrix.lang == 'en' && '/en' || '' }} /lzma /lzma2 /all /dialogs /lzma2dialogs /crypto /volumes || exit /b 1
 
       - name: List outputs
         shell: cmd
@@ -44,7 +45,7 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: 7zsd-cn-${{ matrix.arch }}
+          name: 7zsd-${{ matrix.lang }}-${{ matrix.arch }}
           path: |
             **/output/*.sfx
           if-no-files-found: error
@@ -69,26 +70,35 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Download x86 artifacts
+      - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
-          name: 7zsd-cn-x86
-          path: dist/x86
-
-      - name: Download x64 artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: 7zsd-cn-x64
-          path: dist/x64
+          pattern: 7zsd-*
+          merge-multiple: false
+          path: dist
 
       - name: Package and attach to release
         shell: pwsh
         run: |
-          Compress-Archive -Path dist\* -DestinationPath 7zsd-cn-all.zip
-          Get-ChildItem -Recurse dist -Filter *.sfx | ForEach-Object {
-            Copy-Item $_.FullName -Destination .
+          # 中文版聚合包：中文模块 + 中文 CHM + 中文拆分器
+          New-Item -ItemType Directory -Force -Path pkg\cn | Out-Null
+          Get-ChildItem -Recurse dist -Filter *.sfx | Where-Object { $_.FullName -notmatch '\\en\\' -and $_.Name -notmatch '_en' } | ForEach-Object {
+            Copy-Item $_.FullName -Destination pkg\cn
           }
-          gh release upload $env:GITHUB_REF_NAME --repo "$env:GITHUB_REPOSITORY" 7zsd-cn-all.zip *.sfx --clobber
-          gh release upload $env:GITHUB_REF_NAME --repo "$env:GITHUB_REPOSITORY" docs/files/7z_splitter_cn_1017.7z docs/files/7zsd_chm_200_2606_cn.7z --clobber
+          Copy-Item docs\files\7zsd_chm_200_2606_cn.7z -Destination pkg\cn
+          Copy-Item docs\files\7z_splitter_cn_1017.7z -Destination pkg\cn
+          Compress-Archive -Path pkg\cn\* -DestinationPath 7zsd-cn-all.zip -Force
+
+          # 英文版聚合包：英文模块（去掉 _en 后缀）+ 英文 CHM + 英文拆分器
+          New-Item -ItemType Directory -Force -Path pkg\en | Out-Null
+          Get-ChildItem -Recurse dist -Filter *_en*.sfx | ForEach-Object {
+            Copy-Item $_.FullName -Destination ("pkg\en\" + $_.Name -replace '_en', '')
+          }
+          Copy-Item docs\files\7zsd_chm_170_3900_en.7z -Destination pkg\en
+          Copy-Item docs\files\7z_splitter_en_1017.7z -Destination pkg\en
+          Compress-Archive -Path pkg\en\* -DestinationPath 7zsd-en-all.zip -Force
+
+          Get-ChildItem 7zsd-*-all.zip
+          gh release upload $env:GITHUB_REF_NAME --repo "$env:GITHUB_REPOSITORY" 7zsd-cn-all.zip 7zsd-en-all.zip --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

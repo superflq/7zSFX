@@ -343,8 +343,8 @@
 /*						Correct 'x86' and 'x64' prefixes workflow			 */
 /*						for 'RunProgram'									 */
 /*---------------------------------------------------------------------------*/
-/* 7zSFX-cn 版本号体系：2.0.2606.0001 —— 2.0 大版本 / 2606 对应 7-Zip 内核版本 / 0001 迭代号 */
-#define VERSION_H_REVISION 0001
+/* 7zSFX-cn 版本号体系：2.0.2606.0002 —— 2.0 大版本 / 2606 对应 7-Zip 内核版本 / 0002 迭代号 */
+#define VERSION_H_REVISION 0002
 #define VERSION_REVISION VERSION_H_REVISION
 
 #ifndef _VERSION_H_INCLUDED_
@@ -354,9 +354,14 @@
  * 模块功能代码仍为 7zSfxMod 1.7.0 build 3900 的移植版 */
 #define VERSION_SFX_NUM_TEXT		"2.0.2606"
 #define VERSION_SFX_NUM_BIN			2,0,2606,VERSION_REVISION
-#define VERSION_SFX_DATE_EN			"December 8, 2026"
-#define VERSION_SFX_DATE_CN			"2026年12月8日"
+#define VERSION_SFX_DATE_EN			"December 9, 2026"
+#define VERSION_SFX_DATE_CN			"2026年12月9日"
+/* 7zSFX-cn: 英文版（-DSFX_LANG_EN）branch 标识为 en，中文版为 cn */
+#ifdef SFX_LANG_EN
+#define VERSION_SFX_BRANCH_EN		"en"
+#else
 #define VERSION_SFX_BRANCH_EN		"cn"
+#endif
 #define VERSION_SFX_BRANCH_RU		VERSION_SFX_BRANCH_EN
 #define VERSION_SFX_LEGAL_COPYRIGHT	"Copyright © 2005-2016 Oleg N. Scherbakov"
 
@@ -390,6 +395,14 @@
 
 #define VERSION_7ZIP_TEXT_EN	VERSION_7ZIP_NUM_TEXT" "VERSION_7ZIP_BRANCH_EN" ("VERSION_7ZIP_DATE_EN")"
 #define VERSION_7ZIP_TEXT_RU	VERSION_7ZIP_NUM_TEXT" "VERSION_7ZIP_BRANCH_RU" ("VERSION_7ZIP_DATE_CN")"
+
+/* 7zSFX-cn: 英文版（-DSFX_LANG_EN）所有 _RU 文本回落为英文 */
+#ifdef SFX_LANG_EN
+#undef VERSION_SFX_TEXT_RU
+#define VERSION_SFX_TEXT_RU	VERSION_SFX_TEXT_EN
+#undef VERSION_7ZIP_TEXT_RU
+#define VERSION_7ZIP_TEXT_RU	VERSION_7ZIP_TEXT_EN
+#endif
 
 #define VERSION_7ZSFX_BIN	VERSION_SFX_NUM_BIN
 #define VERSION_7ZSFX_TXT	VERSION_SFX_NUM_TEXT "." VERSION_BUILD_TEXT

@@ -95,6 +95,14 @@ MODULE_NAME=7zsd_$(MODULE_SUBNAME)
 MODULE_NAME=$(MODULE_NAME)_x64
 !ENDIF
 
+# 7zSFX-cn: 英文版变体（Make7zsd.cmd /en 传入 SFX_LANG_EN=1）
+# 输出名追加 _en 后缀（7zsd_LZMA_en.sfx / 7zsd_LZMA_en_x64.sfx），
+# 编译期定义 SFX_LANG_EN 供 langstrs.cpp / version.h 切换语言资源
+!IFDEF SFX_LANG_EN
+CFLAGS=$(CFLAGS) -DSFX_LANG_EN
+MODULE_NAME=$(MODULE_NAME)_en
+!ENDIF
+
 !IFNDEF METHODS_OPTIMIZATION
 METHODS_OPTIMIZATION = -O1
 !ENDIF
