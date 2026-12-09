@@ -30,7 +30,8 @@
 	<li>完成 7zSfxMod 源码对新版 7-Zip API 的移植：新增兼容层（COM 宏映射、单 IID 编译单元、补齐 MultiStream/CWrappers）、LZMA2 解码采用 <tt>Z7_ST</tt> 单线程路径等</li>
 	<li>CI 全量构建 12 个模块（x86 / x64 × 6 变体）全部通过，并完成各压缩方法的实际解压功能测试</li>
 	<li>v2.0.2606.0001：新增 <tt>7zsd_LZMA2_Dialogs</tt>；移除 Deflate / PPMd 专用模块（遗留方法），现有 10 个模块</li>
-	<li>模块版本升为 <b>2.0.2606.0001</b>；配置文件格式与用法保持完全兼容</li>
+	<li>v2.0.2606.0002：建立中/英双语构建体系（<tt>SFX_LANG_EN</tt> 编译开关产出英文变体，输出名带 <tt>_en</tt> 后缀）；Release 收敛为 <tt>7zsd-cn-all.zip</tt> / <tt>7zsd-en-all.zip</tt> 两个聚合包（模块 + 对应语言 CHM + 拆分器），不再单独发布 .sfx 文件</li>
+	<li>模块版本升为 <b>2.0.2606.0002</b>；配置文件格式与用法保持完全兼容</li>
 </ul>
 
 <h3>版本与许可</h3>

@@ -20,20 +20,23 @@
 - `RunProgram` 可顺序执行多个安装程序（exe / msi / reg / bat 等），支持 `hidcon`、`nowait`、`fmX` 等前缀
 - `AutoInstall` / `AutoInstallX`：用命令行开关切换预定义安装场景，可做全静默安装
 - 支持快捷方式创建（`Shortcut`）、特殊目录（`SfxFolderNN`）、分卷、密码（`SFX_CRYPTO`）等
-- 界面提示、错误信息与帮助文档均为中文；界面语言 ID 为简体中文 `0x804`
-- 每次 push 自动构建 **x86 / x64 × 5 种模块 = 10 个 `.sfx`**；打 `v*` tag 自动创建 Release 并上传产物
+- 界面提示与错误信息双语内置：**中文版**（默认，界面语言 ID `0x804`）与**英文版**（`_en` 后缀，始终英文界面）两个变体
+- 每次 push 自动构建 **x86 / x64 × 5 种模块 × 中/英 = 20 个 `.sfx`**；打 `v*` tag 自动创建 Release，产物收敛为 `7zsd-cn-all.zip` / `7zsd-en-all.zip` 两个聚合包（模块 + 对应语言 CHM + 拆分器），不再单独发布 `.sfx` 文件
 
 ## 快速开始
 
-从 [Releases](https://github.com/superflq/7zSFX/releases) 下载模块，然后按如下顺序拼接：
+从 [Releases](https://github.com/superflq/7zSFX/releases) 下载聚合包（模块、CHM 与拆分器都在里面）：
 
 **Release 一览**（版本号体系 `v<大版本>.<内核版本>.<迭代号>`）：
 
 | Release | 定位 |
 |---|---|
-| [`v2.0.2606.0001`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0001) | **主线最新**：10 模块 + 2.0 版中文 CHM + 拆分器 |
+| [`v2.0.2606.0002`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0002) | **主线最新**：中/英双语模块，`7zsd-cn-all.zip` + `7zsd-en-all.zip` 两个聚合包 |
+| [`v2.0.2606.0001`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0001) | 上一迭代（10 模块 + 2.0 版中文 CHM + 拆分器，散装 .sfx） |
 | [`v2.0.2606.0000`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0000) | 26.06 移植初始存档（14 模块，含已移除的 Deflate/PPMd） |
-| [`v1.7.1514.3900`](https://github.com/superflq/7zSFX/releases/tag/v1.7.1514.3900) | 阶段 1 中文完整版（12 模块 + 1.7 版中文 CHM） |
+| [`v1.7.1514.3900`](https://github.com/superflq/7zSFX/releases/tag/v1.7.1514.3900) | 阶段 1 中文完整版（12 模块 + 1.7 版中文 CHM + 上游英文原版留档） |
+
+从聚合包中取出模块后，按如下顺序拼接：
 
 ```bat
 copy /b 7zsd_LZMA2_x86.sfx + config.txt + archive.7z installer.exe
@@ -55,9 +58,11 @@ FinishMessage="安装完成"
 
 ### 中文帮助文档（CHM）与拆分器
 
-- **`7zsd_chm_200_2606_cn.7z`**：2.0.2606.0001 版模块帮助文档 CHM 的完整中文翻译，覆盖配置文件参数、变量、CSIDL 常量、命令行开关与使用示例，可离线查阅。配置参数与 1.7 版无变化，版本历史已同步至 2.0.2606.0001。见 [Releases](https://github.com/superflq/7zSFX/releases) 或 [`docs/files/`](docs/files/)。
-- **`7zsd_chm_170_3900_cn.7z`**：1.7 版（build 3900）历史文档存档（配置参数与 2.0.2606.0001 一致），可从 [v1.7.1514.3900](https://github.com/superflq/7zSFX/releases/tag/v1.7.1514.3900) 下载。
-- **`7z_splitter_cn_1017.7z`**：7z SFX 归档拆分器（0.2 build 1017）中文版，可把拼接好的 SFX 安装包重新拆分为 SFX 模块、配置文件与 7z 归档三部分；包含中文界面 `7ZSplit_CN.exe` 与原版对照。
+自 v2.0.2606.0002 起，CHM 与拆分器随聚合包发布：`7zsd-cn-all.zip` 内含中文 CHM（`7zsd_chm_200_2606_cn.7z`）与中文拆分器（`7z_splitter_cn_1017.7z`）；`7zsd-en-all.zip` 内含英文 CHM（`7zsd_chm_170_3900_en.7z`）与英文拆分器（`7z_splitter_en_1017.7z`）。历史 Release 中它们仍为独立资产，也可在 [`docs/files/`](docs/files/) 找到存档。
+
+- **`7zsd_chm_200_2606_cn.7z`**：2.0.2606.0001 版模块帮助文档 CHM 的完整中文翻译，覆盖配置文件参数、变量、CSIDL 常量、命令行开关与使用示例，可离线查阅。配置参数与 1.7 版无变化，版本历史已同步至 2.0.2606.0001。
+- **`7zsd_chm_170_3900_en.7z`**：上游唯一英文版 CHM（`7zSD_EN.chm`，上游最后更新于 2017-10；上游从未发布过 build 3900 英文 CHM，此为最接近的英文文档存档）。
+- **`7z_splitter_cn_1017.7z` / `7z_splitter_en_1017.7z`**：7z SFX 归档拆分器（0.2 build 1017）中文版 / 上游英文原版，可把拼接好的 SFX 安装包重新拆分为 SFX 模块、配置文件与 7z 归档三部分。
 
 CHM 由上游俄语文档（7zsd_chm_170_3900_ru）翻译而来；拆分器为闭源小工具，通过二进制资源与字符串本地化实现中文界面。CHM 内部采用 GBK 编码（与上游俄语版使用 windows-1251 的做法一致），在简体中文 Windows 上双击即可正常显示标题、目录与正文。
 
@@ -104,9 +109,11 @@ CHM 由上游俄语文档（7zsd_chm_170_3900_ru）翻译而来；拆分器为�
 cd 7zSfxMod
 Make7zsd.cmd /x86 /lzma /lzma2 /all /dialogs /lzma2dialogs
 Make7zsd.cmd /x64 /lzma /lzma2 /all /dialogs /lzma2dialogs
+Make7zsd.cmd /x86 /en /lzma /lzma2 /all /dialogs /lzma2dialogs
+Make7zsd.cmd /x64 /en /lzma /lzma2 /all /dialogs /lzma2dialogs
 ```
 
-产物位于仓库根目录的 `output\*.sfx`。
+产物位于仓库根目录的 `output\*.sfx`；加 `/en` 构建英文变体，输出名带 `_en` 后缀（如 `7zsd_LZMA_en.sfx`）。
 
 ### 在线构建（推荐）
 

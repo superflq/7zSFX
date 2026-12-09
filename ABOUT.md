@@ -23,6 +23,7 @@
 - CI 全量构建 12 个模块（x86 / x64 × 6 变体）全部通过，并对 LZMA / LZMA2 / Deflate / PPMd / All / Dialogs 变体完成实际解压功能测试（含中文名文件、空文件、二进制完整性校验；Deflate/PPMd 按 `-mhc=off` 场景）
 - 模块版本升为 **2.0.2606.0001**（2.0 大版本 / 2606 对应 7-Zip 内核 / 0001 迭代号）；配置文件格式与用法保持完全兼容
 - v2.0.2606.0001：新增 `7zsd_LZMA2_Dialogs`（LZMA2 + 附加对话框）；移除 Deflate / PPMd 专用模块（遗留方法，须 `-mhc=off` 且仅比 LZMA2 变体小几 KB），变体收敛为 5 种 × 2 架构 = 10 个模块；`7zsd_All` 仍内含 Deflate/PPMd 解码器以兼容旧归档
+- v2.0.2606.0002：建立**中/英双语构建体系**——同一份源码通过 `SFX_LANG_EN` 编译开关产出中文版（默认）与英文版（`_en` 后缀，始终英文界面）两个变体；Release 收敛为 `7zsd-cn-all.zip` / `7zsd-en-all.zip` 两个聚合包（模块 + 对应语言 CHM + 拆分器），不再单独发布 `.sfx` 文件
 
 ## 版本约定
 
@@ -33,9 +34,10 @@
 
 | Release | 定位 |
 |---|---|
-| [`v2.0.2606.0001`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0001) | 主线最新（10 模块 + 2.0 版中文 CHM + 拆分器） |
+| [`v2.0.2606.0002`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0002) | 主线最新（中/英双语模块，`7zsd-cn-all.zip` + `7zsd-en-all.zip`） |
+| [`v2.0.2606.0001`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0001) | 上一迭代（10 模块 + 2.0 版中文 CHM + 拆分器） |
 | [`v2.0.2606.0000`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0000) | 26.06 移植初始存档（14 模块，含已移除的 Deflate/PPMd） |
-| [`v1.7.1514.3900`](https://github.com/superflq/7zSFX/releases/tag/v1.7.1514.3900) | 阶段 1 中文完整版（12 模块 + 1.7 版中文 CHM） |
+| [`v1.7.1514.3900`](https://github.com/superflq/7zSFX/releases/tag/v1.7.1514.3900) | 阶段 1 中文完整版（12 模块 + 1.7 版中文 CHM + 上游英文原版留档） |
 
 > 编号演变：早期试发布 `v1.7.0-cn.1` 已删除；26.06 线的 `v2.0.0-cn.1` / `v2.0.0-cn.2` 已分别按新体系改号为 `v2.0.2606.0000` 并由 `v2.0.2606.0001` 取代。
 
