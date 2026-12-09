@@ -343,8 +343,8 @@
 /*						Correct 'x86' and 'x64' prefixes workflow			 */
 /*						for 'RunProgram'									 */
 /*---------------------------------------------------------------------------*/
-/* 7zSFX-cn 版本号体系：2.0.2606.0002 —— 2.0 大版本 / 2606 对应 7-Zip 内核版本 / 0002 迭代号 */
-#define VERSION_H_REVISION 0002
+/* 7zSFX-cn 版本号体系：2.0.2606.0003 —— 2.0 大版本 / 2606 对应 7-Zip 内核版本 / 0002 迭代号 */
+#define VERSION_H_REVISION 0003
 #define VERSION_REVISION VERSION_H_REVISION
 
 #ifndef _VERSION_H_INCLUDED_

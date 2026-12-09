@@ -3,7 +3,7 @@
 [![Build 7zSFX Chinese Modules](https://github.com/superflq/7zSFX/actions/workflows/build.yml/badge.svg)](https://github.com/superflq/7zSFX/actions/workflows/build.yml)
 [![License: LGPL-2.1-or-later](https://img.shields.io/badge/license-LGPL--2.1--or--later-blue.svg)](7-Zip/DOC/copying.txt)
 
-**7zSD 1.7.0 build 3900** 的中文翻新分支：把上游的英文/俄文界面、资源与帮助文档完整中文化，并用 GitHub Actions 自动编译出可直接使用的 SFX 模块。阶段 2 起底层解压内核升级为 **7-Zip 26.06**（模块版本 2.0.2606.0002），并建立中/英双语构建体系。
+**7zSD 1.7.0 build 3900** 的中文翻新分支：把上游的英文/俄文界面、资源与帮助文档完整中文化，并用 GitHub Actions 自动编译出可直接使用的 SFX 模块。阶段 2 起底层解压内核升级为 **7-Zip 26.06**（模块版本 2.0.2606.0003），并建立中/英双语构建体系。
 
 本项目不是 7-Zip 官方项目，也不替代官方 `7z.sfx`。
 
@@ -12,7 +12,7 @@
 | 阶段 | 状态 | 内容 |
 | --- | --- | --- |
 | 阶段 1 | 已完成 | 保持 build 3900 的功能与版本（底层 7-Zip 15.14），把源码字符串、对话框资源、帮助站点全部中文化；用现代 MSVC + GitHub Actions 重新构建（Release `v1.7.1514.3900`） |
-| 阶段 2 | 已完成 | 底层内核整体升级为官方 [7-Zip 26.06](https://www.7-zip.org/)（2026-11-07 发布），完成 7zSfxMod 源码 API 移植并通过 CI 全量构建与功能测试；v2.0.2606.0002 起建立中/英双语构建体系（主线 Release `v2.0.2606.0002`） |
+| 阶段 2 | 已完成 | 底层内核整体升级为官方 [7-Zip 26.06](https://www.7-zip.org/)（2026-11-07 发布），完成 7zSfxMod 源码 API 移植并通过 CI 全量构建与功能测试；v2.0.2606.0002 起建立中/英双语构建体系（主线 Release `v2.0.2606.0003`） |
 
 ## 功能特性
 
@@ -31,7 +31,8 @@
 
 | Release | 定位 |
 |---|---|
-| [`v2.0.2606.0002`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0002) | **主线最新**：中/英双语模块，`7zsd-cn-all.zip` + `7zsd-en-all.zip` 两个聚合包 |
+| [`v2.0.2606.0003`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0003) | **主线最新**：中/英双语模块，`7zsd-cn-all.zip` + `7zsd-en-all.zip` 两个聚合包；全功能测试（24 项）通过 |
+| [`v2.0.2606.0002`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0002) | 上一迭代（双语构建体系建立，聚合包发布方式） |
 | [`v2.0.2606.0001`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0001) | 上一迭代（10 模块 + 2.0 版中文 CHM + 拆分器，散装 .sfx） |
 | [`v2.0.2606.0000`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0000) | 26.06 移植初始存档（14 模块，含已移除的 Deflate/PPMd） |
 | [`v1.7.1514.3900`](https://github.com/superflq/7zSFX/releases/tag/v1.7.1514.3900) | 阶段 1 中文完整版（12 模块 + 1.7 版中文 CHM + 上游英文原版留档） |
@@ -60,7 +61,7 @@ FinishMessage="安装完成"
 
 自 v2.0.2606.0002 起，CHM 与拆分器随聚合包发布：`7zsd-cn-all.zip` 内含中文 CHM（`7zsd_chm_200_2606_cn.7z`）与中文拆分器（`7z_splitter_cn_1017.7z`）；`7zsd-en-all.zip` 内含英文 CHM（`7zsd_chm_170_3900_en.7z`）与英文拆分器（`7z_splitter_en_1017.7z`）。历史 Release 中它们仍为独立资产，也可在 [`docs/files/`](docs/files/) 找到存档。
 
-- **`7zsd_chm_200_2606_cn.7z`**：2.0.2606.0001 版模块帮助文档 CHM 的完整中文翻译，覆盖配置文件参数、变量、CSIDL 常量、命令行开关与使用示例，可离线查阅。配置参数与 1.7 版无变化，版本历史已同步至 2.0.2606.0001。
+- **`7zsd_chm_200_2606_cn.7z`**：2.0 版模块帮助文档 CHM 的完整中文翻译，覆盖配置文件参数、变量、CSIDL 常量、命令行开关与使用示例，可离线查阅。配置参数与 1.7 版无变化，版本历史已同步至 2.0.2606.0003。
 - **`7zsd_chm_170_3900_en.7z`**：上游唯一英文版 CHM（`7zSD_EN.chm`，上游最后更新于 2017-10；上游从未发布过 build 3900 英文 CHM，此为最接近的英文文档存档）。
 - **`7z_splitter_cn_1017.7z` / `7z_splitter_en_1017.7z`**：7z SFX 归档拆分器（0.2 build 1017）中文版 / 上游英文原版，可把拼接好的 SFX 安装包重新拆分为 SFX 模块、配置文件与 7z 归档三部分。
 
@@ -117,7 +118,7 @@ Make7zsd.cmd /x64 /en /lzma /lzma2 /all /dialogs /lzma2dialogs
 
 ### 在线构建（推荐）
 
-直接 push 到 `main` 即会触发 [GitHub Actions](https://github.com/superflq/7zSFX/actions)，构建产物以 artifact 形式上传；推送形如 `v2.0.2606.0002` 的 tag 会自动创建 Release 并附加全部模块。
+直接 push 到 `main` 即会触发 [GitHub Actions](https://github.com/superflq/7zSFX/actions)，构建产物以 artifact 形式上传；推送形如 `v2.0.2606.0003` 的 tag 会自动创建 Release 并附加全部模块。
 
 ## 目录结构
 
