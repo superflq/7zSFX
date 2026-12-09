@@ -3,7 +3,7 @@
 [![Build 7zSFX Chinese Modules](https://github.com/superflq/7zSFX/actions/workflows/build.yml/badge.svg)](https://github.com/superflq/7zSFX/actions/workflows/build.yml)
 [![License: LGPL-2.1-or-later](https://img.shields.io/badge/license-LGPL--2.1--or--later-blue.svg)](7-Zip/DOC/copying.txt)
 
-**7zSD 1.7.0 build 3900** 的中文翻新分支：把上游的英文/俄文界面、资源与帮助文档完整中文化，并用 GitHub Actions 自动编译出可直接使用的 SFX 模块。阶段 2 起底层解压内核升级为 **7-Zip 26.06**（模块版本 2.0.2606.0001）。
+**7zSD 1.7.0 build 3900** 的中文翻新分支：把上游的英文/俄文界面、资源与帮助文档完整中文化，并用 GitHub Actions 自动编译出可直接使用的 SFX 模块。阶段 2 起底层解压内核升级为 **7-Zip 26.06**（模块版本 2.0.2606.0002），并建立中/英双语构建体系。
 
 本项目不是 7-Zip 官方项目，也不替代官方 `7z.sfx`。
 
@@ -12,7 +12,7 @@
 | 阶段 | 状态 | 内容 |
 | --- | --- | --- |
 | 阶段 1 | 已完成 | 保持 build 3900 的功能与版本（底层 7-Zip 15.14），把源码字符串、对话框资源、帮助站点全部中文化；用现代 MSVC + GitHub Actions 重新构建（Release `v1.7.1514.3900`） |
-| 阶段 2 | 已完成 | 底层内核整体升级为官方 [7-Zip 26.06](https://www.7-zip.org/)（2026-11-07 发布），完成 7zSfxMod 源码 API 移植并通过 CI 全量构建与功能测试；模块版本升为 2.0.2606.0001（主线 Release `v2.0.2606.0001`） |
+| 阶段 2 | 已完成 | 底层内核整体升级为官方 [7-Zip 26.06](https://www.7-zip.org/)（2026-11-07 发布），完成 7zSfxMod 源码 API 移植并通过 CI 全量构建与功能测试；v2.0.2606.0002 起建立中/英双语构建体系（主线 Release `v2.0.2606.0002`） |
 
 ## 功能特性
 
@@ -117,7 +117,7 @@ Make7zsd.cmd /x64 /en /lzma /lzma2 /all /dialogs /lzma2dialogs
 
 ### 在线构建（推荐）
 
-直接 push 到 `main` 即会触发 [GitHub Actions](https://github.com/superflq/7zSFX/actions)，构建产物以 artifact 形式上传；推送形如 `v2.0.2606.0001` 的 tag 会自动创建 Release 并附加全部模块。
+直接 push 到 `main` 即会触发 [GitHub Actions](https://github.com/superflq/7zSFX/actions)，构建产物以 artifact 形式上传；推送形如 `v2.0.2606.0002` 的 tag 会自动创建 Release 并附加全部模块。
 
 ## 目录结构
 
