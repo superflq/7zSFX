@@ -3,6 +3,7 @@
 Intermediate/
 output/
 bin/
+!docs/bin/
 snapshots/
 
 # 对象文件与中间产物
@@ -14,6 +15,7 @@ snapshots/
 *.ilk
 *.sfx
 *.exe
+!docs/bin/*.exe
 *.7z
 !docs/files/*.7z
 
