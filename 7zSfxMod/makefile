@@ -218,12 +218,10 @@ SFX_OBJS = 					\
 	$(INTERMEDIATE)\LangStrs.obj		\
 	$(INTERMEDIATE)\main.obj		\
 	$(INTERMEDIATE)\Sfx7zHacks.obj		\
-	$(INTERMEDIATE)\sfxapi.obj		\
 	$(INTERMEDIATE)\SfxDialogs.obj		\
 	$(INTERMEDIATE)\SfxInStream.obj		\
 	$(INTERMEDIATE)\MultiStream.obj		\
 	$(INTERMEDIATE)\Wrappers.obj		\
-	$(INTERMEDIATE)\SfxTest.obj		\
 	$(INTERMEDIATE)\strings.obj		\
 
 SFX_OBJS_METHODS =				\

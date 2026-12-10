@@ -83,32 +83,3 @@ bool CSfxArchive::Open()
 	return false;
 }
 
-#ifdef _SFX_USE_COMPRESSED_CONFIG
-bool CSfxArchive::LoadAndParseCompressedConfig()
-{
-	if( (MiscFlags&MISCFLAGS_NO_COMPRESSED_CONFIG) != 0 || CSfxArchive::CPassword::GetAttempts() > 0 || Open() == false )
-		return false;
-	UInt32 i, j, num_items = GetItemsCount();
-	UInt32 * indices = new UInt32[num_items];
-	for( i = j = 0; i < num_items; i++ )
-	{
-		if( IsSfxApiConfig(i) != false )
-			indices[j++] = i;
-	}
-	if( j == 0 )
-	{
-		delete indices;
-		return false;
-	}
-	CSfxArchive::CCompressedConfig * config = new CSfxArchive::CCompressedConfig;
-	CMyComPtr<IArchiveExtractCallback>	callback(config);
-	SetOperationBegin();
-	if( m_handler->Extract( indices, j, false, callback ) != S_OK || config->GetSize() == 0 )
-	{
-		delete indices;
-		return false;
-	}
-	delete indices;
-	return true;
-}
-#endif // _SFX_USE_COMPRESSED_CONFIG

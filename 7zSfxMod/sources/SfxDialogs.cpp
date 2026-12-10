@@ -819,10 +819,6 @@ BOOL CSfxDialog_CancelPrompt::IsCancel( CSfxDialog * pParent )
 {
 	if( (GUIFlags&GUIFLAGS_CONFIRM_CANCEL) == 0 )
 		return TRUE;
-#ifdef _SFX_USE_TEST
-	if( pParent != NULL && TSD_Flags.IsEmpty() == false )
-		return TRUE;
-#endif // _SFX_USE_TEST
 	return (BOOL)CSfxDialog::Show( SD_YESNO|SD_ICONQUESTION, lpwszTitle, lpwszCancelPrompt, (pParent == NULL) ? NULL : pParent->GetHwnd() );
 }
 
@@ -1086,14 +1082,6 @@ BOOL CSfxDialog_Extract::OnInitDialog()
 
 	SetFocus(GetDlgItem(SDC_BUTTON2));
 
-#ifdef _SFX_USE_TEST
-	if (TSD_ExtractTimeout != 0)
-	{
-		m_i64TestCurrent = 0;
-		m_i64ProgressTotal = 100;
-		SetTimer(GetHwnd(), 1, TSD_ExtractTimeout * 10, NULL);
-	}
-#endif // _SFX_USE_TEST
 
 #ifdef _SFX_USE_WIN7_PROGRESSBAR
 	m_pTaskbarList = NULL;
@@ -1237,14 +1225,6 @@ INT_PTR CSfxDialog_Extract::DialogProc( UINT uMsg, WPARAM wParam, LPARAM lParam 
 {
 	switch( uMsg )
 	{
-#ifdef _SFX_USE_TEST
-	case WM_TIMER:
-		m_i64TestCurrent++;
-		if( m_i64TestCurrent > 100 )
-			EndDialog( TRUE );
-		SendMessage( WM_7ZSFX_SETCOMPLETED, 0, (LPARAM)&m_i64TestCurrent );
-		break;
-#endif // _SFX_USE_TEST
 	case WM_7ZSFX_SETTOTAL:
 		m_i64ProgressTotal = *((__int64 *)lParam);
 		#ifdef _SFX_USE_WIN7_PROGRESSBAR
@@ -1282,20 +1262,6 @@ BOOL CSfxDialog_Extract::IsCancel()
 
 void CSfxDialog_Extract::OnCancel()
 {
-#ifdef _SFX_USE_TEST
-	if( TSD_Flags.IsEmpty() == false )
-		EndDialog( FALSE );
-	if( TSD_ExtractTimeout != 0 )
-	{
-		KillTimer( GetHwnd(), 1 );
-		if( (GUIFlags&GUIFLAGS_CONFIRM_CANCEL) == 0 || IsCancel() != FALSE )
-		{
-			EndDialog( FALSE );
-			return;
-		}
-		SetTimer( GetHwnd(), 1, TSD_ExtractTimeout * 10, NULL );
-	}
-#endif // _SFX_USE_TEST
 
 	if( GUIMode == GUIMODE_NOCANCEL )
 		return;
@@ -1464,55 +1430,3 @@ BOOL ExtractDialog()
 	return (BOOL)dlg.Show( uType, lpwszExtractTitle, lpwszExtractDialogText );
 }
 
-#if defined(_SFX_USE_SFXAPI) || defined(_SFX_USE_COMPRESSED_CONFIG)
-	BOOL CSfxDialog_SfxApiPrepare::OnInitDialog()
-	{
-		RECT	rc;
-		POINT	pt;
-		BOOL	bRet = CSfxDialog::OnInitDialog();
-		ShowControl( SDC_BUTTON1, FALSE );
-		ShowControl( SDC_BUTTON2, FALSE );
-		GetDlgItemRect( SDC_BUTTON1, &rc );
-		pt.x = rc.left; pt.y = rc.top;
-		::ClientToScreen( GetHwnd(), &pt );
-		GetWindowRect( GetHwnd(), &rc );
-		SetWindowPos( GetHwnd(), NULL, 0,0, (rc.right-rc.left), pt.y-rc.top, SWP_NOZORDER|SWP_NOMOVE );
-		::SetWindowLong( GetHwnd(), GWL_STYLE, WS_BORDER );
-		::SetWindowLong( GetHwnd(), GWL_EXSTYLE, WS_EX_TOPMOST );
-		::GetWindowRect( GetHwnd(), &rc );
-		SetDlgItemPos( SDC_TEXT, 0,0, rc.right-rc.left, rc.bottom-rc.top, SWP_NOZORDER );
-		::SetWindowLong( GetDlgItem(SDC_TEXT), GWL_STYLE, ::GetWindowLong(GetDlgItem(SDC_TEXT),GWL_STYLE)|SS_CENTER|SS_CENTER|SS_CENTERIMAGE|WS_VISIBLE );
-		return bRet;
-	}
-
-	HRESULT WINAPI CSfxDialog_SfxApiPrepare::ShowThread( CSfxDialog_SfxApiPrepare * pThis )
-	{
-		pThis->CSfxDialog::Show( 0, lpwszTitle, ::GetLanguageString(STR_SFXAPI_PREPARE) );
-		return S_OK;
-	}
-
-	void CSfxDialog_SfxApiPrepare::OnCancel()
-	{
-#ifdef _SFX_USE_TEST
-		if( TSD_Flags.IsEmpty() == false )
-			EndDialog(0);
-#endif // _SFX_USE_TEST
-	}
-
-	void CSfxDialog_SfxApiPrepare::Show()
-	{
-		if( IsWindow() == FALSE )
-			::CreateThread( NULL, 0, (LPTHREAD_START_ROUTINE)CSfxDialog_SfxApiPrepare::ShowThread, this, 0, NULL );
-		else
-		{
-			SetWindowText( GetHwnd(), lpwszTitle );
-			SetDlgItemText( SDC_TEXT, ::GetLanguageString(STR_SFXAPI_PREPARE) );
-		}
-	}
-
-	void CSfxDialog_SfxApiPrepare::Hide()
-	{
-		if( ::IsWindow(GetHwnd()) != FALSE )
-			EndDialog(0);
-	}
-#endif // defined(_SFX_USE_SFXAPI) || defined(_SFX_USE_COMPRESSED_CONFIG)

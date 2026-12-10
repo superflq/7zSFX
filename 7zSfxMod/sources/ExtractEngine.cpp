@@ -282,11 +282,7 @@ HRESULT WINAPI CSfxExtractEngine::ExtractThread(CSfxExtractEngine *pThis)
 	}
 #endif // _SFX_USE_EXTRACT_MASK
 
-#ifdef _SFX_USE_TEST
-	result = gSfxArchive.GetHandler()->Extract( indices, num_indices, nTestModeType == TMT_ARCHIVE ? true : false, pThis );
-#else
 	result = gSfxArchive.GetHandler()->Extract( indices, num_indices, 0, pThis );
-#endif // _SFX_USE_TEST
 	if( GUIMode != GUIMODE_HIDDEN && hwndExtractDlg != NULL )
 		::EndDialog( hwndExtractDlg, 0 );
 
@@ -327,10 +323,6 @@ STDMETHODIMP CSfxExtractEngine::CryptoGetTextPassword(BSTR *password)
 	{
 		if( MyStringCompareNoCase(lpwszMaskName,CFG_EXTRACTMASK_INCLUDE) != 0 )
 			return FALSE;
-	#ifdef _SFX_USE_SFXAPI
-		if( IsSfxApiConfig(index) || IsSfxApiHelpers(index) )
-			return FALSE;
-	#endif // _SFX_USE_SFXAPI
 		return TRUE;
 	}
 #endif // _SFX_USE_EXTRACT_MASK
@@ -350,13 +342,8 @@ HRESULT ExtractArchive( const CSfxStringU &folderName )
 		return E_FAIL;
 	}
 
-#ifdef _SFX_USE_TEST
-	if( nTestModeType != TMT_ARCHIVE && CreateFolderTree( (LPCWSTR)folderName ) == FALSE )
-		return E_FAIL;
-#else
 	if( CreateFolderTree( (LPCWSTR)folderName ) == FALSE )
 		return E_FAIL;
-#endif // _SFX_USE_TEST
 
 	CSfxExtractEngine * extractEngine = new CSfxExtractEngine;
 

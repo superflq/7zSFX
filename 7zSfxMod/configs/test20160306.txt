@@ -1,3 +1,0 @@
-﻿;!@Install@!UTF-8!
-SfxAuthor="gora-sah <gora@7zsfx.info>"
-;!@InstallEnd@!

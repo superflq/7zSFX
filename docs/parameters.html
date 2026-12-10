@@ -99,6 +99,14 @@ RunProgram="C:\\Windows\\system32\\notepad.exe"
 		</td>
 	</tr>
 
+	<tr id="ExecuteOnLoad">
+		<td class="main">
+			<p><b><tt>ExecuteOnLoad="command_for_executing"</tt></b></p>
+		</td>
+		<td class="main">
+执行命令（可重复）。SFX 启动后立即执行。无论是普通模式（'<tt>RunProgram</tt>' 或 '<tt>ExecuteFile</tt>'）还是自动安装模式（'<tt>AutoInstall</tt>'），该命令都会执行。支持模块可处理的<a href="configinfo.html#vars">变量</a>与<a href="configinfo.html#paths">相对路径</a>，写法与 '<tt>RunProgram</tt>' 相同。
+		</td>
+	</tr>
 	<tr id="ExecuteParameters">
 		<td class="main">
 			<p><b><tt>ExecuteParameters</tt>="keys_command"</b></p>
@@ -109,6 +117,29 @@ RunProgram="C:\\Windows\\system32\\notepad.exe"
 		</td>
 	</tr>
 
+	<tr id="ExtractMaskExclude">
+		<td class="main">
+			<p><b><tt>ExtractMaskExclude="mask"</tt></b></p>
+		</td>
+		<td class="main">
+定义解压时排除文件的掩码。参数可重复，每个参数只写一条掩码。
+只支持一种前缀——操作系统平台（x64 或 x86）。例如：
+<pre>ExtractMaskExclude="x86:*_x64.sfx" —— 在 32 位系统上运行时排除所有 64 位模块</pre>
+<pre>ExtractMaskExclude="*.sfx" —— 任何系统都排除所有模块，其余文件照常解压</pre>
+若未指定该参数且指定了 MiscFlags=32，则自动使用 <tt>ExtractMaskExclude="*"</tt>。
+		</td>
+	</tr>
+	<tr id="ExtractMaskInclude">
+		<td class="main">
+			<p><b><tt>ExtractMaskInclude="mask"</tt></b></p>
+		</td>
+		<td class="main">
+定义解压时包含文件的掩码。参数可重复，每个参数只写一条掩码。
+只支持一种前缀——操作系统平台（x64 或 x86）。例如：
+<pre>ExtractMaskInclude="x64:*_x64.sfx" —— 在 64 位系统上运行时只解压 64 位模块</pre>
+若未指定该参数且未指定 MiscFlags=32，则自动使用 <tt>ExtractMaskInclude="*"</tt>。
+		</td>
+	</tr>
 	<tr id="InstallPath">
 		<td class="main">
 			<p><b><tt>InstallPath</tt>="path_to_extract"</b></p>
@@ -146,6 +177,22 @@ RunProgram="C:\\Windows\\system32\\notepad.exe"
 		</td>
 	</tr>
 
+	<tr id="PreExtract">
+		<td class="main">
+			<p><b><tt>PreExtract="command_for_executing"</tt></b></p>
+		</td>
+		<td class="main">
+执行命令（可重复）。在 '<tt>BeginPrompt</tt>' 对话框显示之后、归档解压之前执行。带字母的安装方案下不执行。支持模块可处理的<a href="configinfo.html#vars">变量</a>与<a href="configinfo.html#paths">相对路径</a>，写法与 '<tt>RunProgram</tt>' 相同。
+		</td>
+	</tr>
+	<tr id="PreExtractX">
+		<td class="main">
+			<p><b><tt>PreExtractX="command_for_executing"</tt></b></p>
+		</td>
+		<td class="main">
+其中 X 是对应自动安装方案（'<tt>AutoInstallX</tt>'）的字母标记，可取 [0...9]、[A...Z]、[a...z]。命令在 '<tt>BeginPrompt</tt>' 对话框显示之后、归档解压之前执行，只与对应的 '<tt>AutoInstallX</tt>' 命令一起执行。如果配置文件中没有对应的 '<tt>AutoInstallX</tt>' 命令，会显示错误消息。支持模块可处理的<a href="configinfo.html#vars">变量</a>与<a href="configinfo.html#paths">相对路径</a>，写法与 '<tt>RunProgram</tt>' 相同。
+		</td>
+	</tr>
 	<tr id="RunProgram">
 		<td class="main">
 			<p><b><tt>RunProgram</tt>="command_executing"</b></p>
@@ -249,6 +296,18 @@ AutoInstall2="hidcon:cmd /c copy Keyb.txt %var9%"
 		<th class="main" colspan="2">外观</th>
 	</tr>
 
+	<tr id="VolumeNameStyle">
+		<td class="main">
+			<p><b><tt>VolumeNameStyle="x"</tt></b></p>
+		</td>
+		<td class="main">
+定义多卷 SFX 归档的命名方案：
+<ul>
+0（或未指定）—— <tt>name.7z.001.exe</tt> 为 SFX 归档名（由第一个卷制作），<tt>name.7z.002</tt>、<tt>name.7z.003</tt>……为后续卷
+1 —— 在上一方案之外增加第二方案：<tt>name.exe</tt> 为 SFX 归档名，<tt>name.001</tt>、<tt>name.002</tt>……为后续卷
+</ul>
+		</td>
+	</tr>
 	<tr id="ExtractDialogWidth">
 		<td class="main">
 			<p><b><tt>ExtractDialogWidth</tt>="x"</b></p>
@@ -310,6 +369,23 @@ AutoInstall2="hidcon:cmd /c copy Keyb.txt %var9%"
 		</td>
 	</tr>
 
+	<tr id="MiscFlags">
+		<td class="main">
+			<p><b><tt>MiscFlags="x"</tt></b></p>
+		</td>
+		<td class="main">
+一组启用检查和警告对话框（'<tt>WarningTitle</tt>'）的标志，"x" 为各标志数值之和（也可写成 "1+2" 表达式）：
+<ul>
+1 —— 不检查解压所需的磁盘剩余空间
+2 —— 不检查解压所需的物理内存大小
+4 —— 若启动 SFX 的用户没有管理员权限，则当前 SFX 的所有操作都请求管理员权限
+8 —— 密码输入框（'<tt>PasswordTitle</tt>'）出现在 '<tt>BeginPrompt</tt>' / '<tt>ExtractPath</tt>' 对话框<b>之后</b>；无此标志时出现在它们<b>之前</b>
+16 —— 禁用"已被用户取消"的错误消息
+32 —— 改变 '<tt>ExtractMaskExclude</tt>'、'<tt>ExtractMaskInclude</tt>' 的处理顺序：无此标志先查 Exclude（命中则不解压）；有此标志先查 Include（命中则解压）
+</ul>
+可以用 <a href="switches.html#mfX">'-mfX'</a> 开关从命令行修改该配置文件参数。
+		</td>
+	</tr>
 	<tr id="Progress">
 		<td class="main">
 			<p><b><tt>Progress</tt>="x"</b></p>
@@ -346,6 +422,20 @@ AutoInstall2="hidcon:cmd /c copy Keyb.txt %var9%"
 		</td>
 	</tr>
 
+	<tr id="BeginPromptTimeout">
+		<td class="main">
+			<p><b><tt>BeginPromptTimeout="x"</tt></b></p>
+		</td>
+		<td class="main">
+定义 '<tt>BeginPrompt</tt>' 对话框（或合并对话框）的显示时长与默认按钮：
+<ul>
+1...999 —— 显示 1...999 秒，倒计时显示在"是"（"确定"）按钮上，计时结束自动点击
+-1...-999 —— 显示 1...999 秒，倒计时显示在"否"（"取消"）按钮上，计时结束自动点击
+0 —— 被忽略
+</ul>
+可以用 <a href="switches.html#bptX">'-bptX'</a> 开关从命令行修改，命令行优先。
+		</td>
+	</tr>
 	<tr id="ExtractPathText">
 		<td class="main">
 			<p><b><tt>ExtractPathText</tt>="some_text"</b><br>&nbsp;</p><img alt="BeginPrompt 与 ExtractPath 配合使用" src="misc/beginprompt2.png">
@@ -397,6 +487,22 @@ AutoInstall2="hidcon:cmd /c copy Keyb.txt %var9%"
 		</td>
 	</tr>
 
+	<tr id="PasswordTitle">
+		<td class="main">
+			<p><b><tt>PasswordTitle="new_title"</tt></b></p>
+		</td>
+		<td class="main">
+修改密码输入窗口标题，默认为 SFX 归档的文件名（不含扩展名）。可以写成类似"归档已加密"的内容。只要原始 7z 归档有密码加密，该对话框就一定会显示，与其他参数无关。密码错误时会弹出错误消息窗口；只有命令行开关 <a href="switches.html#p">'-pX'</a> 能抑制该窗口。
+		</td>
+	</tr>
+	<tr id="PasswordText">
+		<td class="main">
+			<p><b><tt>PasswordText="text"</tt></b></p>
+		</td>
+		<td class="main">
+在密码输入框<b>上方</b>显示指定文字（默认"请输入密码"）。
+		</td>
+	</tr>
 	<tr id="CancelPrompt">
 		<td class="main">
 			<p><b><tt>CancelPrompt</tt>="cancel_dialog_text"</b><br>&nbsp;</p><img alt="取消按钮" src="misc/cancelprompt.png">
@@ -407,6 +513,14 @@ AutoInstall2="hidcon:cmd /c copy Keyb.txt %var9%"
 		</td>
 	</tr>
 
+	<tr id="WarningTitle">
+		<td class="main">
+			<p><b><tt>WarningTitle="title_for_warnings"</tt></b></p>
+		</td>
+		<td class="main">
+警告窗口标题（默认"7z SFX: 警告"）。缺省时警告窗口用 SFX 归档文件名（不含扩展名）加"：警告"。警告文字由模块给出（物理内存不足 / 磁盘剩余空间不足），可通过 '<tt>MiscFlags</tt>' 参数中的标志隐藏；若配置了该窗口，可用 <a href="switches.html#mfX">'-mfX'</a> 开关抑制其显示。
+		</td>
+	</tr>
 	<tr id="ErrorTitle">
 		<td class="main">
 			<p><b><tt>ErrorTitle</tt>="title_for_errors_windows"</b><br>&nbsp;</p><img alt="错误提示窗口" src="misc/errortitle.png">

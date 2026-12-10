@@ -86,8 +86,6 @@
 #define OVERWRITE_MODE_ALL				0
 #define OVERWRITE_MODE_NONE				1
 #define OVERWRITE_MODE_OLDER			2
-//#define OVERWRITE_MODE_CONFIRM			3
-//#define OVERWRITE_MODE_CONFIRM_NEWER	4
 #define OVERWRITE_MODE_MAX				2 /* current up to OVERWRITE_MODE_OLDER */
 #define OVERWRITE_MODE_MASK				0x07
 #define OVERWRITE_FLAG_SKIP_LOCKED		0x08
@@ -120,12 +118,6 @@
 #ifdef _SFX_USE_EXTRACT_MASK
 	#define MISCFLAGS_EXTRACTMASK_INVERT	0x0020
 #endif // _SFX_USE_EXTRACT_MASK
-#ifdef _SFX_USE_COMPRESSED_CONFIG
-	#define MISCFLAGS_NO_COMPRESSED_CONFIG	0x0040
-#endif // _SFX_USE_COMPRESSED_CONFIG
-#ifdef _SFX_USE_SFXAPI
-	#define MISCFLAGS_NO_SFXAPI			0x0080
-#endif // _SFX_USE_SFXAPI
 
 #define ERRC_NONE						0
 #define ERRC_GET_PATHNAME				1
@@ -140,48 +132,11 @@
 #define ERRC_EXCEPTION					10
 #define ERRC_ELEVATE					11
 #define ERRC_PLATFORM					20
-#define ERRC_SFXTEST					100
 
 #define CMDLINE_SFXCONFIG			_CFG_PARAM_TYPE"sfxconfig"
 #define CMDLINE_SFXVERSION			_CFG_PARAM_TYPE"sfxversion"
 #define CMDLINE_SFXLANG				_CFG_PARAM_TYPE"sfxlang"
-#define	CMDLINE_SFXTEST				_CFG_PARAM_TYPE"sfxtest"
 
-#ifdef _SFX_USE_TEST
-
-	#define TSD_BEGINPROMPT			L'b'
-	#define TSD_BEGINPROMPT_FORCE	L'B'
-	#define TSD_CANCELPROMPT		L'c'
-	#define TSD_CANCELPROMPT_FORCE	L'C'
-	#define TSD_EXTRACT				L'e'
-	#define TSD_EXTRACT_FORCE		L'E'
-	#define TSD_FINISHMESSAGE		L'f'
-	#define TSD_FINISHMESSAGE_FORCE	L'F'
-	#define TSD_HELPTEXT			L'h'
-	#define TSD_HELPTEXT_FORCE		L'H'
-	#define TSD_EXTRACTPATH			L'p'
-	#define TSD_EXTRACTPATH_FORCE	L'P'
-#if defined(_SFX_USE_SFXAPI) || defined(_SFX_USE_COMPRESSED_CONFIG)
-	#define TSD_SFXAPI				L's'
-	#define TSD_SFXAPI_FORCE		L'S'
-#endif // defined(_SFX_USE_SFXAPI) || defined(_SFX_USE_COMPRESSED_CONFIG)
-	#define TSD_WARNING				L'w'
-#ifdef _SFX_USE_WARNINGS
-	#define TSD_WARNING_FORCE		L'W'
-#endif // _SFX_USE_WARNINGS
-#ifdef SFX_CRYPTO
-	#define TSD_PASSWORD			L'x'
-	#define TSD_PASSWORD_FORCE		L'X'
-#endif // SFX_CRYPTO
-	#define TSD_ERROR				L'z'
-	#define TSD_ERROR_FORCE			L'Z'
-
-	#define TMT_DIALOGS				1
-	#define TMT_ARCHIVE				2
-	#define TMT_DIALOGS_TO_STDOUT	3
-	#define TMT_CHECK_CONFIG		4
-
-#endif // _SFX_USE_TEST
 
 #define SPECIAL_FOLDER_FORMAT			L"SfxFolder%02d"
 #define SFX_STRING_FORMAT				L"SfxString%d"
@@ -194,7 +149,6 @@
 	#define SFX_ENV_VAR_CMDLINE_0		SFX_ENV_VAR_PREFIX L"CmdLine0"
 	#define SFX_ENV_VAR_CMDLINE_1		SFX_ENV_VAR_PREFIX L"CmdLine1"
 	#define SFX_ENV_VAR_CMDLINE_2		SFX_ENV_VAR_PREFIX L"CmdLine2"
-	#define SFX_ENV_VAR_APIPATH			SFX_ENV_VAR_PREFIX L"ApiPath"
 #endif // _SFX_USE_ENVIRONMENT_VARS
 
 
@@ -209,9 +163,6 @@
 #define IDD_FINISHMESSAGE               2005
 #define IDD_HELPTEXT                    2006
 #define IDD_PASSWORD                    2007
-#if defined(_SFX_USE_SFXAPI) || defined(_SFX_USE_COMPRESSED_CONFIG)
-	#define IDD_SFXAPI_PREPARE			2008
-#endif // defined(_SFX_USE_SFXAPI) || defined(_SFX_USE_COMPRESSED_CONFIG)
 
 #define SDC_ICON						1201
 #define SDC_TEXT						1202

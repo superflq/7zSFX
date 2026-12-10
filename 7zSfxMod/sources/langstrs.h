@@ -98,9 +98,6 @@
 	#define STR_PASSWORD_TEXT		44
 #endif // SFX_CRYPTO
 
-#if defined(_SFX_USE_SFXAPI) || defined(_SFX_USE_COMPRESSED_CONFIG)
-	#define STR_SFXAPI_PREPARE		45
-#endif // defined(_SFX_USE_SFXAPI) || defined(_SFX_USE_COMPRESSED_CONFIG)
 
 LPCWSTR GetLanguageString( UINT id );
 void FreeLanguageStrings();

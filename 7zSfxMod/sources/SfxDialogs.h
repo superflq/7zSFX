@@ -170,9 +170,6 @@ protected:
 	RECT	m_rcPercentText;
 	__int64	m_i64ProgressTotal;
 
-#ifdef _SFX_USE_TEST
-	__int64	m_i64TestCurrent;
-#endif // _SFX_USE_TEST
 
 #ifdef _SFX_USE_WIN7_PROGRESSBAR
 	ITaskbarList3 * m_pTaskbarList;
@@ -242,19 +239,5 @@ private:
 	LPVOID LoadInterfaceResource( LPCSTR lpType, LPCSTR lpName, size_t * lpSize = NULL );
 #endif // _SFX_USE_LANG
 
-#if defined(_SFX_USE_SFXAPI) || defined(_SFX_USE_COMPRESSED_CONFIG)
-	class CSfxDialog_SfxApiPrepare : public CSfxDialog
-	{
-	public:
-		CSfxDialog_SfxApiPrepare() { m_uDlgResourceId = IDD_SFXAPI_PREPARE; };
-		void Show();
-		void Hide();
-	protected:
-		virtual BOOL	OnInitDialog();
-		virtual void	OnCancel();
-	private:
-		static HRESULT WINAPI ShowThread( CSfxDialog_SfxApiPrepare * pThis );
-	};
-#endif // defined(_SFX_USE_SFXAPI) || defined(_SFX_USE_COMPRESSED_CONFIG)
 
 #endif // _SFXDIALOGS_H_INCLUDED_

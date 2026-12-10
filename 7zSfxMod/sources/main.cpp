@@ -85,9 +85,6 @@ CSfxStringU	strTitle;
 #ifdef _SFX_USE_PREFIX_PLATFORM
 	CSfxStringU	strOSPlatform;
 #endif // _SFX_USE_PREFIX_PLATFORM
-#ifdef _SFX_USE_SFXAPI
-	CSfxAPI	gSfxApi;
-#endif // _SFX_USE_SFXAPI
 CSfxArchive	gSfxArchive;
 
 bool	fUseInstallPath;
@@ -610,90 +607,6 @@ int APIENTRY WinMain( HINSTANCE hInstance,
 #endif
 	strModulePathName.ReleaseBuffer();
 
-	if( (lpwszValue = IsSfxSwitch( str, CMDLINE_SFXTEST )) != NULL )
-#ifdef _SFX_USE_TEST
-	{
-		if( lpwszValue[0] != L':' )
-			return ERRC_SFXTEST;
-		switch( lpwszValue[1]|L' ' )
-		{
-		case L'd':
-			// dialogs test
-			if( lpwszValue[1] == L'D' )
-			{
-				if( lpwszValue[2] != L':' )
-					return ERRC_SFXTEST;
-				lpwszValue += 3;
-				while( ((unsigned)*lpwszValue) > L' ' && *lpwszValue != L':' )
-				{
-					TSD_Flags += *lpwszValue++;
-				}
-				if( TSD_Flags.IsEmpty() != false )
-					return ERRC_SFXTEST;
-			}
-			else
-				lpwszValue += 2;
-			TSD_ExtractTimeout = 0;
-			if( *lpwszValue == L':' )
-			{
-				TSD_ExtractTimeout=StringToLong( lpwszValue+1 );
-			}
-			if( TSD_ExtractTimeout > 3600 || TSD_ExtractTimeout == 0 )
-					TSD_ExtractTimeout = 10;
-			nTestModeType = TMT_DIALOGS;
-			break;
-		case L'a':
-			nTestModeType = TMT_ARCHIVE;
-			break;
-		case L'c':
-			if( lpwszValue[2] == L'c' )
-				nTestModeType = TMT_CHECK_CONFIG;
-			else
-				nTestModeType = TMT_DIALOGS_TO_STDOUT;
-			break;
-		case L'o':
-			if( lpwszValue[2] != L':' )
-				return 0;
-			switch( lpwszValue[3] )
-			{
-			case '1':
-				return SFXBUILD_OPTIONS1;
-			case '2':
-				return SFXBUILD_OPTIONS2;
-			case '3':
-				return SFXBUILD_OPTIONS3;
-			case '4':
-				return SFXBUILD_OPTIONS4;
-			case '5':
-				return SFXBUILD_OPTIONS5;
-			default:
-				return 0;
-			}
-		case L'v':
-			return 0x4000 | VERSION_REVISION;
-		default:
-			return ERRC_SFXTEST;
-		}
-	
-		while( ((unsigned)*lpwszValue) > L' ' ) lpwszValue++;
-		str = lpwszValue;
-		
-		if( (lpwszValue = IsSfxSwitch( str,CMDLINE_SFXCONFIG )) != NULL )
-		{
-			if( *lpwszValue == L':' ) lpwszValue++;
-			SKIP_WHITESPACES_W( lpwszValue );
-			tmpstr.Empty();
-			str = LoadQuotedString( lpwszValue, tmpstr );
-			if( nTestModeType != TMT_ARCHIVE )
-				strModulePathName = tmpstr;
-		}
-	}
-#else
-	{
-		return ERRC_SFXTEST;
-	}
-#endif // _SFX_USE_TEST
-
 	strSfxFolder = strModulePathName;
 	strSfxName = strModulePathName;
 	int nPos = GetDirectorySeparatorPos( strModulePathName );
@@ -730,11 +643,7 @@ int APIENTRY WinMain( HINSTANCE hInstance,
 	if( (result=LoadAndParseConfig(gSfxArchive.GetStream(),FALSE,&textConfig)) != 0 )
 		return result;
 
-#ifdef _SFX_USE_TEST
-	if( nTestModeType == 0 && (lpwszValue = IsSfxSwitch( str,CMDLINE_SFXCONFIG )) != NULL )
-#else
 	if( (lpwszValue = IsSfxSwitch( str,CMDLINE_SFXCONFIG )) != NULL )
-#endif // _SFX_USE_TEST
 	{
 		if( *lpwszValue == L':' ) lpwszValue++;
 		SKIP_WHITESPACES_W( lpwszValue );
@@ -746,10 +655,6 @@ int APIENTRY WinMain( HINSTANCE hInstance,
 		return ERRC_NONE;
 	}
 	
-#ifdef _SFX_USE_TEST
-	if( nTestModeType == TMT_CHECK_CONFIG )
-		return ERRC_NONE;
-#endif // _SFX_USE_TEST
 	// 
 	LANGSTRING * pLangString = SfxLangStrings;
 	while( pLangString->id != 0 )
@@ -771,8 +676,6 @@ int APIENTRY WinMain( HINSTANCE hInstance,
 	gConfig.Clear();
 	LoadAndParseConfig(gSfxArchive.GetStream(),NULL);
 	SetConfigVariables();
-	// compressed config
-	gSfxArchive.LoadAndParseCompressedConfig();
 	ParseCommandLineParameters();
 	SetConfigVariables();
 
@@ -837,35 +740,14 @@ int APIENTRY WinMain( HINSTANCE hInstance,
 		BeginPromptTimeout = StringToLong( lpwszValue );
 #endif // _SFX_USE_BEGINPROMPTTIMEOUT
 
-#ifdef _SFX_USE_TEST
-	if( TSD_Flags.IsEmpty() == false )
-	{
-		return TestSfxDialogs();
-	}
-	if( nTestModeType == TMT_DIALOGS_TO_STDOUT )
-	{
-		return TestSfxDialogsToStdout();
-	}
-#endif // _SFX_USE_TEST
 
 #ifdef _SFX_USE_CONFIG_EARLY_EXECUTE
-	#if defined(_SFX_USE_ENVIRONMENT_VARS) && defined(_SFX_USE_SFXAPI)
-		SfxAddEnvironmentVarInternal( SFX_ENV_VAR_APIPATH, L"", false );
-		SetEnvironment();
-	#endif // defined(_SFX_USE_ENVIRONMENT_VARS) && defined(_SFX_USE_SFXAPI)
 	if( GetTextConfigValue(CFG_EXECUTE_ON_LOAD) != NULL && gSfxArchive.GetNoRun() == false )
 	{
-		#if defined(_SFX_USE_ENVIRONMENT_VARS) && defined(_SFX_USE_SFXAPI)
-			SfxAddEnvironmentVarInternal( SFX_ENV_VAR_APIPATH, gSfxApi.GetDirectory(), false );
-			SetEnvironment();
-		#endif // defined(_SFX_USE_ENVIRONMENT_VARS) && defined(_SFX_USE_SFXAPI)
 		ExecuteBatch( CFG_EXECUTE_ON_LOAD, SFX_ON_LOAD_DIR, L"", CSfxStringU(L""), L"" );
 	}
 #endif // _SFX_USE_CONFIG_EARLY_EXECUTE
 
-#ifdef _SFX_USE_SFXAPI
-	gSfxArchive.HidePrepareDialog();
-#endif // _SFX_USE_SFXAPI
 #ifdef _DEBUG
 	DWORD dwTime = ::GetTickCount()-dwStartTime;
 	CHAR msg[128];
@@ -964,27 +846,10 @@ Loc_BeginPrompt:
 	strPreExtract += *gSfxArchive.GetBatchInstall();
 	if( GetTextConfigValue(strPreExtract) != NULL && gSfxArchive.GetNoRun() == false )
 	{
-		#if defined(_SFX_USE_ENVIRONMENT_VARS) && defined(_SFX_USE_SFXAPI)
-			SfxAddEnvironmentVarInternal( SFX_ENV_VAR_APIPATH, gSfxApi.GetDirectory(), false );
-			SetEnvironment();
-		#endif // defined(_SFX_USE_ENVIRONMENT_VARS) && defined(_SFX_USE_SFXAPI)
 		ExecuteBatch( CFG_PREEXTRACT, SFX_ON_LOAD_DIR, gSfxArchive.GetBatchInstall(), CSfxStringU(L""), L"" );
 	}
 #endif // _SFX_USE_CONFIG_EARLY_EXECUTE
-#ifdef _SFX_USE_TEST
-	HRESULT hrStatus;
-	if( TSD_ExtractTimeout == 0 )
-		hrStatus = ExtractArchive( extractPath );
-	else
-	{
-		if( ExtractDialog() != FALSE )
-			hrStatus = S_OK;
-		else
-			hrStatus = E_FAIL;
-	}
-#else
 	HRESULT hrStatus = ExtractArchive( extractPath );
-#endif // _SFX_USE_TEST
 
 	// delete temporary folder
 	if( hrStatus != S_OK )
@@ -1025,10 +890,6 @@ Loc_BeginPrompt:
 			ExecuteBatch( executeName, extractPath, gSfxArchive.GetBatchInstall(), ustrDirPrefix, str );
 		}
 	
-#ifdef _SFX_USE_TEST
-		if( nTestModeType == 0 )
-		{
-#endif // _SFX_USE_TEST
 		// create shortcuts
 #define SH_TEST
 		SetEnvironment();
@@ -1038,9 +899,6 @@ Loc_BeginPrompt:
 		ProcessPostExecuteSub( PostExecute_Delete, CFG_DELETE, gSfxArchive.GetBatchInstall(), DeleteDefault );
 
 		SfxCleanup();
-#ifdef _SFX_USE_TEST
-		}
-#endif // _SFX_USE_TEST
 	}
 	if( FinishMessage == -1 && gSfxArchive.GetAssumeYes() == false )
 	{
@@ -1055,11 +913,7 @@ Loc_BeginPrompt:
 	}
 
 	// self delete
-#ifdef _SFX_USE_TEST
-	if( gSfxArchive.GetNoRun() == false && nTestModeType == 0 )
-#else
 	if( gSfxArchive.GetNoRun() == false )
-#endif // _SFX_USE_TEST
 	{
 		switch( SelfDelete )
 		{

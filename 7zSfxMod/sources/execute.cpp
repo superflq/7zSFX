@@ -315,10 +315,6 @@ BOOL ExecuteConfigProgram( CSfxStringU& ustrConfigString, LPCWSTR lpwszCurrentFo
 
 //
 //
-#ifdef _SFX_USE_TEST
-	if( nTestModeType == 0 )
-	{
-#endif // _SFX_USE_TEST
 #ifdef _SFX_USE_PREFIX_PLATFORM
 		if( SfxPrepareExecute( nPlatform ) != FALSE )
 		{
@@ -358,9 +354,6 @@ BOOL ExecuteConfigProgram( CSfxStringU& ustrConfigString, LPCWSTR lpwszCurrentFo
 		}
 
 #endif // _SFX_USE_PREFIX_PLATFORM
-#ifdef _SFX_USE_TEST
-	}
-#endif // _SFX_USE_TEST
 
 	return TRUE;
 }

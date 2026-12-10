@@ -9,7 +9,7 @@
 /*---------------------------------------------------------------------------*/
 #include "stdafx.h"
 
-#if defined(SFX_VOLUMES) || defined(SFX_PROTECT)
+#ifdef SFX_VOLUMES
 #include "7zSfxModInt.h"
 
 #ifdef SFX_VOLUMES
@@ -130,4 +130,4 @@ bool CSfxInStream::InitVolumes()
 	return true;
 }
 #endif // SFX_VOLUMES
-#endif // SFX_VOLUMES || SFX_PROTECT
+#endif // SFX_VOLUMES

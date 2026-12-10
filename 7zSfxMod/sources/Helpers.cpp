@@ -321,25 +321,9 @@ static bool SkipSpaces(const CSfxStringA &string, int &pos)
 	return false;
 }
 
-#ifdef _SFX_USE_TEST
-	void WriteStdoutChar( WCHAR wc )
-	{
-		DWORD	dwWrited;
-		char	buf[3];
-		buf[0] = (char)wc; buf[1] = '\r'; buf[2] = '\n';
-		::WriteFile( ::GetStdHandle(STD_OUTPUT_HANDLE), buf, 3, &dwWrited, NULL );
-	}
-#endif // _SFX_USE_TEST
 
 bool ReportCfgError( const CSfxStringA &string, int pos, bool fromCmdLine )
 {
-#ifdef _SFX_USE_TEST
-	if( nTestModeType == TMT_DIALOGS_TO_STDOUT )
-	{
-		WriteStdoutChar( TSD_ERROR );
-		return false;
-	}
-#endif // _SFX_USE_TEST
 	CSfxStringA messageUTF8;
 	for( int i = pos; string[i] != '\0' && string[i] != 0x0A && string[i] != 0x0D; i++ )
 		messageUTF8 += string[i];
@@ -678,10 +662,6 @@ BOOL DeleteDirectoryWithSubitems( LPCWSTR path )
 
 BOOL DeleteFileOrDirectoryAlways( LPCWSTR lpwszPathName )
 {
-#ifdef _SFX_USE_TEST
-	if( nTestModeType != 0 )
-		return TRUE;
-#endif // _SFX_USE_TEST
 	WIN32_FIND_DATA	fd;
 	HANDLE hFind = ::FindFirstFile( lpwszPathName, &fd );
 	if( hFind == INVALID_HANDLE_VALUE )

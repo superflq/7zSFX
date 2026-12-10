@@ -37,9 +37,6 @@
 #include "7Zip/Archive/7z/7zHandler.h"
 #include "strings.h"
 #include "SfxDialogs.h"
-#ifdef _SFX_USE_SFXAPI
-	#include "sfxapi.h"
-#endif // _SFX_USE_SFXAPI
 #include "archive.h"
 
 struct CTextConfigPair
@@ -131,17 +128,8 @@ int		LoadAndParseConfig( IInStream * inStream, bool compressed, CSfxStringA * da
 HRESULT ExtractArchive( const CSfxStringU &folderName );
 LPCWSTR ParseCommandLineParameters();
 
-#ifdef _SFX_USE_COMPRESSED_CONFIG
-	#define SFXAPI_CONFIG_FILENAME	".sfx.config"
-	bool	IsSfxApiConfig( UInt32 index );
-#endif //_SFX_USE_COMPRESSED_CONFIG
 
-#ifdef _SFX_USE_SFXAPI
-	bool	IsSfxApiHelpers( UInt32 index );
-	#define SFX_ON_LOAD_DIR	gSfxApi.GetDirectory()
-#else
 	#define SFX_ON_LOAD_DIR	strSfxFolder
-#endif // _SFX_USE_SFXAPI
 
 BOOL	CreateFolderTree( LPCWSTR lpwszPath );
 BOOL	CreateShortcut( LPCTSTR lpszShortcutData );
@@ -213,17 +201,6 @@ CSfxStringU CreateTempName( LPCWSTR lpwszFormat );
 
 #define FINISHMESSAGE_MAX_TIMEOUT	999
 
-#ifdef _SFX_USE_TEST
-	
-	extern	CSfxStringU	TSD_Flags;
-	extern	DWORD		TSD_ExtractTimeout;
-	extern	int			nTestModeType;
-
-	int TestSfxDialogs();
-	int TestSfxDialogsToStdout();
-	void WriteStdoutChar( WCHAR wc );
-
-#endif // _SFX_USE_TEST
 
 BOOL IsRunAsAdmin();
 int GetDirectorySeparatorPos( CSfxStringU& ustrPath );
@@ -274,7 +251,7 @@ void CreateConfigSignature(
 #define CMDLINE_SFXWAITALL			_CFG_PARAM_TYPE"sfxwaitall"
 #define CMDLINE_SFXELEVATION		_CFG_PARAM_TYPE"sfxelevation"
 
-#if !defined(SFX_VOLUMES) && !defined(SFX_PROTECT)
+#ifndef SFX_VOLUMES
 	#define CSfxInStream CInFileStream
 #else
 	#include "MultiStream.h" /* 7zSFX-cn: vendor 版本，见文件头说明 */
@@ -291,7 +268,7 @@ void CreateConfigSignature(
 		HRESULT OpenSubStream( LPCTSTR fileName, CSubStreamInfo * subStream );
 #endif // SFX_VOLUMES
 	};
-#endif // !defined(SFX_VOLUMES) && !defined(SFX_PROTECT)
+#endif // SFX_VOLUMES
 
 #ifdef _SFX_USE_CUSTOM_EXCEPTIONS
 	extern UINT_PTR uSfxExceptionText;

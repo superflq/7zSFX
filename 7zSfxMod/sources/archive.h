@@ -44,37 +44,6 @@ public:
 #endif // SFX_CRYPTO
 
 /* CCompressedConfig callback */
-#ifdef _SFX_USE_COMPRESSED_CONFIG
-	class CCompressedConfig:
-		public IArchiveExtractCallback,
-#ifdef SFX_CRYPTO
-		public ICryptoGetTextPassword,
-#endif // SFX_CRYPTO
-		public CMyUnknownImp
-	{
-	public:
-		CCompressedConfig() { m_outStreamSpec = new CDynBufSeqOutStream; };
-		MY_UNKNOWN_IMP1(ICryptoGetTextPassword)
-
-		// IProgress
-		STDMETHOD(SetTotal)(UInt64 size) { return S_OK; };
-		STDMETHOD(SetCompleted)(const UInt64 *completeValue);
-
-		// IExtractCallback
-		STDMETHOD(GetStream)(UInt32 index, ISequentialOutStream **outStream, Int32 askExtractMode);
-		STDMETHOD(PrepareOperation)(Int32 askExtractMode) { return S_OK; };
-		STDMETHOD(SetOperationResult)(Int32 resultEOperationResult);
-
-#ifdef SFX_CRYPTO
-		STDMETHOD(CryptoGetTextPassword)(BSTR *password) { return CSfxArchive::CPassword::GetTextPassword(password); };
-#endif // SFX_CRYPTO
-		const Byte * GetData() { return m_outStreamSpec->GetBuffer(); };
-		UInt32 GetSize() { return m_outStreamSpec->GetSize(); };
-	private:
-		CDynBufSeqOutStream *	m_outStreamSpec;
-		CMyComPtr<ISequentialOutStream>	m_outStream;
-	};
-#endif // _SFX_USE_COMPRESSED_CONFIG
 
 public:
 	CSfxArchive();
@@ -102,18 +71,6 @@ public:
 	LPCWSTR	GetCommandLine1() { return (LPCWSTR)m_strCommandLine1; };
 	LPCWSTR	GetCommandLine2() { return (LPCWSTR)m_strCommandLine2; };
 #endif // _SFX_USE_ENVIRONMENT_VARS
-#ifdef _SFX_USE_COMPRESSED_CONFIG
-	bool LoadAndParseCompressedConfig();
-#else
-	#define LoadAndParseCompressedConfig	(void)
-#endif // _SFX_USE_COMPRESSED_CONFIG
-#if defined(_SFX_USE_SFXAPI) || defined(_SFX_USE_COMPRESSED_CONFIG)
-	void ShowPrepareDialog() { m_dlgPrepare.Show(); };
-	void HidePrepareDialog() { m_dlgPrepare.Hide(); };
-	bool IsPrepareDialog() { return m_dlgPrepare.IsWindow() ? true : false; };
-	void SetOperationBegin() { m_dwTics = ::GetTickCount(); };
-	DWORD GetOperationDuration() { return ::GetTickCount()-m_dwTics; };
-#endif // defined(_SFX_USE_SFXAPI) || defined(_SFX_USE_COMPRESSED_CONFIG)
 #ifdef SFX_CRYPTO
 	void	SetPassword( LPCWSTR lpwszPassword ) { CSfxArchive::CPassword::Set(lpwszPassword); };
 #endif // SFX_CRYPTO
@@ -134,9 +91,5 @@ private:
 	CSfxStringU	m_strCommandLine1;
 	CSfxStringU	m_strCommandLine2;
 #endif // _SFX_USE_ENVIRONMENT_VARS
-#if defined(_SFX_USE_SFXAPI) || defined(_SFX_USE_COMPRESSED_CONFIG)
-	CSfxDialog_SfxApiPrepare	m_dlgPrepare;
-	DWORD	m_dwTics;
-#endif // defined(_SFX_USE_SFXAPI) || defined(_SFX_USE_COMPRESSED_CONFIG)
 };
 #endif // _SFXARCHIVE_H_INCLUDED_
