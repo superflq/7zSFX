@@ -34,8 +34,7 @@
 
 | Release | 定位 |
 |---|---|
-| [`v2.0.2606.0005`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0005) | 主线最新（整体代码清理；中英文档条目对齐） |
-| [`v2.0.2606.0004`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0004) | 上一迭代（聚合包裸文件直发） |
+| [`v2.0.2606.0005`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0005) | 主线最新（整体代码清理；中英文档条目对齐；聚合包裸文件直发） |
 | [`v2.0.2606.0001`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0001) | 迭代存档（10 模块 + 2.0 版中文 CHM + 拆分器，散装 .sfx） |
 | [`v2.0.2606.0000`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0000) | 26.06 移植初始存档（14 模块，含已移除的 Deflate/PPMd） |
 | [`v1.7.1514.3900`](https://github.com/superflq/7zSFX/releases/tag/v1.7.1514.3900) | 阶段 1 中文完整版（12 模块 + 1.7 版中文 CHM + 上游英文原版留档） |

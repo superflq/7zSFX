@@ -31,8 +31,7 @@
 
 | Release | 定位 |
 |---|---|
-| [`v2.0.2606.0005`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0005) | **主线最新**：整体代码清理（移除 SfxAPI/压缩配置/sfxtest/死代码与上游遗留文件），英文 CHM 补全 11 个参数条目，中英文档对齐 |
-| [`v2.0.2606.0004`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0004) | 上一迭代（聚合包裸文件直发；全功能测试通过） |
+| [`v2.0.2606.0005`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0005) | **主线最新**：整体代码清理（移除 SfxAPI/压缩配置/sfxtest/死代码与上游遗留文件），英文 CHM 补全 11 个参数条目，中英文档对齐，聚合包裸文件直发 |
 | [`v2.0.2606.0003`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0003) | 全功能测试（24 项）通过 |
 | [`v2.0.2606.0001`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0001) | 上一迭代（10 模块 + 2.0 版中文 CHM + 拆分器，散装 .sfx） |
 | [`v2.0.2606.0000`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0000) | 26.06 移植初始存档（14 模块，含已移除的 Deflate/PPMd） |
@@ -60,7 +59,7 @@ FinishMessage="安装完成"
 
 ### 中文帮助文档（CHM）与拆分器
 
-自 v2.0.2606.0004 起，CHM 与拆分器以**裸文件**随聚合包发布（不再嵌套 7z）：`7zsd-cn-all.zip` 内含中文 CHM（`7zSD_CN.chm`）与中文拆分器（`7ZSplit_CN.exe`）；`7zsd-en-all.zip` 内含英文 CHM（`7zSD_EN.chm`）与英文拆分器（`7ZSplit.exe`）。带 7z 外壳的历史版本存档仍可在 [`docs/files/`](docs/files/) 找到。
+自 v2.0.2606.0005 起，CHM 与拆分器以**裸文件**随聚合包发布（不再嵌套 7z）：`7zsd-cn-all.zip` 内含中文 CHM（`7zSD_CN.chm`）与中文拆分器（`7ZSplit_CN.exe`）；`7zsd-en-all.zip` 内含英文 CHM（`7zSD_EN.chm`）与英文拆分器（`7ZSplit.exe`）。带 7z 外壳的历史版本存档仍可在 [`docs/files/`](docs/files/) 找到。
 
 - **`7zsd_chm_200_2606_cn.7z`**：2.0 版模块帮助文档 CHM 的完整中文翻译，覆盖配置文件参数、变量、CSIDL 常量、命令行开关与使用示例，可离线查阅。配置参数与 1.7 版无变化，版本历史已同步至 2.0.2606.0005。
 - **`7zsd_chm_170_3900_en.7z`**：英文版 CHM（`7zSD_EN.chm`）。基线为上游英文文档存档（上游从未发布过 build 3900 英文 CHM），v2.0.2606.0005 起补全了中文版文档已有的 11 个参数条目（`ExecuteOnLoad`、`PreExtract`/`PreExtractX`、`ExtractMaskInclude`/`Exclude`、`VolumeNameStyle`、`MiscFlags`、`BeginPromptTimeout`、`PasswordTitle`/`PasswordText`、`WarningTitle`），中英文档条目现已对齐。
