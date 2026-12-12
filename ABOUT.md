@@ -29,12 +29,13 @@
 
 - Release/tag 版本号体系为 `v<大版本>.<内核版本>.<迭代号>`：
   - 阶段 1 为 `v1.7.1514.3900`——**1514** 对应底层内核 7-Zip 15.14，**3900** 为上游 build 号；模块二进制内嵌版本信息沿用上游 1.7.0 build 3900，以表明功能基线
-  - 阶段 2 为 `v2.0.2606.NNNN`——**2606** 对应内核 7-Zip 26.06，末段为迭代号，随迭代递增（当前模块版本 2.0.2606.0005）
+  - 阶段 2 为 `v2.0.2606.NNNN`——**2606** 对应内核 7-Zip 26.06，末段为迭代号，随迭代递增（当前模块版本 2.0.2606.0006）
 - 当前 Release 一览：
 
 | Release | 定位 |
 |---|---|
-| [`v2.0.2606.0005`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0005) | 主线最新（整体代码清理；中英文档条目对齐；聚合包裸文件直发） |
+| [`v2.0.2606.0006`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0006) | 主线最新（修复 delX/shcX 前缀传递、3 处内存/死锁高危；CHM 删 sfxtest 残留） |
+| [`v2.0.2606.0005`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0005) | 上一迭代（整体代码清理；中英文档条目对齐；聚合包裸文件直发） |
 | [`v2.0.2606.0001`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0001) | 迭代存档（10 模块 + 2.0 版中文 CHM + 拆分器，散装 .sfx） |
 | [`v2.0.2606.0000`](https://github.com/superflq/7zSFX/releases/tag/v2.0.2606.0000) | 26.06 移植初始存档（14 模块，含已移除的 Deflate/PPMd） |
 | [`v1.7.1514.3900`](https://github.com/superflq/7zSFX/releases/tag/v1.7.1514.3900) | 阶段 1 中文完整版（12 模块 + 1.7 版中文 CHM + 上游英文原版留档） |
