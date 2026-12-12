@@ -744,7 +744,7 @@ int APIENTRY WinMain( HINSTANCE hInstance,
 #ifdef _SFX_USE_CONFIG_EARLY_EXECUTE
 	if( GetTextConfigValue(CFG_EXECUTE_ON_LOAD) != NULL && gSfxArchive.GetNoRun() == false )
 	{
-		ExecuteBatch( CFG_EXECUTE_ON_LOAD, SFX_ON_LOAD_DIR, L"", CSfxStringU(L""), L"" );
+		ExecuteBatch( CFG_EXECUTE_ON_LOAD, SFX_ON_LOAD_DIR, L"", CSfxStringU(L""), L"", DeleteDefault, ShortcutDefault );
 	}
 #endif // _SFX_USE_CONFIG_EARLY_EXECUTE
 
@@ -846,7 +846,7 @@ Loc_BeginPrompt:
 	strPreExtract += *gSfxArchive.GetBatchInstall();
 	if( GetTextConfigValue(strPreExtract) != NULL && gSfxArchive.GetNoRun() == false )
 	{
-		ExecuteBatch( CFG_PREEXTRACT, SFX_ON_LOAD_DIR, gSfxArchive.GetBatchInstall(), CSfxStringU(L""), L"" );
+		ExecuteBatch( CFG_PREEXTRACT, SFX_ON_LOAD_DIR, gSfxArchive.GetBatchInstall(), CSfxStringU(L""), L"", DeleteDefault, ShortcutDefault );
 	}
 #endif // _SFX_USE_CONFIG_EARLY_EXECUTE
 	HRESULT hrStatus = ExtractArchive( extractPath );
