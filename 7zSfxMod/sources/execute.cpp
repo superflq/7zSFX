@@ -200,11 +200,10 @@ BOOL SfxExecute( LPCWSTR lpwszCmdLine, DWORD dwFlags, LPCWSTR lpwszDirectory )
 	return FALSE;
 }
 
-BOOL ExecuteConfigProgram( CSfxStringU& ustrConfigString, LPCWSTR lpwszCurrentFolder, bool fUseExecuteFile, CSfxStringU& ustrDirPrefix, LPCWSTR cmdline )
+BOOL ExecuteConfigProgram( CSfxStringU& ustrConfigString, LPCWSTR lpwszCurrentFolder, bool fUseExecuteFile, CSfxStringU& ustrDirPrefix, LPCWSTR cmdline, int& nDeleteDefault, int& nShortcutDefault )
 {
 	DWORD dwExecFlags = 0;
-	int		ShortcutDefault = -1;
-	int		DeleteDefault = -1;
+	// 7zSFX 0006: 前缀结果改为出参，跨同类别启动命令累积（原局部变量解析后即丢弃）
 	CSfxStringU	ustrRunProgram;
 	LPCWSTR lpwszValue;
 	CSfxCurrentDirectory currentFolder(lpwszCurrentFolder);
@@ -263,13 +262,14 @@ BOOL ExecuteConfigProgram( CSfxStringU& ustrConfigString, LPCWSTR lpwszCurrentFo
 		}
 		if( (lpwszTmp = CheckPrefix( lpwszValue, L"shc", CPF_SFX_INDEX )) != NULL )
 		{
-			ShortcutDefault = lpwszValue[3]-L'0';
+			// 7zSFX 0006: CHM 规定 X 仅 0/1 有效；非法值被忽略并取消前一个前缀（复位为 -1）
+			nShortcutDefault = (lpwszValue[3] == L'0' || lpwszValue[3] == L'1') ? (lpwszValue[3]-L'0') : -1;
 			lpwszValue = lpwszTmp;
 			continue;
 		}
 		if( (lpwszTmp = CheckPrefix( lpwszValue, L"del", CPF_SFX_INDEX )) != NULL )
 		{
-			DeleteDefault = lpwszValue[3]-L'0';
+			nDeleteDefault = (lpwszValue[3] == L'0' || lpwszValue[3] == L'1') ? (lpwszValue[3]-L'0') : -1;
 			lpwszValue = lpwszTmp;
 			continue;
 		}
@@ -358,7 +358,7 @@ BOOL ExecuteConfigProgram( CSfxStringU& ustrConfigString, LPCWSTR lpwszCurrentFo
 	return TRUE;
 }
 
-BOOL ExecuteBatch( LPCWSTR lpwszKey, LPCWSTR lpwszCurrentFolder, LPCWSTR lpwszBatch, CSfxStringU& ustrDirPrefix, LPCWSTR cmdline )
+BOOL ExecuteBatch( LPCWSTR lpwszKey, LPCWSTR lpwszCurrentFolder, LPCWSTR lpwszBatch, CSfxStringU& ustrDirPrefix, LPCWSTR cmdline, int& nDeleteDefault, int& nShortcutDefault )
 {
 	LPCWSTR lpwszValue;
 	int		nExecuteIndex = 0;
@@ -380,7 +380,7 @@ BOOL ExecuteBatch( LPCWSTR lpwszKey, LPCWSTR lpwszCurrentFolder, LPCWSTR lpwszBa
 			}
 			break;
 		}
-		ExecuteConfigProgram( CSfxStringU(lpwszValue), lpwszCurrentFolder, false, ustrDirPrefix, cmdline );
+		ExecuteConfigProgram( CSfxStringU(lpwszValue), lpwszCurrentFolder, false, ustrDirPrefix, cmdline, nDeleteDefault, nShortcutDefault );
 		cmdline = L"";
 		ustrDirPrefix.Empty();
 		nExecuteIndex++;

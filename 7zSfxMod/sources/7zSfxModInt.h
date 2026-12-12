@@ -173,8 +173,9 @@ CSfxStringA SfxUnicodeStringToMultiByte( const CSfxStringU &srcString, UINT code
 LPCWSTR LoadQuotedString( LPCWSTR lpwszSrc, CSfxStringU & result );
 BOOL SfxExecute( LPCWSTR lpwszCmdLine, DWORD dwFlags, LPCWSTR lpwszDirectory );
 DWORD Child_ExecuteSfxWaitAll( LPCWSTR lpwszCmdLine );
-BOOL ExecuteConfigProgram( CSfxStringU& ustrConfigString, LPCWSTR lpwszCurrentFolder, bool fUseExecuteFile, CSfxStringU& ustrDirPrefix, LPCWSTR cmdline );
-BOOL ExecuteBatch( LPCWSTR lpwszKey, LPCWSTR lpwszCurrentFolder, LPCWSTR lpwszBatch, CSfxStringU& ustrDirPrefix, LPCWSTR cmdline );
+// 7zSFX 0006: 新增 delX/shcX 前缀结果出参（跨命令累积，-1=未指定，0=禁用默认，1=启用默认）
+BOOL ExecuteConfigProgram( CSfxStringU& ustrConfigString, LPCWSTR lpwszCurrentFolder, bool fUseExecuteFile, CSfxStringU& ustrDirPrefix, LPCWSTR cmdline, int& nDeleteDefault, int& nShortcutDefault );
+BOOL ExecuteBatch( LPCWSTR lpwszKey, LPCWSTR lpwszCurrentFolder, LPCWSTR lpwszBatch, CSfxStringU& ustrDirPrefix, LPCWSTR cmdline, int& nDeleteDefault, int& nShortcutDefault );
 DWORD GetPlatform();
 LPCWSTR IsPrefixCurrentPlatform( LPCWSTR lpwszString );
 

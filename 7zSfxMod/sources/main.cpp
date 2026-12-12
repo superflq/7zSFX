@@ -882,12 +882,12 @@ Loc_BeginPrompt:
 					SfxErrorDialog( FALSE, ERR_NO_SETUP_EXE );
 					return ERRC_NOTHING_TO_EXECUTE;
 				}
-				ExecuteConfigProgram( CSfxStringU(lpwszValue), extractPath, fUseExecuteFile, ustrDirPrefix, str );
+				ExecuteConfigProgram( CSfxStringU(lpwszValue), extractPath, fUseExecuteFile, ustrDirPrefix, str, DeleteDefault, ShortcutDefault );
 			}
 		}
 		else
 		{
-			ExecuteBatch( executeName, extractPath, gSfxArchive.GetBatchInstall(), ustrDirPrefix, str );
+			ExecuteBatch( executeName, extractPath, gSfxArchive.GetBatchInstall(), ustrDirPrefix, str, DeleteDefault, ShortcutDefault );
 		}
 	
 		// create shortcuts

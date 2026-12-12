@@ -26,6 +26,7 @@
 #include "7ZSfxModInt.h"
 #include "LangStrs.h"
 #include "ExtractEngine.h"
+#include <stdio.h>	// 7zSFX 0006: _vsnwprintf 安全格式化
 
 #define SDM_BORDER_TOP			10
 #define SDM_BORDER_BOTTOM		10
@@ -1391,7 +1392,10 @@ void SfxErrorDialog( BOOL fUseLastError, UINT idFormat, ... )
 
 	LPCWSTR lpwszFormat = GetLanguageString( idFormat );
 	va_start( va, idFormat );
-	wvsprintf( buf, lpwszFormat, va );
+	// 7zSFX 0006: wvsprintf 无长度限制，超长配置/路径可致栈溢出，改用有界格式化
+	_vsnwprintf( buf, 1024, lpwszFormat, va );
+	buf[1023] = L'\0';
+	// 注意：va 在下方 FormatMessage 仍被复用，不在此处 va_end（保持原有语义）
 
 	if( fUseLastError != FALSE )
 	{

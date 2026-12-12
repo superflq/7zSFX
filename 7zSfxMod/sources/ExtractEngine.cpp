@@ -25,6 +25,10 @@ CSfxExtractEngine * SfxExtractEngine;
 Int32 CSfxExtractEngine::m_ErrorCode = NArchive::NExtract::NOperationResult::kOK;
 HANDLE CSfxExtractEngine::m_hExtractThread;
 
+// 7zSFX 0006: 对话框创建尝试结束的信号，避免工作线程在 hwndExtractDlg 上无限死等
+// 主线程 ExtractDialog() 返回后置 TRUE（无论成功/失败）；工作线程收到后不再等待
+static volatile bool s_fExtractDialogDone = false;
+
 using namespace NWindows;
 
 
@@ -210,7 +214,12 @@ HRESULT CSfxExtractEngine::Extract(LPCWSTR lpwszFolderName)
 	if (m_hExtractThread != NULL)
 	{
 		if (GUIMode != GUIMODE_HIDDEN)
+		{
+			s_fExtractDialogDone = false;
 			ExtractDialog();
+			// 7zSFX 0006: 无论对话框创建成功与否，都通知工作线程停止等待
+			s_fExtractDialogDone = true;
+		}
 		::WaitForSingleObject(m_hExtractThread, INFINITE);
 	}
 
@@ -269,7 +278,12 @@ HRESULT WINAPI CSfxExtractEngine::ExtractThread(CSfxExtractEngine *pThis)
 {
 	if( GUIMode != GUIMODE_HIDDEN )
 	{
-		while( hwndExtractDlg == NULL ) Sleep( 20 );
+		// 7zSFX 0006: 原无界死等——对话框创建失败时主线程与工作线程互锁；
+		// 现在等待「句柄有效」或「主线程已结束对话框尝试」，再加 30 秒超时兜底
+		DWORD dwWaitStart = ::GetTickCount();
+		while( hwndExtractDlg == NULL && s_fExtractDialogDone == false &&
+			   ::GetTickCount() - dwWaitStart < 30000 )
+			Sleep( 20 );
 	}
 	HRESULT result = E_FAIL;
 	UInt32 * indices = NULL;

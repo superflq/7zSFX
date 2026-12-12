@@ -1213,7 +1213,7 @@ LPCWSTR GetLanguageString( UINT id )
 			{
 				if( lstrcmpi(SfxLangStrings[i].lpszUnicode,lpwszEnvValue) != 0 )
 				{
-					delete SfxLangStrings[i].lpszUnicode;
+					delete[] SfxLangStrings[i].lpszUnicode;	// 7zSFX 0006: 与 new WCHAR[] 配对，修复堆损坏
 					SfxLangStrings[i].lpszUnicode = lpwszEnvValue;
 				}
 				else
@@ -1243,8 +1243,6 @@ LPCWSTR GetLanguageString( UINT id )
 	::MultiByteToWideChar( CP_UTF8, 0, lpszReturn, nLength, SfxLangStrings[i].lpszUnicode, nLength+1 );
 
 	return SfxLangStrings[i].lpszUnicode;
-	
-	return SfxLangStrings[i].lpszUnicode;
 }
 
 void FreeLanguageStrings()
@@ -1254,7 +1252,7 @@ void FreeLanguageStrings()
 	{
 		if( p->lpszUnicode != NULL )
 		{
-			delete p->lpszUnicode;
+			delete[] p->lpszUnicode;	// 7zSFX 0006: 与 new WCHAR[] 配对，修复堆损坏
 			p->lpszUnicode = NULL;
 		}
 		p++;
