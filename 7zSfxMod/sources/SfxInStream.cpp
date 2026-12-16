@@ -48,7 +48,9 @@ bool CSfxInStream::Open(LPCTSTR fileName)
 		return false;
 	Streams.Add( stream );
 	InitVolumes();
-	CMultiStream::Init();
+	// 7zSFX 0008: Init 溢出防护失败(E_FAIL)时不得误报成功，否则错误迟滞到 Read/Seek 才暴露
+	if( CMultiStream::Init() != S_OK )
+		return false;
 	return true;
 }
 

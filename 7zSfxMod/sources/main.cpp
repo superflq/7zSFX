@@ -688,7 +688,10 @@ int APIENTRY WinMain( HINSTANCE hInstance,
 	SetConfigVariables();
 
 	// 7zSFX 0007: VolumeNameStyle 已随配置解析生效，重开分卷流使方案 1 命名生效（T28）
-	gSfxArchive.ReopenStream( strModulePathName );
+	// 7zSFX 0008: 重开失败(如 AV 短暂锁定模块文件)时流已被清空，继续运行会静默丢失全部配置，
+	// 直接按打不开归档快速失败，不再静默降级为"无配置"运行
+	if( gSfxArchive.ReopenStream( strModulePathName ) == false )
+		return ERRC_OPEN_ARCHIVE;
 
 	gSfxArchive.Open();
 	// Reinit config due possible changes in compressed version
@@ -916,6 +919,8 @@ Loc_BeginPrompt:
 		}
 
 		// 7zSFX 0007: 失败时跳过 Shortcut 与 Delete 阶段，清理后直接以失败码退出（不显示完成消息、不自删）
+		// 7zSFX 0008: 启动命令失败分支内部(execute.cpp)已调用 SfxCleanup，此处重复调用为幂等兜底
+		// （清理对不存在的路径安全），保留以覆盖其他潜在失败来源
 		if( fExecuteFailed != FALSE )
 		{
 			SfxCleanup();

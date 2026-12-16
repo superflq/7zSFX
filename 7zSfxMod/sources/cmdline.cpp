@@ -173,11 +173,28 @@ LPCWSTR ParseCommandLineParameters()
 		if( IsCommandLineSwitch( str, L"om" ) != FALSE )
 		{
 			// 7zSFX 0007: 校验取值域 0/1/2/8(8=OVERWRITE_FLAG_SKIP_LOCKED)，空值/越界不覆盖配置
-			if( (str[3] == L'0' || str[3] == L'1' || str[3] == L'2' || str[3] == L'8') &&
-					((unsigned)str[4]) <= L' ' )
+			// 7zSFX 0008: 允许文档化的组合形式(如 -om2+8 / -om1-8)：首位 0/1/2/8，
+			// 后跟零或多组 [+-]{0,1,2,8}，与 UpdateOverwriteMode 的解析能力对齐
+			int nPos = 3;
+			if( str[nPos] == L'0' || str[nPos] == L'1' || str[nPos] == L'2' || str[nPos] == L'8' )
 			{
-				OverrideConfigParam( CFG_OVERWRITE_MODE,str+3 );
-				continue;
+				nPos++;
+				for(;;)
+				{
+					if( str[nPos] == L'+' || str[nPos] == L'-' )
+						nPos++;
+					if( str[nPos] == L'0' || str[nPos] == L'1' || str[nPos] == L'2' || str[nPos] == L'8' )
+					{
+						nPos++;
+						continue;
+					}
+					break;
+				}
+				if( ((unsigned)str[nPos]) <= L' ' )
+				{
+					OverrideConfigParam( CFG_OVERWRITE_MODE,str+3 );
+					continue;
+				}
 			}
 			break;
 		}
@@ -197,11 +214,20 @@ LPCWSTR ParseCommandLineParameters()
 		if( IsCommandLineSwitch( str, L"gf" ) != FALSE )
 		{
 			// 7zSFX 0007: 校验值为十进制数字(可带 +/- 前缀，同 UpdateFlagsCommon)，空值/非法值不覆盖配置
-			int nPos = 3, nDigits = 0;
-			if( str[nPos] == L'+' || str[nPos] == L'-' )
-				nPos++;
-			while( str[nPos] >= L'0' && str[nPos] <= L'9' ) { nPos++; nDigits++; }
-			if( nDigits > 0 && ((unsigned)str[nPos]) <= L' ' )
+			// 7zSFX 0008: 修正过度收紧——UpdateFlagsCommon 支持任意多组 [+-]数字 序列
+			// (文档示例 -gf+256-8 / -gf64+8 / -gf-8+256)，校验须与其解析能力一致
+			int nPos = 3, nGroups = 0;
+			for(;;)
+			{
+				if( str[nPos] == L'+' || str[nPos] == L'-' )
+					nPos++;
+				int nDigits = 0;
+				while( str[nPos] >= L'0' && str[nPos] <= L'9' ) { nPos++; nDigits++; }
+				if( nDigits == 0 )
+					break;
+				nGroups++;
+			}
+			if( nGroups > 0 && ((unsigned)str[nPos]) <= L' ' )
 			{
 				OverrideConfigParam( CFG_GUIFLAGS,str+3 );
 				continue;
@@ -213,11 +239,19 @@ LPCWSTR ParseCommandLineParameters()
 		if( IsCommandLineSwitch( str, L"mf" ) != FALSE )
 		{
 			// 7zSFX 0007: 校验值为十进制数字(可带 +/- 前缀，同 UpdateFlagsCommon)，空值/非法值不覆盖配置
-			int nPos = 3, nDigits = 0;
-			if( str[nPos] == L'+' || str[nPos] == L'-' )
-				nPos++;
-			while( str[nPos] >= L'0' && str[nPos] <= L'9' ) { nPos++; nDigits++; }
-			if( nDigits > 0 && ((unsigned)str[nPos]) <= L' ' )
+			// 7zSFX 0008: 同 -gf，允许多组 [+-]数字 序列
+			int nPos = 3, nGroups = 0;
+			for(;;)
+			{
+				if( str[nPos] == L'+' || str[nPos] == L'-' )
+					nPos++;
+				int nDigits = 0;
+				while( str[nPos] >= L'0' && str[nPos] <= L'9' ) { nPos++; nDigits++; }
+				if( nDigits == 0 )
+					break;
+				nGroups++;
+			}
+			if( nGroups > 0 && ((unsigned)str[nPos]) <= L' ' )
 			{
 				OverrideConfigParam( CFG_MISCFLAGS,str+3 );
 				continue;
@@ -263,9 +297,12 @@ LPCWSTR ParseCommandLineParameters()
 		if( IsCommandLineSwitch( str, L"bpt" ) != FALSE )
 		{
 			// 7zSFX 0007: 校验值为十进制数字，空值/非法值不覆盖配置
-			int nPos = 4;
-			while( str[nPos] >= L'0' && str[nPos] <= L'9' ) nPos++;
-			if( nPos > 4 && ((unsigned)str[nPos]) <= L' ' )
+			// 7zSFX 0008: 允许负值(-999~999 为文档化语义，与配置文件及对话框钳制一致)
+			int nPos = 4, nDigits = 0;
+			if( str[nPos] == L'-' )
+				nPos++;
+			while( str[nPos] >= L'0' && str[nPos] <= L'9' ) { nPos++; nDigits++; }
+			if( nDigits > 0 && ((unsigned)str[nPos]) <= L' ' )
 			{
 				OverrideConfigParam( CFG_BEGINPROMPTTIMEOUT,str+4 );
 				continue;
@@ -276,7 +313,8 @@ LPCWSTR ParseCommandLineParameters()
 #ifdef SFX_CRYPTO
 		if( str[1] == L'p' || str[1] == L'P' )
 		{
-			// 7zSFX 0007: -p 边界校验——值缺失(串尾)或值以 '-' 开头时无效不吞并，交由后续开关/参数解析；
+			// 7zSFX 0007: -p 边界校验——值缺失(串尾)或值以 '-' 开头时无效不吞并，
+			// 该 token 将保留到尾部并最终作为目标程序参数传递(与旧版吞并置空密码的行为不同)；
 			// -ppwd、-p"pwd"、-p pwd 等既有形式不受影响(引号形式由 LoadQuotedString 处理)
 			if( str[2] != L'\0' && str[2] != L'-' )
 			{
