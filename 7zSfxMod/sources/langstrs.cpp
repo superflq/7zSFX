@@ -170,12 +170,9 @@ LANGSTRING SfxLangStrings[] = {
 						CN_STR("：警告"), NULL },
 #ifdef _SFX_USE_CHECK_FREE_SPACE
 	{ STR_DISK_FREE_SPACE,		"Not enough free space for extracting.\n\nDo you want to continue?",
-						CN_STR("磁盘空间不足，无法完成解压。\n\n仍要继续吗？"), NULL },
+					CN_STR("磁盘空间不足，无法完成解压。\n\n仍要继续吗？"), NULL },
 #endif // _SFX_USE_CHECK_FREE_SPACE
-#ifdef _SFX_USE_CHECK_RAM
-	{ STR_PHYSICAL_MEMORY,		"Insufficient physical memory.\nExtracting may take a long time.\n\nDo you want to continue?",
-						CN_STR("物理内存不足。\n解压可能耗时较长。\n\n仍要继续吗？"), NULL },
-#endif // _SFX_USE_CHECK_FREE_SPACE
+	// 7zSFX 0007: 删除 STR_PHYSICAL_MEMORY 条目 —— 唯一使用者 checkAlloc 已确认为死代码并删除
 #endif // _SFX_USE_WARNINGS
 #ifdef SFX_CRYPTO
 	{ STR_PASSWORD_TEXT,		"Enter password:",

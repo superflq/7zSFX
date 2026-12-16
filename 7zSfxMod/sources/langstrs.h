@@ -89,9 +89,7 @@
 #ifdef _SFX_USE_CHECK_FREE_SPACE
 	#define STR_DISK_FREE_SPACE		42
 #endif // _SFX_USE_CHECK_FREE_SPACE
-#ifdef _SFX_USE_CHECK_RAM
-	#define STR_PHYSICAL_MEMORY		43
-#endif // _SFX_USE_CHECK_RAM
+	// 7zSFX 0007: 删除 STR_PHYSICAL_MEMORY(43) —— 唯一使用者 checkAlloc 已删除，无其他引用
 #endif // _SFX_USE_WARNINGS
 
 #ifdef SFX_CRYPTO

@@ -510,6 +510,9 @@ void CSfxDialog::GetDlgItemRect( int nIDItem, LPRECT rc )
 
 INT_PTR CSfxDialog::Show( UINT uType, LPCWSTR lpwszCaption, LPCWSTR lpwszText, HWND hwndParent /* = NULL  */ )
 {
+	// 7zSFX 0007: 所有对话框共用本入口，进入新对话框前复位静态超时标志，
+	// 避免前序对话框超时置位后污染后续对话框（如经"上一步"重进的 BeginPrompt）
+	m_fTimedOut = FALSE;
 	if( lpwszCaption == NULL || lpwszText == NULL )
 		return FALSE;
 	CSfxStringU ustrText = lpwszText;
@@ -776,7 +779,15 @@ void CSfxDialog::SetCaption( LPCWSTR lpwszCaption )
 BOOL CSfxDialog_BeginPromptClassic::OnInitDialog()
 {
 	CSfxDialog::OnInitDialog();
-	SetButtonTimer( BeginPromptTimeout );
+	// 7zSFX 0007: BeginPromptTimeout 来自配置无边界，钳制到 [-999,999]——
+	// 文档语义：1..999 在"是"按钮倒计时，-1..-999 在"否"按钮倒计时，0 为禁用；
+	// 上限与 FINISHMESSAGE_MAX_TIMEOUT(999) 一致，钳制后倒计时按钮文本缓冲天然安全
+	int nBeginPromptTimeout = BeginPromptTimeout;
+	if( nBeginPromptTimeout > FINISHMESSAGE_MAX_TIMEOUT )
+		nBeginPromptTimeout = FINISHMESSAGE_MAX_TIMEOUT;
+	else if( nBeginPromptTimeout < -FINISHMESSAGE_MAX_TIMEOUT )
+		nBeginPromptTimeout = -FINISHMESSAGE_MAX_TIMEOUT;
+	SetButtonTimer( nBeginPromptTimeout );
 	if( m_uDlgResourceId == 0 )
 		ResizeAndPosition();
 	return FALSE;
@@ -855,8 +866,18 @@ void CSfxDialog_ExtractPath::CalculateDialogSize()
 
 	RECT	rc;
 
-	if( m_dlgSize.cx < (ExtractPathWidth-::GetSystemMetrics(SM_CXDLGFRAME)) )
-		m_dlgSize.cx = ExtractPathWidth-::GetSystemMetrics(SM_CXDLGFRAME);
+	// 7zSFX 0007: ExtractPathWidth 来自配置无校验，使用前钳制——
+	// 负值/0 回落默认宽度 300（与 main.cpp 初始值一致），下限取默认值的 80%（240），上限取屏幕宽
+	int nCfgWidth = ExtractPathWidth;
+	if( nCfgWidth <= 0 )
+		nCfgWidth = 300;
+	if( nCfgWidth < 240 )
+		nCfgWidth = 240;
+	int nMaxCfgWidth = ::GetSystemMetrics( SM_CXSCREEN );
+	if( nCfgWidth > nMaxCfgWidth )
+		nCfgWidth = nMaxCfgWidth;
+	if( m_dlgSize.cx < (nCfgWidth-::GetSystemMetrics(SM_CXDLGFRAME)) )
+		m_dlgSize.cx = nCfgWidth-::GetSystemMetrics(SM_CXDLGFRAME);
 	GetDlgItemRect( SDC_EXTRACTPATHEDIT, &rc );
 	m_dlgSize.cy += (rc.bottom-rc.top) + SDM_EXTRACTPATH_SPACING;
 }
@@ -974,7 +995,13 @@ BOOL CSfxDialog_BeginPromptWithExtractPath::OnInitDialog()
 	CSfxDialog_ExtractPath::OnInitDialog();
 
 #ifdef _SFX_USE_BEGINPROMPTTIMEOUT
-	SetButtonTimer( BeginPromptTimeout );
+	// 7zSFX 0007: BeginPromptTimeout 钳制到 [-999,999]（同 CSfxDialog_BeginPromptClassic::OnInitDialog）
+	int nBeginPromptTimeout = BeginPromptTimeout;
+	if( nBeginPromptTimeout > FINISHMESSAGE_MAX_TIMEOUT )
+		nBeginPromptTimeout = FINISHMESSAGE_MAX_TIMEOUT;
+	else if( nBeginPromptTimeout < -FINISHMESSAGE_MAX_TIMEOUT )
+		nBeginPromptTimeout = -FINISHMESSAGE_MAX_TIMEOUT;
+	SetButtonTimer( nBeginPromptTimeout );
 #endif // _SFX_USE_BEGINPROMPTTIMEOUT
 	if( m_uDlgResourceId == 0 )
 		ResizeAndPosition();
@@ -1105,14 +1132,34 @@ BOOL CSfxDialog_Extract::OnInitDialog()
 	return CSfxDialog::OnInitDialog();
 }
 
+// 7zSFX 0007: 对话框销毁时清空全局指针，避免 ShowSfxErrorDialog/ShowSfxWarningDialog
+// 在对象析构后经 IsBadReadPtr 双保险之外仍持有悬垂的 pwndExtractDialog/hwndExtractDlg
+void CSfxDialog_Extract::OnDestroy()
+{
+	if( pwndExtractDialog == this )
+		pwndExtractDialog = NULL;
+	hwndExtractDlg = NULL;
+	CSfxDialog::OnDestroy();
+}
+
 void CSfxDialog_Extract::CalculateDialogSize()
 {
 #define PERCENTS_100	L" 100%% "
 
 	CSfxDialog::CalculateDialogSize();
 
-	if( m_dlgSize.cx < (ExtractDialogWidth-::GetSystemMetrics(SM_CXDLGFRAME)) )
-		m_dlgSize.cx = ExtractDialogWidth-::GetSystemMetrics(SM_CXDLGFRAME);
+	// 7zSFX 0007: ExtractDialogWidth 来自配置无校验，使用前钳制——
+	// 负值/0 回落默认宽度 300（与 main.cpp 初始值一致），下限取默认值的 80%（240），上限取屏幕宽
+	int nCfgWidth = ExtractDialogWidth;
+	if( nCfgWidth <= 0 )
+		nCfgWidth = 300;
+	if( nCfgWidth < 240 )
+		nCfgWidth = 240;
+	int nMaxCfgWidth = ::GetSystemMetrics( SM_CXSCREEN );
+	if( nCfgWidth > nMaxCfgWidth )
+		nCfgWidth = nMaxCfgWidth;
+	if( m_dlgSize.cx < (nCfgWidth-::GetSystemMetrics(SM_CXDLGFRAME)) )
+		m_dlgSize.cx = nCfgWidth-::GetSystemMetrics(SM_CXDLGFRAME);
 
 	// title
 	SIZE	sizeTitle;

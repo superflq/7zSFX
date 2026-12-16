@@ -51,6 +51,8 @@ public:
 
 	bool Init( LPCWSTR lpwszFileName );
 	bool Open();
+	// 7zSFX 0007: 分卷流在 Init() 时按默认命名方案打开，VolumeNameStyle 解析后需重开使方案 1 生效
+	bool ReopenStream( LPCWSTR lpwszFileName );
 	IInStream * GetStream() { return m_stream; };
 	IInArchive * GetHandler() { return m_handler; };
 	UInt32 GetItemsCount();

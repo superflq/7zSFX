@@ -11,6 +11,9 @@
 
 extern LPCWSTR lpwszCmdLine1End;
 
+// 7zSFX 0007: ParseConfigOverride 返回哨兵具名化——PCO_ERROR 表示配置解析失败，NULL 表示未匹配
+static const LPCWSTR PCO_ERROR = (LPCWSTR)1;
+
 #define IsCommandLineSwitch( lpwszCommandLine, lpwszSwitch )	\
 	(IsSubString( lpwszCommandLine+1, lpwszSwitch ) != NULL )
 
@@ -97,7 +100,7 @@ LPCWSTR ParseConfigOverride( LPCWSTR lpwszCommandLine )
 			str.ReleaseBuffer( nSwitchLen );
 			CSfxStringA	aStr= SfxUnicodeStringToMultiByte( str, CP_UTF8 );
 			if( GetTextConfig( aStr, true ) == false )
-				return (LPCWSTR)1;
+				return PCO_ERROR;	// 7zSFX 0007: 原魔法哨兵 (LPCWSTR)1
 			return lpwszCommandLine + nSwitchLen;
 		}
 		pParams++;
@@ -146,9 +149,9 @@ LPCWSTR ParseCommandLineParameters()
 		if( IsCommandLineSwitch( str, L"ai" ) != FALSE )
 		{
 			// first check batch mode
-			if( (str[3] >= L'0' && str[3] <= '9') ||
-				(str[3] >= L'a' && str[3] <= 'z') ||
-				(str[3] >= L'A' && str[3] <= 'Z') )
+			if( (str[3] >= L'0' && str[3] <= L'9') ||	// 7zSFX 0007: 窄字符字面量统一加 L 前缀
+				(str[3] >= L'a' && str[3] <= L'z') ||
+				(str[3] >= L'A' && str[3] <= L'Z') )
 			{
 				gSfxArchive.SetBatchInstall( str+3 );
 				gSfxArchive.SetAutoInstall(true);
@@ -169,8 +172,14 @@ LPCWSTR ParseCommandLineParameters()
 		// 'om' - Overwrite mode
 		if( IsCommandLineSwitch( str, L"om" ) != FALSE )
 		{
-			OverrideConfigParam( CFG_OVERWRITE_MODE,str+3 );
-			continue;
+			// 7zSFX 0007: 校验取值域 0/1/2/8(8=OVERWRITE_FLAG_SKIP_LOCKED)，空值/越界不覆盖配置
+			if( (str[3] == L'0' || str[3] == L'1' || str[3] == L'2' || str[3] == L'8') &&
+					((unsigned)str[4]) <= L' ' )
+			{
+				OverrideConfigParam( CFG_OVERWRITE_MODE,str+3 );
+				continue;
+			}
+			break;
 		}
 
 		// 'gm' - GUI mode
@@ -187,15 +196,33 @@ LPCWSTR ParseCommandLineParameters()
 		// 'gf' - GUI flags
 		if( IsCommandLineSwitch( str, L"gf" ) != FALSE )
 		{
-			OverrideConfigParam( CFG_GUIFLAGS,str+3 );
-			continue;
+			// 7zSFX 0007: 校验值为十进制数字(可带 +/- 前缀，同 UpdateFlagsCommon)，空值/非法值不覆盖配置
+			int nPos = 3, nDigits = 0;
+			if( str[nPos] == L'+' || str[nPos] == L'-' )
+				nPos++;
+			while( str[nPos] >= L'0' && str[nPos] <= L'9' ) { nPos++; nDigits++; }
+			if( nDigits > 0 && ((unsigned)str[nPos]) <= L' ' )
+			{
+				OverrideConfigParam( CFG_GUIFLAGS,str+3 );
+				continue;
+			}
+			break;
 		}
 
 		// 'mf' - Misc flags
 		if( IsCommandLineSwitch( str, L"mf" ) != FALSE )
 		{
-			OverrideConfigParam( CFG_MISCFLAGS,str+3 );
-			continue;
+			// 7zSFX 0007: 校验值为十进制数字(可带 +/- 前缀，同 UpdateFlagsCommon)，空值/非法值不覆盖配置
+			int nPos = 3, nDigits = 0;
+			if( str[nPos] == L'+' || str[nPos] == L'-' )
+				nPos++;
+			while( str[nPos] >= L'0' && str[nPos] <= L'9' ) { nPos++; nDigits++; }
+			if( nDigits > 0 && ((unsigned)str[nPos]) <= L' ' )
+			{
+				OverrideConfigParam( CFG_MISCFLAGS,str+3 );
+				continue;
+			}
+			break;
 		}
 
 		// 'sd' - self delete
@@ -235,17 +262,29 @@ LPCWSTR ParseCommandLineParameters()
 		// 'bpt' - BeginPrompt timeout
 		if( IsCommandLineSwitch( str, L"bpt" ) != FALSE )
 		{
-			OverrideConfigParam( CFG_BEGINPROMPTTIMEOUT,str+4 );
-			continue;
+			// 7zSFX 0007: 校验值为十进制数字，空值/非法值不覆盖配置
+			int nPos = 4;
+			while( str[nPos] >= L'0' && str[nPos] <= L'9' ) nPos++;
+			if( nPos > 4 && ((unsigned)str[nPos]) <= L' ' )
+			{
+				OverrideConfigParam( CFG_BEGINPROMPTTIMEOUT,str+4 );
+				continue;
+			}
+			break;
 		}
 #endif // _SFX_USE_BEGINPROMPTTIMEOUT
 #ifdef SFX_CRYPTO
 		if( str[1] == L'p' || str[1] == L'P' )
 		{
-			CSfxStringU password;
-			str = LoadQuotedString( str+2, password )-1;
-			CSfxArchive::CPassword::Set( password );
-			continue;
+			// 7zSFX 0007: -p 边界校验——值缺失(串尾)或值以 '-' 开头时无效不吞并，交由后续开关/参数解析；
+			// -ppwd、-p"pwd"、-p pwd 等既有形式不受影响(引号形式由 LoadQuotedString 处理)
+			if( str[2] != L'\0' && str[2] != L'-' )
+			{
+				CSfxStringU password;
+				str = LoadQuotedString( str+2, password )-1;
+				CSfxArchive::CPassword::Set( password );
+				continue;
+			}
 		}
 #endif // SFX_CRYPTO
 
@@ -264,7 +303,7 @@ LPCWSTR ParseCommandLineParameters()
 		LPCWSTR pnext = ParseConfigOverride( str+1 );
 		if( pnext != NULL )
 		{
-			if( pnext == (LPCWSTR)1 )
+			if( pnext == PCO_ERROR )	// 7zSFX 0007: 原魔法哨兵 (LPCWSTR)1
 				return NULL;
 			str = pnext;
 			continue;

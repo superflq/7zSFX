@@ -41,8 +41,17 @@ public:
     FOR_VECTOR (i, Streams)
     {
       CSubStreamInfo &s = Streams[i];
+      // 7zSFX 0007: 累加前检查 UInt64 溢出（回绕后必小于原值），失败即中止 Init
+      // 并将状态复位为「空流」，保证 Read/Seek 的防御校验可靠生效
+      if (total + s.Size < total)
+      {
+        _totalLength = 0;
+        _pos = 0;
+        _streamIndex = 0;
+        return E_FAIL;
+      }
       s.GlobalOffset = total;
-      total += Streams[i].Size;
+      total += s.Size;
       RINOK(s.Stream->Seek(0, STREAM_SEEK_CUR, &s.LocalPos));
     }
     _totalLength = total;

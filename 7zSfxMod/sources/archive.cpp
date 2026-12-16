@@ -83,3 +83,13 @@ bool CSfxArchive::Open()
 	return false;
 }
 
+// 7zSFX 0007: VolumeNameStyle 影响分卷命名（SfxInStream GetVolumesName），但分卷流在 Init()
+// 阶段按默认方案（style 0）打开，此时配置尚未解析；配置解析完成后重开分卷流使方案 1 生效。
+// CSfxInStream::Open 内部完成 Streams 清空、分卷重建与 CMultiStream::Init，无需额外 Seek。
+// 已知限制：若压缩包内嵌配置再次改写 VolumeNameStyle（main.cpp Open 后重读配置），
+// 此处不重开——该场景要求在归档打开成功后重试打开流，收益极低，维持最小改动。
+bool CSfxArchive::ReopenStream( LPCWSTR lpwszFileName )
+{
+	return m_streamSpec->Open( lpwszFileName );
+}
+

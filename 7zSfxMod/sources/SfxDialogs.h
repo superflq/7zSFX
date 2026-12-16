@@ -159,6 +159,7 @@ public:
 #endif // _SFX_USE_WIN7_PROGRESSBAR
 protected:
 	virtual BOOL	OnInitDialog();
+	virtual void	OnDestroy(); // 7zSFX 0007: 销毁时清空全局对话框指针
 	virtual void	ResizeAndPosition();
 	virtual void	CalculateDialogSize();
 	virtual void	OnCancel();

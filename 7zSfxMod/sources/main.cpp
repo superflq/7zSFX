@@ -114,16 +114,9 @@ ENVALIAS EnvAliases [] = {
 	{ CSIDL_PERSONAL,					L"MyDocs" }
 };
 
-void SfxInit()
+// 7zSFX 0007: 语言字符串指针缓存独立成函数，-sfxlang 改变语言后可重建（原仅 SfxInit 时缓存一次）
+static void SfxCacheLanguageStrings()
 {
-	hKernel32 = ::LoadLibraryA("kernel32");
-	InitCommonControls();
-	CrcGenerateTable();
-
-#ifdef _SFX_USE_LANG
-	GetUILanguage();
-#endif // _SFX_USE_LANG
-
 	lpwszErrorTitle = GetLanguageString( STR_ERROR_TITLE );
 #ifdef _SFX_USE_WARNINGS
 	lpwszWarningTitle = GetLanguageString( STR_WARNING_TITLE );
@@ -134,6 +127,19 @@ void SfxInit()
 	lpwszExtractPathText = GetLanguageString( STR_EXTRACT_PATH_TEXT );
 	lpwszCancelPrompt = GetLanguageString( STR_CANCEL_PROMPT );
 	lpwszCancelText = lpwszExtractDialogText = NULL;
+}
+
+void SfxInit()
+{
+	hKernel32 = ::LoadLibraryA("kernel32");
+	InitCommonControls();
+	CrcGenerateTable();
+
+#ifdef _SFX_USE_LANG
+	GetUILanguage();
+#endif // _SFX_USE_LANG
+
+	SfxCacheLanguageStrings();
 
 	WCHAR	wszPath[MAX_PATH+1];
 	WCHAR	wszName[sizeof(SPECIAL_FOLDER_FORMAT)/sizeof(WCHAR)+32];
@@ -262,6 +268,8 @@ void ReplaceVariableInShortcut( CSfxStringU& strShortcut, CSfxStringU& strVarNam
 			// var found
 			strShortcut.Delete( i, nVarNameLength+2 );
 			strShortcut.Insert( i, strVarValue );
+			// 7zSFX 0007: 跳过新插入内容（for 循环还会 i++，故前进长度减一），避免插入值被再次匹配展开
+			i += strVarValue.Len() - 1;
 		}
 	}
 }
@@ -567,7 +575,12 @@ int APIENTRY WinMain( HINSTANCE hInstance,
 	{
 		long idLang=StringToLong( lpwszValue+1 );
 		if( idLang > 0 && idLang <= 0xffff )
+		{
 			idSfxLang = (LANGID)idLang;
+			// 7zSFX 0007: -sfxlang 生效后清空语言缓存并重建指针，后续字符串按新语言重新生成
+			FreeLanguageStrings();
+			SfxCacheLanguageStrings();
+		}
 		str++;
 		while( ((unsigned)*str) > L' ' ) str++;
 	}
@@ -668,8 +681,14 @@ int APIENTRY WinMain( HINSTANCE hInstance,
 	// parse command line
 	gSfxArchive.SetCommandLine(str);
 	if( (str=ParseCommandLineParameters()) == NULL )
-		return ERR_CONFIG_CMDLINE;
+	{
+		// 7zSFX 0007: 原误用消息资源 ID 32 作退出码，与 ERRC_* 体系对齐
+		return ERRC_CONFIG_DATA;
+	}
 	SetConfigVariables();
+
+	// 7zSFX 0007: VolumeNameStyle 已随配置解析生效，重开分卷流使方案 1 命名生效（T28）
+	gSfxArchive.ReopenStream( strModulePathName );
 
 	gSfxArchive.Open();
 	// Reinit config due possible changes in compressed version
@@ -866,6 +885,8 @@ Loc_BeginPrompt:
 		// execute program
 		CSfxStringU	ustrDirPrefix;
 		CSfxStringU	ustrRunProgram;
+		// 7zSFX 0007: 启动命令失败标志（失败时不建快捷方式、不执行删除、不显示完成消息、不自删）
+		BOOL fExecuteFailed = FALSE;
 		if( gSfxArchive.GetAutoInstall() == false )
 			GetConfigDirectory( ustrDirPrefix );
 
@@ -882,21 +903,36 @@ Loc_BeginPrompt:
 					SfxErrorDialog( FALSE, ERR_NO_SETUP_EXE );
 					return ERRC_NOTHING_TO_EXECUTE;
 				}
-				ExecuteConfigProgram( CSfxStringU(lpwszValue), extractPath, fUseExecuteFile, ustrDirPrefix, str, DeleteDefault, ShortcutDefault );
+				// 7zSFX 0007: 检查启动命令返回值，失败置标志（原忽略继续执行）
+				if( ExecuteConfigProgram( CSfxStringU(lpwszValue), extractPath, fUseExecuteFile, ustrDirPrefix, str, DeleteDefault, ShortcutDefault ) != TRUE )
+					fExecuteFailed = TRUE;
 			}
 		}
 		else
 		{
-			ExecuteBatch( executeName, extractPath, gSfxArchive.GetBatchInstall(), ustrDirPrefix, str, DeleteDefault, ShortcutDefault );
+			// 7zSFX 0007: 检查启动命令批次返回值，失败置标志（原忽略继续执行）
+			if( ExecuteBatch( executeName, extractPath, gSfxArchive.GetBatchInstall(), ustrDirPrefix, str, DeleteDefault, ShortcutDefault ) != TRUE )
+				fExecuteFailed = TRUE;
 		}
-	
+
+		// 7zSFX 0007: 失败时跳过 Shortcut 与 Delete 阶段，清理后直接以失败码退出（不显示完成消息、不自删）
+		if( fExecuteFailed != FALSE )
+		{
+			SfxCleanup();
+			return ERRC_EXECUTE;
+		}
+
 		// create shortcuts
-#define SH_TEST
 		SetEnvironment();
 		ProcessPostExecuteSub( PostExecute_Shortcut, CFG_SHORTCUT, gSfxArchive.GetBatchInstall(), ShortcutDefault );
 
-		::SetCurrentDirectory( strSfxFolder );
-		ProcessPostExecuteSub( PostExecute_Delete, CFG_DELETE, gSfxArchive.GetBatchInstall(), DeleteDefault );
+		// 7zSFX 0007: 进入 SFX 目录执行 Delete 阶段，并用 RAII 类在结束后恢复原目录;
+		// 注意 CSfxCurrentDirectory 构造函数只保存旧目录（上游实现不切换），须显式 SetCurrentDirectory
+		{
+			CSfxCurrentDirectory curDir(strSfxFolder);
+			::SetCurrentDirectory( strSfxFolder );
+			ProcessPostExecuteSub( PostExecute_Delete, CFG_DELETE, gSfxArchive.GetBatchInstall(), DeleteDefault );
+		}
 
 		SfxCleanup();
 	}
@@ -958,9 +994,11 @@ void DeleteSFX( CSfxStringU moduleName )
 		cmdBody += L"if exist \""; cmdBody += moduleName; cmdBody += L"\" goto Repeat\r\n";
 		cmdBody += L"del \""; cmdBody += tmpPath; cmdBody += L"\"\r\n";
 		DWORD dwWrited;
-		BOOL fWrited = WriteFile( hfCmd, SfxUnicodeStringToMultiByte(cmdBody, CP_OEMCP), cmdBody.Len(), &dwWrited, NULL );
+		// 7zSFX 0007: WriteFile 字节数应取 MultiByte 转换后的实际长度（原按宽字符长度计算导致内容截断）
+		CSfxStringA strCmdBodyA = SfxUnicodeStringToMultiByte( cmdBody, CP_OEMCP );
+		BOOL fWrited = WriteFile( hfCmd, (LPCSTR)strCmdBodyA, strCmdBodyA.Len(), &dwWrited, NULL );
 		::CloseHandle( hfCmd );
-		if( fWrited == FALSE || dwWrited != (DWORD)cmdBody.Len() )
+		if( fWrited == FALSE || dwWrited != (DWORD)strCmdBodyA.Len() )
 		{
 			DeleteFileOrDirectoryAlways( tmpPath );
 			return;

@@ -71,11 +71,15 @@
 			WCHAR buf[1024];
 			LPCWSTR lpwszFormat = GetLanguageString( ERR_SFX_EXCEPTION );
 			wsprintf( buf, lpwszFormat, rec->ExceptionCode, rec->ExceptionAddress );
-			for( DWORD i = 0; i < rec->NumberParameters; i++ )
+			// 7zSFX 0007: lstrcat 无界拼接可溢出 buf[1024]，改为累计长度有界拼接，
+			// 到达容量即停止追加并保证结尾 \0
+			int nLen = lstrlen( buf );
+			for( DWORD i = 0; i < rec->NumberParameters && nLen < 1023; i++ )
 			{
 				WCHAR buf2[128];
 				wsprintf( buf2, L"\t0x%p\n", rec->ExceptionInformation[i] );
-				lstrcat( buf, buf2 );
+				lstrcpyn( buf + nLen, buf2, 1024-nLen );
+				nLen = lstrlen( buf );
 			}
 			if( kSignatureConfigStart[0] != ';' )
 				::MessageBoxW( NULL, buf, GetLanguageString(STR_ERROR_TITLE), MB_OK );

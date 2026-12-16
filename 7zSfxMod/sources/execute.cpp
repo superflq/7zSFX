@@ -17,7 +17,8 @@ void GetConfigDirectory( CSfxStringU & result )
 	{
 		result = lpwszValue;
 		ReplaceVariablesEx( result );
-		if( result[result.Len()-1] != L'\\' && result[result.Len()-1] != L'/' )
+		// 7zSFX 0007: 空结果时跳过后缀判断，避免读越界下标
+		if( result.IsEmpty() == false && result[result.Len()-1] != L'\\' && result[result.Len()-1] != L'/' )
 			result += L'\\';
 	}
 }
@@ -186,15 +187,23 @@ BOOL SfxExecute( LPCWSTR lpwszCmdLine, DWORD dwFlags, LPCWSTR lpwszDirectory )
 	::BringWindowToTop( execInfo.hwnd );
 
 	fileParams = LoadQuotedString( lpwszCmdLine, filePath );
+	// 7zSFX 0007: 空文件路径视为配置错误，进入失败路径统一处理（原直接返回成功）
 	if( filePath.Len() == 0 )
-		return TRUE;
+	{
+		::SetLastError( ERROR_FILE_NOT_FOUND );
+		return FALSE;
+	}
 	execInfo.lpFile = filePath;
 	execInfo.lpParameters = fileParams;
 	if( ::ShellExecuteEx( &execInfo ) != FALSE )
 	{
-		if( (dwFlags&SFXEXEC_NOWAIT) == 0 )
-			::WaitForSingleObject( execInfo.hProcess, INFINITE );
-		::CloseHandle( execInfo.hProcess );
+		// 7zSFX 0007: hProcess 为空（DDE/关联启动等合法场景）时跳过等待与关闭句柄，不视为错误
+		if( execInfo.hProcess != NULL )
+		{
+			if( (dwFlags&SFXEXEC_NOWAIT) == 0 )
+				::WaitForSingleObject( execInfo.hProcess, INFINITE );
+			::CloseHandle( execInfo.hProcess );
+		}
 		return TRUE;
 	}
 	return FALSE;
@@ -321,6 +330,9 @@ BOOL ExecuteConfigProgram( CSfxStringU& ustrConfigString, LPCWSTR lpwszCurrentFo
 #endif // _SFX_USE_PREFIX_PLATFORM
 			if( *cmdline != L'\0' )
 			{
+				// 7zSFX 0007: 附加参数与配置参数之间补单个空格分隔（任一为空保持原行为）
+				if( fileParams.IsEmpty() == false )
+					fileParams += L' ';
 				fileParams += cmdline;
 				while( *cmdline != L'\0' ) cmdline++;
 			}
@@ -380,7 +392,9 @@ BOOL ExecuteBatch( LPCWSTR lpwszKey, LPCWSTR lpwszCurrentFolder, LPCWSTR lpwszBa
 			}
 			break;
 		}
-		ExecuteConfigProgram( CSfxStringU(lpwszValue), lpwszCurrentFolder, false, ustrDirPrefix, cmdline, nDeleteDefault, nShortcutDefault );
+		// 7zSFX 0007: 启动命令失败时立即中止本批次后续命令（原忽略返回值继续执行）
+		if( ExecuteConfigProgram( CSfxStringU(lpwszValue), lpwszCurrentFolder, false, ustrDirPrefix, cmdline, nDeleteDefault, nShortcutDefault ) != TRUE )
+			return FALSE;
 		cmdline = L"";
 		ustrDirPrefix.Empty();
 		nExecuteIndex++;

@@ -41,6 +41,9 @@ STDMETHODIMP CSfxExtractEngine::SetTotal( UInt64 size )
 	{
 		if( ShowSfxWarningDialog( GetLanguageString(STR_DISK_FREE_SPACE) ) != IDOK )
 		{
+			// 7zSFX 0007: 用户选择取消后置全局取消标志，解压线程在 SetCompleted/GetStream
+			// 检查点（E_ABORT）逐文件中止；m_ErrorCode 仍走 seCreateFile 静默分支，不弹重复错误框
+			fCancelExtract = TRUE;
 			m_ErrorCode = SfxErrors::seCreateFile; // fake error code for prevent "Internal error" dialog
 			return E_FAIL;
 		}
@@ -223,6 +226,18 @@ HRESULT CSfxExtractEngine::Extract(LPCWSTR lpwszFolderName)
 		::WaitForSingleObject(m_hExtractThread, INFINITE);
 	}
 
+	// 7zSFX 0007: 先取线程退出码再关闭句柄，防止句柄泄漏；
+	// m_hExtractThread 置 NULL 防重复关闭（OnCancel 路径此时对话框已结束，不再取用该句柄）
+	BOOL fThreadCreated = (m_hExtractThread != NULL) ? TRUE : FALSE;
+	BOOL fExitCodeValid = FALSE;
+	DWORD dwExitCode = 0;
+	if( fThreadCreated != FALSE )
+	{
+		fExitCodeValid = ::GetExitCodeThread( m_hExtractThread, &dwExitCode );
+		::CloseHandle( m_hExtractThread );
+		m_hExtractThread = NULL;
+	}
+
 	hwndExtractDlg = NULL;
 	if( m_ErrorCode != NArchive::NExtract::NOperationResult::kOK )
 	{
@@ -250,10 +265,10 @@ HRESULT CSfxExtractEngine::Extract(LPCWSTR lpwszFolderName)
 		return E_FAIL;
 	}
 
-	DWORD dwExitCode = 0;
 	if( fCancelExtract == FALSE )
 	{
-		if( m_hExtractThread == NULL || ::GetExitCodeThread( m_hExtractThread, &dwExitCode ) == FALSE || dwExitCode != S_OK )
+		// 7zSFX 0007: 退出码已在关闭句柄前取得（fExitCodeValid），此处仅判结果
+		if( fExitCodeValid == FALSE || dwExitCode != S_OK )
 		{
 			if( (dwExitCode&((FACILITY_WIN32 << 16) | 0x80000000)) != ((FACILITY_WIN32 << 16) | 0x80000000) )
 				SfxErrorDialog( FALSE, ERR_7Z_EXTRACT_ERROR1, dwExitCode );
@@ -359,6 +374,8 @@ HRESULT ExtractArchive( const CSfxStringU &folderName )
 	if( CreateFolderTree( (LPCWSTR)folderName ) == FALSE )
 		return E_FAIL;
 
+	// 7zSFX 0007: 有意不 delete——进程生命周期内至多创建一次，SfxExtractEngine 全局指针
+	// 与对话框线程仍可能引用该对象，交由进程退出统一回收
 	CSfxExtractEngine * extractEngine = new CSfxExtractEngine;
 
 #ifdef _SFX_USE_EXTRACT_MASK
@@ -417,10 +434,15 @@ HRESULT ExtractArchive( const CSfxStringU &folderName )
 				mask_founded = TRUE;
 			}
 		}
-		if( mask_founded == FALSE &&
-				MyStringCompareNoCase(lpwsz2ndMask,CFG_EXTRACTMASK_EXCLUDE) == 0 &&
-					IsExtractCadidate(i,CFG_EXTRACTMASK_INCLUDE) != FALSE )
-			indices[j++] = i;
+		// 7zSFX 0007: 移除 INVERT 模式的 second-mask fall-through（上游遗留缺陷）。
+		// 原逻辑在 2ndMask==EXCLUDE（即仅 MiscFlags=32 时）把未命中任何掩码的文件无条件
+		// 加入解压列表，与文档语义矛盾：docs/parameters.html 规定 mf32 下缺省 Exclude 自动
+		// 使用 "*"（未命中 Include 的文件应被排除），默认模式（2ndMask==INCLUDE）本来就不
+		// 会进入该分支，删除后默认模式行为不变。
+		// if( mask_founded == FALSE &&
+		// 		MyStringCompareNoCase(lpwsz2ndMask,CFG_EXTRACTMASK_EXCLUDE) == 0 &&
+		// 			IsExtractCadidate(i,CFG_EXTRACTMASK_INCLUDE) != FALSE )
+		// 	indices[j++] = i;
 	}
 	extractEngine->SetIndices( indices, j );
 	if( j > 0 )

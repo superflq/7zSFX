@@ -229,7 +229,23 @@ bool ReadConfig( IInStream * inStream, LPCSTR startID, LPCSTR endID, CSfxStringA
 	while( true )
 	{
 		if( posTotal > (1 << 20) )
+		{
+			// 7zSFX 0007: 超过 1MB 时回退到最后一个换行边界截断(丢弃残行)，不再把半行截断当成功返回
+			int nLastNL = -1;
+			for( int i = (int)stringResult.Len() - 1; i >= 0; i-- )
+			{
+				if( stringResult[i] == '\n' )
+				{
+					nLastNL = i;
+					break;
+				}
+			}
+			if( nLastNL < 0 )
+				stringResult.Empty();	// 无完整行，全部丢弃
+			else
+				stringResult.ReleaseBuf_SetEnd( nLastNL + 1 );	// 7zSFX 0007: 保留到最后一个换行为止（本项目 AString 无 ReleaseBuffer，用 ReleaseBuf_SetEnd）
 			return ( stringResult.IsEmpty() == false );
+		}
 		UInt32 numReadBytes = kBufferSize - numBytesPrev;
 		UInt32 processedSize;
 		if( inStream->Read(buffer + numBytesPrev, numReadBytes, &processedSize) != S_OK || processedSize == 0 )
@@ -351,11 +367,12 @@ CTextConfigPair * GetConfigPair( LPCWSTR id, int * pFrom )
 
 int GetHexChar( WCHAR sym )
 {
+	// 7zSFX 0007: 仅接受十六进制字符 0-9/A-F/a-f（原实现 a-z/A-Z 全部映射 10-35，~xNN 组合可溢出截断）
 	if( sym >= L'0' && sym <= L'9' )
 		return sym-L'0';
-	if( sym >= L'a' && sym <= L'z' )
+	if( sym >= L'a' && sym <= L'f' )
 		return sym-L'a'+10;
-	if( sym >= L'A' && sym <= L'Z' )
+	if( sym >= L'A' && sym <= L'F' )
 		return sym-L'A'+10;
 	return -1;
 }
@@ -534,9 +551,18 @@ Loc_RTF:
 				return ReportCfgError( string, startPos, fromCmdLine );
 		}
 		LPCWSTR * mp = MultipleParameters;
+		int nIDLen = lstrlen( pair.ID );
 		while( *mp != NULL )
 		{
-			if( wcsncmp( pair.ID, *mp, lstrlen(*mp) ) == 0 )
+			// 7zSFX 0007: 多值参数须精确匹配，或仅允许"多值名+1 位 [0-9A-Za-z] X 变体"(如 AutoInstallX)，
+			// 原实现仅按前缀比较导致 AutoInstallTitle 之类被误归多值
+			int nNameLen = lstrlen( *mp );
+			if( (nIDLen == nNameLen ||
+					(nIDLen == nNameLen + 1 &&
+						((pair.ID[nNameLen] >= L'0' && pair.ID[nNameLen] <= L'9') ||
+						 (pair.ID[nNameLen] >= L'a' && pair.ID[nNameLen] <= L'z') ||
+						 (pair.ID[nNameLen] >= L'A' && pair.ID[nNameLen] <= L'Z')))) &&
+				wcsncmp( pair.ID, *mp, nNameLen ) == 0 )
 				break;
 			mp++;
 		}
@@ -642,14 +668,20 @@ BOOL DeleteDirectoryWithSubitems( LPCWSTR path )
 				if( lstrcmp(fd.cFileName, L".") != 0 && lstrcmp(fd.cFileName, L"..") != 0 )
 				{
 					if( DeleteDirectoryWithSubitems( path2 ) == FALSE )
+					{
+						::FindClose( hFind );	// 7zSFX 0007: 提前返回前关闭句柄，防句柄泄漏
 						return FALSE;
+					}
 				}
 			}
 			else
 			{
 				// file
 				if( ::SetFileAttributes( path2, 0 ) == FALSE || ::DeleteFile( path2 ) == FALSE )
+				{
+					::FindClose( hFind );	// 7zSFX 0007: 提前返回前关闭句柄，防句柄泄漏
 					return FALSE;
+				}
 			}
 		} while( ::FindNextFile( hFind, &fd ) != FALSE );
 		::FindClose( hFind );
@@ -835,7 +867,8 @@ BOOL CreateShortcut( LPCTSTR lpszShortcutData )
 		psl->Release();
 	}
 	
-	return FALSE;
+	// 7zSFX 0007: 返回最终保存结果（原实现成功也无条件 return FALSE）
+	return SUCCEEDED( hres );
 }
 
 void ReplaceWithExtractPath( CSfxStringU& str, CSfxStringU &extractPath )
@@ -883,30 +916,7 @@ int MyStrincmp( LPCWSTR str1, LPCWSTR str2, int nLength )
 	return (j == nLength) ? 0 : 1;
 }
 
-BOOL checkAlloc(size_t size)
-{
-	if (size == 0)
-		return FALSE;
-#ifdef _SFX_USE_CHECK_RAM
-	MEMORYSTATUSEX	ms;
-	ms.dwLength = sizeof(ms);
-#ifdef _DEBUG
-	if( size > 100*1024*1024 )
-#else
-	if( (MiscFlags&MISCFLAGS_NO_CHECK_RAM) == 0 &&
-			::GlobalMemoryStatusEx(&ms) != FALSE && ms.ullAvailPhys < size )
-#endif // _DEBUG
-	{
-		if( ShowSfxWarningDialog( GetLanguageString(STR_PHYSICAL_MEMORY) ) != IDOK )
-		{
-			MiscFlags = -1;
-			return FALSE;
-		}
-		MiscFlags |= MISCFLAGS_NO_CHECK_RAM;
-	}
-#endif // _SFX_USE_CHECK_RAM
-	return TRUE;
-}
+// 7zSFX 0007: 删除死代码 checkAlloc —— 全源码树(含 source-170-3900 / source-2606 上游)均无调用点
 
 int GetDirectorySeparatorPos( CSfxStringU& ustrPath )
 {
@@ -948,6 +958,9 @@ CSfxStringU GetWindowStringU( HWND hwnd )
 
 BOOL GetChildRect( HWND hwnd, LPRECT rc )
 {
+	// 7zSFX 0007: 入口即初始化输出 RECT，失败路径(hwnd/hwndParent 为空)也保证 rc 已写
+	if( rc != NULL )
+		rc->left = rc->right = rc->top = rc->bottom = 0;
 	HWND hwndParent =  GetParent( hwnd );
 	if( hwndParent == NULL )
 		return FALSE;
@@ -1442,8 +1455,13 @@ bool LoadConfigs( IInStream * inStream, CSfxStringA& result )
 	#endif // _SFX_USE_CONFIG_PLATFORM
 		sigBegin, sigEnd );
 	if( ReadConfig( inStream, sigBegin, sigEnd, config ) != false )
+	{
+		// 7zSFX 0007: 语言段仅读取成功时追加，且保证与前段之间有 \r\n 分隔（原实现无条件追加导致粘连/垃圾追加）
+		if( result.Len() != 0 && result[result.Len()-1] != '\n' )
+			result += "\r\n";
+		result += config;
 		fResult = true;
-	result += config;
+	}
 
 	#ifdef _SFX_USE_CONFIG_PLATFORM
 		platform = pPlatforms;

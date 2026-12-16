@@ -15,6 +15,9 @@ STDMETHODIMP CMultiStream::Read(void *data, UInt32 size, UInt32 *processedSize)
     *processedSize = 0;
   if (size == 0)
     return S_OK;
+  // 7zSFX 0007: 防御性校验——未 Init 或无有效分卷时拒绝读取，避免空 Streams 上的二分查找越界
+  if (Streams.IsEmpty() || _totalLength == 0)
+    return E_FAIL;
   if (_pos >= _totalLength)
     return S_OK;
 
@@ -56,6 +59,9 @@ STDMETHODIMP CMultiStream::Read(void *data, UInt32 size, UInt32 *processedSize)
   
 STDMETHODIMP CMultiStream::Seek(Int64 offset, UInt32 seekOrigin, UInt64 *newPosition)
 {
+  // 7zSFX 0007: 防御性校验——未 Init 或无有效分卷时拒绝定位（对齐本类错误返回约定）
+  if (Streams.IsEmpty() || _totalLength == 0)
+    return E_FAIL;
   switch (seekOrigin)
   {
     case STREAM_SEEK_SET: break;
