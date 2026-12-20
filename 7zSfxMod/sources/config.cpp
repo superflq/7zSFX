@@ -15,8 +15,9 @@
 #include "7zSfxModInt.h"
 
 #ifdef _MSC_VER
-	// 使用当前 Visual Studio/Windows SDK 提供的 CRT 导入库，不再依赖作者本地 S:/Develop 目录
-	#pragma comment( lib, "msvcrt.lib" )
+	// 静态链接 CRT（libcmt.lib）：避免依赖 VCRUNTIME140.dll / VCRUNTIME140_1.dll / UCRT，
+	// 使模块在未安装 VC++ 运行库的裸机 Windows 上可直接运行（-MT + -Zl 组合下由此 pragma 指定 CRT 库）
+	#pragma comment( lib, "libcmt.lib" )
 
 	#if _MSC_VER == 1900
 // sample new & delete operators

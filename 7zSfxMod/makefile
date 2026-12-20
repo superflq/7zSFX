@@ -126,7 +126,7 @@ CFLAGS = $(CFLAGS)			\
 !IFDEF USE_MSVC
 CFLAGS=$(CFLAGS)			\
 	-nologo				\
-	-WX -GR- -Zl -GS- -MD		\
+	-WX -GR- -Zl -GS- -MT		\
 	-GF -Gy -wd4530 		\
 	-Oi -Gr
 !ENDIF
