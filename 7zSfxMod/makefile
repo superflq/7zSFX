@@ -119,7 +119,6 @@ CFLAGS = $(CFLAGS)			\
 	-D_NO_EXCEPTIONS		\
 	-D_SFX				\
 	-D_MT				\
-	-D_DLL				\
 	-I ../7-Zip/CPP			\
 	$(SFX_METHODS)
 
