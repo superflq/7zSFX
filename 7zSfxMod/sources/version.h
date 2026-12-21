@@ -361,7 +361,7 @@
 #else
 #define VERSION_SFX_BRANCH_EN		"cn"
 #endif
-#define VERSION_SFX_LEGAL_COPYRIGHT	"Copyright © 2005-2026 by ICE.Q"
+#define VERSION_SFX_LEGAL_COPYRIGHT	"Copyright © 2026 by ICE.Q"
 
 #define VERSION_7ZIP_NUM_TEXT		"26.06"
 #define VERSION_7ZIP_DATE_EN		"November 7, 2026"
