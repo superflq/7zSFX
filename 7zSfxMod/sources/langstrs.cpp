@@ -33,12 +33,12 @@ const UINT SfxSecondaryLangId = 0x804;
 
 LANGSTRING SfxLangStrings[] = {
 // 模块版本信息
-	{ STR_SFXVERSION,		"SFX module - Copyright (c) 2005-2016 Oleg Scherbakov\n"
+	{ STR_SFXVERSION,		"SFX module - Copyright (c) 2005-2026 by ICE.Q\n"
 							"\t" VERSION_SFX_TEXT_EN "\n"
 							"\n7-Zip archiver - Copyright (c) 1999-2015 Igor Pavlov\n"
 							"\t" VERSION_7ZIP_TEXT_EN "\n"
 							"\nSupported methods and filters, build options:\n\t",
-						CN_STR("SFX 模块 - Copyright (c) 2005-2016 Oleg Scherbakov\n" "\t" VERSION_SFX_TEXT_CN "\n" "\n7-Zip 压缩工具 - Copyright (c) 1999-2015 Igor Pavlov\n" "\t" VERSION_7ZIP_TEXT_CN "\n" "\n支持的压缩方法与过滤器、构建选项：\n\t"), NULL },
+						CN_STR("SFX 模块 - Copyright (c) 2005-2026 by ICE.Q\n" "\t" VERSION_SFX_TEXT_CN "\n" "\n7-Zip 压缩工具 - Copyright (c) 1999-2015 Igor Pavlov\n" "\t" VERSION_7ZIP_TEXT_CN "\n" "\n支持的压缩方法与过滤器、构建选项：\n\t"), NULL },
 // 默认消息窗口标题。仅当模块无法识别自身 exe 文件名时才会显示。
 // 实际上模块几乎总能识别自己的文件名，此时会显示不含扩展名的 exe 文件名；
 // 若配置文件成功读取且指定了 "Title"，则显示 "Title" 的内容。
